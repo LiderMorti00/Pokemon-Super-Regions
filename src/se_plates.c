@@ -17,7 +17,7 @@ u32 SE_CountPlatesOwned(void)
         bool32 found = CheckBagHasItem(item, 1);
         for (u32 i = 0; !found && i < PARTY_SIZE; i++)
         {
-            if (GetMonData(&gPlayerParty[i], MON_DATA_HELD_ITEM) == item)
+            if (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_HELD_ITEM) == item)
                 found = TRUE;
         }
         count += found;
