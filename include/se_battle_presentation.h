@@ -21,6 +21,7 @@ struct SEBattleBackdrop
 const struct SEBattleBackdrop *SE_GetBattleBackdrop(u16 environment, u16 map, enum MapType mapType);
 bool32 SE_UseBattleCommandButtons(void);
 void SE_LoadBattleMenuGfx(void);
+bool32 SE_DrawBattleMoveDescriptionFrame(void);
 void SE_CommitBattleButtonPalettes(void);
 void SE_DrawBattleCommandButtons(u8 selected);
 bool32 SE_DrawBattleActionPrompt(void);

@@ -527,6 +527,34 @@ bool32 SE_UseBattleCommandButtons(void)
         && !HasAnyBattleFlags(BATTLE_TYPE_CATCH_TUTORIAL | BATTLE_TYPE_POKEDUDE);
 }
 
+static void DrawBattleFrameAroundWindow(u8 windowId)
+{
+    u32 left = GetWindowAttribute(windowId, WINDOW_TILEMAP_LEFT);
+    u32 top = GetWindowAttribute(windowId, WINDOW_TILEMAP_TOP);
+    u32 width = GetWindowAttribute(windowId, WINDOW_WIDTH);
+    u32 height = GetWindowAttribute(windowId, WINDOW_HEIGHT);
+    u32 palette = SE_BATTLE_FRAME_PALETTE;
+    FillBgTilemapBufferRect(0, MESSAGE_FRAME_TILE + 0, left - 1, top - 1, 1, 1, palette);
+    FillBgTilemapBufferRect(0, MESSAGE_FRAME_TILE + 1, left, top - 1, width, 1, palette);
+    FillBgTilemapBufferRect(0, MESSAGE_FRAME_TILE + 2, left + width, top - 1, 1, 1, palette);
+    FillBgTilemapBufferRect(0, MESSAGE_FRAME_TILE + 3, left - 1, top, 1, height, palette);
+    FillBgTilemapBufferRect(0, MESSAGE_FRAME_TILE + 4, left + width, top, 1, height, palette);
+    FillBgTilemapBufferRect(0, MESSAGE_FRAME_TILE + 5, left - 1, top + height, 1, 1, palette);
+    FillBgTilemapBufferRect(0, MESSAGE_FRAME_TILE + 6, left, top + height, width, 1, palette);
+    FillBgTilemapBufferRect(0, MESSAGE_FRAME_TILE + 7, left + width, top + height, 1, 1, palette);
+}
+
+bool32 SE_DrawBattleMoveDescriptionFrame(void)
+{
+    if (!SE_UseBattleCommandButtons())
+        return FALSE;
+
+    DrawBattleFrameAroundWindow(B_WIN_MOVE_DESCRIPTION);
+    FillWindowPixelBuffer(B_WIN_MOVE_DESCRIPTION, PIXEL_FILL(1));
+    PutWindowTilemap(B_WIN_MOVE_DESCRIPTION);
+    return TRUE;
+}
+
 void SE_LoadBattleMenuGfx(void)
 {
     static const u16 sMoveFrameColors[] = {
@@ -547,14 +575,7 @@ void SE_LoadBattleMenuGfx(void)
         LoadPalette(effectivenessPalette, BG_PLTT_ID(SE_BATTLE_EFFECTIVENESS_PALETTE), sizeof(effectivenessPalette));
         LoadPalette(sActionPromptPalette, BG_PLTT_ID(SE_BATTLE_FRAME_PALETTE), PLTT_SIZE_4BPP);
         LoadBgTiles(0, sMessageFrame, sizeof(sMessageFrame), MESSAGE_FRAME_TILE);
-        FillBgTilemapBufferRect(0, MESSAGE_FRAME_TILE + 0, 0, 14, 1, 1, SE_BATTLE_FRAME_PALETTE);
-        FillBgTilemapBufferRect(0, MESSAGE_FRAME_TILE + 1, 1, 14, 28, 1, SE_BATTLE_FRAME_PALETTE);
-        FillBgTilemapBufferRect(0, MESSAGE_FRAME_TILE + 2, 29, 14, 1, 1, SE_BATTLE_FRAME_PALETTE);
-        FillBgTilemapBufferRect(0, MESSAGE_FRAME_TILE + 3, 0, 15, 1, 4, SE_BATTLE_FRAME_PALETTE);
-        FillBgTilemapBufferRect(0, MESSAGE_FRAME_TILE + 4, 29, 15, 1, 4, SE_BATTLE_FRAME_PALETTE);
-        FillBgTilemapBufferRect(0, MESSAGE_FRAME_TILE + 5, 0, 19, 1, 1, SE_BATTLE_FRAME_PALETTE);
-        FillBgTilemapBufferRect(0, MESSAGE_FRAME_TILE + 6, 1, 19, 28, 1, SE_BATTLE_FRAME_PALETTE);
-        FillBgTilemapBufferRect(0, MESSAGE_FRAME_TILE + 7, 29, 19, 1, 1, SE_BATTLE_FRAME_PALETTE);
+        DrawBattleFrameAroundWindow(B_WIN_MSG);
         FillWindowPixelBuffer(B_WIN_MSG, PIXEL_FILL(SE_BATTLE_MESSAGE_FILL_COLOR));
         PutWindowTilemap(B_WIN_MSG);
         CopyWindowToVram(B_WIN_MSG, COPYWIN_FULL);
