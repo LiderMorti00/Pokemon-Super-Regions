@@ -1866,7 +1866,7 @@ const struct Tileset gTileset_Rustboro_Sinnoh =
     .palettes = gTilesetPalettes_Rustboro_Sinnoh,
     .metatiles = gMetatiles_Rustboro_Sinnoh,
     .metatileAttributes = gMetatileAttributes_Rustboro_Sinnoh,
-    .callback = InitTilesetAnim_Rustboro,
+    .callback = InitTilesetAnim_Rustboro_Sinnoh,
 };
 
 const struct Tileset gTileset_Shop_Sinnoh =

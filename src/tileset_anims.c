@@ -839,6 +839,34 @@ static void TilesetAnim_Rustboro(u16 timer)
         QueueAnimTiles_Rustboro_WindyWater(timer / 8, 7);
 }
 
+static const u16 sTilesetAnims_Jubilife_Fountain[] =
+    INCGFX_U16("data/tilesets/secondary/rustboro_sinnoh/anim/jubilife_fountain.png", ".4bpp");
+
+static void TilesetAnim_Rustboro_Sinnoh(u16 timer)
+{
+    TilesetAnim_Rustboro(timer);
+    if (timer % 8 == 0)
+    {
+        const u32 tilesPerFrame = 4;
+        const u32 wordsPerTile = TILE_SIZE_4BPP / sizeof(u16);
+        const u32 wordsPerFrame = tilesPerFrame * wordsPerTile;
+        const u32 frameCount = ARRAY_COUNT(sTilesetAnims_Jubilife_Fountain) / wordsPerFrame;
+        const u16 *frame = &sTilesetAnims_Jubilife_Fountain[(timer / 8 % frameCount) * wordsPerFrame];
+
+        // The fountain's upper jet uses two separate tiles; the lower jet tiles are adjacent.
+        AppendTilesetAnimToBuffer(frame, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(0x2CF)), TILE_SIZE_4BPP);
+        AppendTilesetAnimToBuffer(frame + wordsPerTile, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(0x31C)), TILE_SIZE_4BPP);
+        AppendTilesetAnimToBuffer(frame + 2 * wordsPerTile, (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(0x362)), 2 * TILE_SIZE_4BPP);
+    }
+}
+
+void InitTilesetAnim_Rustboro_Sinnoh(void)
+{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = sPrimaryTilesetAnimCounterMax;
+    sSecondaryTilesetAnimCallback = TilesetAnim_Rustboro_Sinnoh;
+}
+
 static void TilesetAnim_Dewford(u16 timer)
 {
     if (timer % 8 == 0)
