@@ -197,7 +197,6 @@ def canon(k):
 wild = json.load(open('src/data/wild_encounters.json'))['wild_encounter_groups'][0]
 TIMES = ('_Morning', '_Day', '_Evening', '_Night')
 seen_header = {}
-base_species = {}
 locs = defaultdict(list)   # species -> [ [region, place, map, method, lmin, lmax, time] ]
 METHOD = {'land_mons': 'Grass/Cave', 'water_mons': 'Surfing', 'rock_smash_mons': 'Rock Smash', 'hidden_mons': 'Hidden', 'fishing_mons': 'Fishing'}
 ROD = {}
@@ -230,28 +229,25 @@ for e in wild['encounters']:
                 continue
             meth = label if kind != 'fishing_mons' else ROD.get(i, 'Fishing')
             sp = canon(mon['species'])
-            if post_league:
-                # Only what the League adds: species that the normal table lacks.
-                if sp in base_species.get((m, kind), set()):
-                    continue
-                t = 'After Sinnoh League'
-            else:
-                base_species.setdefault((m, kind), set()).add(sp)
-                t = time
+            t = 'After Sinnoh League' if post_league else time
             locs[sp].append([region_place[2], region_place[0], region_place[1], meth, mon['min_level'], mon['max_level'], t, m])
 
 # ---------------------------------------------------------------- output
 def compact_locs(rows):
     agg = {}
     for r, place, sub, meth, lo, hi, time, mapc in rows:
-        k = (r, place, sub, meth, mapc)
+        post_league = time == 'After Sinnoh League'
+        k = (r, place, sub, meth, mapc, post_league)
         a = agg.setdefault(k, [lo, hi, set()])
         a[0] = min(a[0], lo); a[1] = max(a[1], hi); a[2].add(time)
     out = []
-    for (r, place, sub, meth, mapc), (lo, hi, times) in sorted(agg.items()):
+    for (r, place, sub, meth, mapc, post_league), (lo, hi, times) in sorted(agg.items()):
+        other = agg.get((r, place, sub, meth, mapc, not post_league))
+        if post_league and other is not None and other[:2] == [lo, hi]:
+            continue
         tt = '' if 'Any' in times or len(times) >= 3 else '/'.join(sorted(times))
-        if 'After Sinnoh League' in times:
-            tt = 'After Sinnoh League'
+        if not post_league and other is not None and other[:2] != [lo, hi]:
+            tt = f'Before Sinnoh League ({tt})' if tt else 'Before Sinnoh League'
         out.append([r, place, sub, meth, lo, hi, tt, mapc])
     return out
 
