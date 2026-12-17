@@ -11,8 +11,19 @@ Route110_OnResume:
 Route110_OnTransition:
 	call Common_EventScript_SetupRivalGfxId
 	call Common_EventScript_SetupRivalOnBikeGfxId
+	call_if_eq VAR_ROUTE110_STATE, 1, Route110_EventScript_UpdateRivalGiftVisibility
 	call_if_eq VAR_CYCLING_CHALLENGE_STATE, 1, Route110_EventScript_SaveCyclingMusic
 	end
+
+Route110_EventScript_UpdateRivalGiftVisibility:
+	checkitem ITEM_DOWSING_MACHINE
+	goto_if_eq VAR_RESULT, FALSE, Route110_EventScript_ShowRivalForGift
+	setflag FLAG_HIDE_ROUTE_110_RIVAL
+	return
+
+Route110_EventScript_ShowRivalForGift:
+	clearflag FLAG_HIDE_ROUTE_110_RIVAL
+	return
 
 Route110_EventScript_SaveCyclingMusic::
 	savebgm MUS_CYCLING
@@ -424,6 +435,7 @@ Route110_EventScript_MayBattleMudkip::
 Route110_EventScript_MayDefeated::
 	msgbox Route110_Text_MayTakeThis, MSGBOX_DEFAULT
 	call Route110_EventScript_GiveItemfinder
+	goto_if_eq VAR_RESULT, FALSE, Route110_EventScript_RivalGiftPending
 	msgbox Route110_Text_MayExplainItemfinder, MSGBOX_DEFAULT
 	goto Route110_EventScript_RivalExit
 	end
@@ -455,6 +467,7 @@ Route110_EventScript_BrendanBattleMudkip::
 Route110_EventScript_BrendanDefeated::
 	msgbox Route110_Text_BrendanTakeThis, MSGBOX_DEFAULT
 	call Route110_EventScript_GiveItemfinder
+	goto_if_eq VAR_RESULT, FALSE, Route110_EventScript_RivalGiftPending
 	msgbox Route110_Text_BrendanExplainItemfinder, MSGBOX_DEFAULT
 	goto Route110_EventScript_RivalExit
 	end
@@ -464,6 +477,46 @@ Route110_EventScript_GiveItemfinder::
 	goto_if_eq VAR_RESULT, TRUE, Common_EventScript_NopReturn
 	giveitem ITEM_DOWSING_MACHINE
 	return
+
+Route110_EventScript_RivalGiftPending:
+	setvar VAR_ROUTE110_STATE, 1
+	setobjectxy LOCALID_ROUTE110_RIVAL, 34, 54
+	savebgm MUS_DUMMY
+	fadedefaultbgm
+	msgbox Route110_Text_RivalGiftPending, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Route110_EventScript_RivalRetryGift::
+	lock
+	faceplayer
+	goto_if_ne VAR_ROUTE110_STATE, 1, Route110_EventScript_RivalBeforeBattle
+	call Route110_EventScript_GiveItemfinder
+	goto_if_eq VAR_RESULT, FALSE, Route110_EventScript_RivalGiftStillPending
+	msgbox Route110_Text_RivalGiftReceived, MSGBOX_DEFAULT
+	removeobject LOCALID_ROUTE110_RIVAL
+	release
+	end
+
+Route110_EventScript_RivalBeforeBattle:
+	msgbox Route110_Text_RivalBeforeBattle, MSGBOX_DEFAULT
+	release
+	end
+
+Route110_EventScript_RivalGiftStillPending:
+	msgbox Route110_Text_RivalGiftPending, MSGBOX_DEFAULT
+	release
+	end
+
+Route110_Text_RivalGiftPending:
+	.string "Your Bag is full. Make some room,\n"
+	.string "and I'll give you the Dowsing Machine.$"
+
+Route110_Text_RivalGiftReceived:
+	.string "Try using it to find hidden items!$"
+
+Route110_Text_RivalBeforeBattle:
+	.string "Let's battle down on the path!$"
 
 Route110_EventScript_RivalExit::
 	closemessage

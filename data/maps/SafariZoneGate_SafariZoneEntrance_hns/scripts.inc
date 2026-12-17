@@ -12,45 +12,58 @@ SE_J_SafariZoneGate_SafariZoneEntrance_hns_SafariZoneGate_SafariZoneEntrance_Eve
 	msgbox SafariZoneGate_SafariZoneEntrance_Text_Baoba, MSGBOX_NPC
 	end
 
+SafariZoneGate_SafariZoneEntrance_EventScript_WelcomeAttendant::
+	msgbox SafariZoneGate_SafariZoneEntrance_Text_Welcome, MSGBOX_NPC
+	end
+
+SafariZoneGate_SafariZoneEntrance_Text_Welcome:
+	.string "Welcome to Johto's Safari Zone!\p"
+	.string "There are six habitats here. Look\n"
+	.string "around to find different Pokémon\l"
+	.string "in the grass and water.$"
+
 SafariZoneGate_SafariZoneEntrance_EventScript_Boy::
 	lock
 	faceplayer
 	checkitem ITEM_POKEBLOCK_CASE
-	goto_if_eq VAR_RESULT, FALSE, SafariZoneGate_SafariZoneEntrance_EventScript_BoyGiveExtraPokeblockCase
-	msgbox SafariZoneGate_SafariZoneEntrance_Text_Boy, MSGBOX_DEFAULT
-	closemessage
-	release
-	end
-
-SafariZoneGate_SafariZoneEntrance_Text_Boy::
-	.string "Do you know about POKéBLOCK\n"
-	.string "feeders?\p"
-	.string "Putting a POKéBLOCK in the feeder\n"
-	.string "brings out Pokémon with HIDDEN\l"
-	.string "ABILITIES!\p"
-	.string "The type of POKéBLOCK also affects\n"
-	.string "the Pokémon's nature.\p"
-	.string "And best of all, the type of POKéBLOCK\n"
-	.string "you use can attract Pokémon with\l"
-	.string "perfect IVs!\p"
-	.string "Those charts on the wall have all\n"
-	.string "the details.$"
-
-SafariZoneGate_SafariZoneEntrance_EventScript_BoyGiveExtraPokeblockCase::
+	goto_if_eq VAR_RESULT, TRUE, SafariZoneGate_SafariZoneEntrance_EventScript_BoyExplain
 	msgbox SafariZoneGate_SafariZoneEntrance_Text_BoyGiveCase, MSGBOX_DEFAULT
 	giveitem ITEM_POKEBLOCK_CASE
-	closemessage
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+SafariZoneGate_SafariZoneEntrance_EventScript_BoyExplain:
+	msgbox SafariZoneGate_SafariZoneEntrance_Text_Boy, MSGBOX_DEFAULT
 	release
 	end
 
-SafariZoneGate_SafariZoneEntrance_Text_BoyGiveCase::
+SafariZoneGate_SafariZoneEntrance_Text_BoyGiveCase:
 	.string "Here, you seem like you need this.$"
 
+SafariZoneGate_SafariZoneEntrance_Text_Boy:
+	.string "Have you read the charts on the wall?\p"
+	.string "One explains the Safari Game, and\n"
+	.string "the other gives catching tips.$"
+
 SE_J_SafariZoneGate_SafariZoneEntrance_hns_SafariZoneGate_SafariZoneEntrance_EventScript_Chart1::
+	msgbox SafariZoneGate_SafariZoneEntrance_Text_Rules, MSGBOX_SIGN
 	end
 
 SE_J_SafariZoneGate_SafariZoneEntrance_hns_SafariZoneGate_SafariZoneEntrance_EventScript_Chart2::
+	msgbox SafariZoneGate_SafariZoneEntrance_Text_CatchingTips, MSGBOX_SIGN
 	end
+
+SafariZoneGate_SafariZoneEntrance_Text_Rules:
+	.string "Safari Game Rules\p"
+	.string "Entry costs ¥500. Each game gives\n"
+	.string "you 30 Safari Balls and 500 steps.\p"
+	.string "The game ends when you run out of\n"
+	.string "Safari Balls or steps.$"
+
+SafariZoneGate_SafariZoneEntrance_Text_CatchingTips:
+	.string "Safari Catching Tips\p"
+	.string "Throw a Pokéblock the Pokémon\n"
+	.string "likes to make it less likely to flee.\p"
+	.string "Going closer makes them easier to\n"
+	.string "catch, but more likely to flee.$"
 
 SafariZoneGate_SafariZoneEntrance_EventScript_Engineer::
 	lock

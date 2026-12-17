@@ -6074,3 +6074,19 @@ bool8 SE_ResetContestCondition(void)
 
     return TRUE;
 }
+
+bool8 SE_BufferHiddenPowerType(void)
+{
+    u32 slot = gSpecialVar_0x8004;
+    if (slot >= gPartiesCount[B_TRAINER_PLAYER])
+        return FALSE;
+
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][slot];
+    if (GetMonData(mon, MON_DATA_IS_EGG))
+        return FALSE;
+
+    enum Type type = CheckDynamicMoveType(mon, MOVE_HIDDEN_POWER, B_BATTLER_0, MON_OUTSIDE_BATTLE);
+    GetMonNickname(mon, gStringVar1);
+    StringCopy(gStringVar2, gTypesInfo[type].name);
+    return TRUE;
+}

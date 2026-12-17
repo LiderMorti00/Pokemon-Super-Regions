@@ -544,6 +544,39 @@ for j in maps.values():
         if 0x60 <= b <= 0x65 and (v >> 10) & 3:
             err('warp', '%s: warp at (%d,%d) is a step-on warp (behavior 0x%02X) on a solid tile' % (j['name'], x, y, b))
 
+# Exterior shop and Center doors can be displaced by facade edits, and a sign event on the
+# door can intercept A. Check both the actual metatile and where the sign is placed.
+for j in maps.values():
+    if j['map_type'] not in {'MAP_TYPE_TOWN', 'MAP_TYPE_CITY', 'MAP_TYPE_ROUTE', 'MAP_TYPE_OCEAN_ROUTE'}:
+        continue
+    if _inc is not None and j['name'] not in _inc:
+        continue
+    layout = _layouts.get(j['layout'])
+    if not layout or not all(layout.get(key) in _ts_hdr for key in ('primary_tileset', 'secondary_tileset')):
+        continue
+    doors = [warp for warp in j.get('warp_events') or []
+             if re.search(r'_POKEMON_CENTER_1F(?:_|$)|_MART(?:_|$)', warp['dest_map'])]
+    if not doors:
+        continue
+    signs = {(bg['x'], bg['y']) for bg in j.get('bg_events') or [] if bg['type'] == 'sign'}
+    tiles = open(layout['blockdata_filepath'], 'rb').read()
+    primary, secondary = (_ts_attr[_ts_hdr[layout[key]]] for key in ('primary_tileset', 'secondary_tileset'))
+    frlg = layout.get('layout_version') == 'frlg'
+    stride, first_secondary = (4, 640) if frlg else (2, 512)
+    for warp in doors:
+        x, y = warp['x'], warp['y']
+        if not (0 <= x < layout['width'] and 0 <= y < layout['height']):
+            continue
+        index = 2 * (y * layout['width'] + x)
+        metatile = int.from_bytes(tiles[index:index + 2], 'little') & 0x3ff
+        attrs = primary if metatile < first_secondary else secondary
+        offset = (metatile % first_secondary) * stride
+        behavior = int.from_bytes(attrs[offset:offset + stride], 'little') & (0x1ff if frlg else 0xff)
+        if behavior not in {0x60, 0x62, 0x63, 0x64, 0x65, 0x69}:
+            err('warp', f"{j['name']}: shop/Center warp at ({x},{y}) has no door or entrance behavior")
+        if (x, y) in signs:
+            err('warp', f"{j['name']}: shop/Center warp at ({x},{y}) overlaps a sign")
+
 # Sinnoh stairs that are plain floor tiles (normal/cave/grass behaviors below 0x0D, passable) never fire their warp: the
 # player walks over them. Galactic HQ and Lost Tower had such stairs. They need a coord trigger
 # on the tile that runs `warp`. The Pokemon League room entrances are arrival points only

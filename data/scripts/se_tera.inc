@@ -252,7 +252,8 @@ SE_TERA_Text_GeetaOrbExplain:
 	.string "Terastallize once per battle.\p"
 	.string "It stays charged between battles.\p"
 	.string "Each Pokémon has its own Tera Type.\n"
-	.string "You can see it in its summary.$"
+	.string "Look for the crystal type icon on\l"
+	.string "the first page of its summary.$"
 
 SE_TERA_Text_TeraBlastTM:
 	.string "This TM teaches Tera Blast.\p"
