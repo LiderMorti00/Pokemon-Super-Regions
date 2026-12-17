@@ -110,6 +110,7 @@ VerdanturfTown_WandasHouse_EventScript_WallysAuntEverGrande::
 
 @ Super Emerald: WALLY's journey (VAR_SE_WALLY_QUEST)
 VerdanturfTown_WandasHouse_EventScript_WallyBackHome::
+	call SE_EventScript_WallyMysticTicket
 	msgbox VerdanturfTown_WandasHouse_Text_WallyBackHome, MSGBOX_DEFAULT
 	release
 	end

@@ -3442,11 +3442,15 @@ static void DoBattleIntro(void)
         {
             gBattleStruct->eventState.beforeFirstTurn = 0;
             gBattleStruct->switchInBattlerCounter = 0;
-            Ai_InitPartyStruct(); // Save mons party counts, and first 2/4 mons on the battlefield.
+            // The Safari player has a ball counter instead of a battling Pokémon.
+            if (!HasAnyBattleFlags(BATTLE_TYPE_SAFARI))
+                Ai_InitPartyStruct();
 
-            // mark all battlers as sent out
             for (battler = 0; battler < gBattlersCount; battler++)
-                GetBattlerPartyState(battler)->sentOut = TRUE;
+            {
+                if (!HasAnyBattleFlags(BATTLE_TYPE_SAFARI) || !IsOnPlayerSide(battler))
+                    GetBattlerPartyState(battler)->sentOut = TRUE;
+            }
 
             InitializeStartingStatus();
             gBattleMainFunc = TryDoEventsBeforeFirstTurn;
@@ -3483,18 +3487,22 @@ static void TryDoEventsBeforeFirstTurn(void)
     {
     case FIRST_TURN_EVENTS_START:
         LoadIndicatorSpritesGfx();
-        // Set invalid mons as absent(for example when starting a double battle with only one Pokémon).
-        if (!HasAnyBattleFlags(BATTLE_TYPE_SAFARI))
+        if (HasAnyBattleFlags(BATTLE_TYPE_SAFARI))
         {
-            for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
+            gBattleTurnCounter = 0;
+            gBattleStruct->eventState.beforeFirstTurn = FIRST_TURN_EVENTS_END;
+            break;
+        }
+
+        // Set invalid mons as absent (for example, in a double battle with only one Pokémon).
+        for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
+        {
+            gBattleStruct->monToSwitchIntoId[battler] = PARTY_SLOT_NONE;
+            struct Pokemon *mon = GetBattlerMon(battler);
+            if (!IsBattlerAlive(battler) || gBattleMons[battler].species == SPECIES_NONE || GetMonData(mon, MON_DATA_IS_EGG))
             {
-                gBattleStruct->monToSwitchIntoId[battler] = PARTY_SLOT_NONE; // Included here because switches can happen before during set ups (eg. eject pack)
-                struct Pokemon *mon = GetBattlerMon(battler);
-                if (!IsBattlerAlive(battler) || gBattleMons[battler].species == SPECIES_NONE || GetMonData(mon, MON_DATA_IS_EGG))
-                {
-                    gAbsentBattlerFlags |= 1u << battler;
-                    gBattleStruct->battlerState[battler].notOnField = TRUE;
-                }
+                gAbsentBattlerFlags |= 1u << battler;
+                gBattleStruct->battlerState[battler].notOnField = TRUE;
             }
         }
 
@@ -3563,12 +3571,6 @@ static void TryDoEventsBeforeFirstTurn(void)
         gBattleStruct->eventState.beforeFirstTurn++;
         break;
     case FIRST_TURN_SWITCH_IN_EVENTS:
-        // In the Safari Zone the trainer faces the wild Pokémon directly.
-        if (HasAnyBattleFlags(BATTLE_TYPE_SAFARI))
-        {
-            gBattleStruct->eventState.beforeFirstTurn = FIRST_TURN_EVENTS_END;
-            break;
-        }
         gBattleStruct->eventState.switchIn = 0;
         for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
             gBattleStruct->battlerState[battler].switchIn = TRUE;

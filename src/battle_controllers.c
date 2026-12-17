@@ -2734,16 +2734,14 @@ void BtlController_HandleStatusIconUpdate(enum BattlerId battler)
 {
     if (!IsBattleSEPlaying(battler))
     {
-        struct Pokemon *mon = GetBattlerMon(battler);
-
         if (IsControllerSafari(battler))
         {
-            UpdateHealthboxAttribute(gHealthboxSpriteIds[battler], mon, HEALTHBOX_SAFARI_BALLS_TEXT);
+            UpdateHealthboxAttribute(gHealthboxSpriteIds[battler], NULL, HEALTHBOX_SAFARI_BALLS_TEXT);
             BtlController_Complete(battler);
         }
         else
         {
-            UpdateHealthboxAttribute(gHealthboxSpriteIds[battler], mon, HEALTHBOX_STATUS_ICON);
+            UpdateHealthboxAttribute(gHealthboxSpriteIds[battler], GetBattlerMon(battler), HEALTHBOX_STATUS_ICON);
             gBattleSpritesDataPtr->healthBoxesData[battler].statusAnimActive = 0;
             gBattlerControllerFuncs[battler] = Controller_WaitForStatusAnimation;
             if (gTestRunnerEnabled && BattlerIsRecorded(battler))

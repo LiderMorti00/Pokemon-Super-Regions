@@ -113,10 +113,12 @@ static void Side_Wally(struct JournalBuilder *b)
     struct JournalEntry *e;
     u32 stage = VarGet(VAR_SE_WALLY_QUEST);
 
-    if (stage == 0)
+    if (stage == 0 && !FlagGet(FLAG_SE_JOHTO_INITIALIZED))
         return;
     e = Add(b, JOURNAL_SECTION_SIDE, COMPOUND_STRING("Wally's Journey"));
-    if (stage == 1)
+    if (stage == 0)
+        SET(e, "JOHTO · ECRUTEAK CITY", "Wally left Victory Road to travel.\nLook for him in Ecruteak City.");
+    else if (stage == 1)
         SET(e, "KANTO · CELADON CITY", "Wally headed east to Kanto. Look for\nhim in Celadon City.");
     else if (stage == 2 && !FlagGet(FLAG_SE_SINNOH_LEAGUE_CLEARED))
         SET(e, "SINNOH · HEARTHOME CITY", "Wally is in Hearthome City. He wants\nto battle after you win the Sinnoh\nLeague.");

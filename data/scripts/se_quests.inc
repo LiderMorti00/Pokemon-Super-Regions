@@ -25,14 +25,14 @@ SE_EventScript_WallyJohto::
 	lock
 	faceplayer
 	msgbox SE_Text_WallyJohto, MSGBOX_DEFAULT
-	call SE_EventScript_WallyMysticTicket @ in case the player left HOENN before meeting him at VICTORY ROAD
+	call SE_EventScript_WallyMysticTicket
 	setvar VAR_SE_WALLY_QUEST, 1
 	goto SE_EventScript_QuestLeave
 
 SE_EventScript_WallyKanto::
 	lock
 	faceplayer
-	call SE_EventScript_WallyMysticTicket @ in case the player left HOENN before meeting him at VICTORY ROAD
+	call SE_EventScript_WallyMysticTicket
 	goto_if_defeated TRAINER_SE_WALLY_KANTO, SE_EventScript_WallyKanto_Reward
 	msgbox SE_Text_WallyKanto, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, SE_EventScript_WallyNotNow
@@ -49,6 +49,7 @@ SE_EventScript_WallyKanto_Reward::
 SE_EventScript_WallySinnoh::
 	lock
 	faceplayer
+	call SE_EventScript_WallyMysticTicket
 	goto_if_defeated TRAINER_SE_WALLY_SINNOH, SE_EventScript_WallySinnoh_Reward
 	goto_if_unset FLAG_SE_SINNOH_LEAGUE_CLEARED, SE_EventScript_WallySinnohWait
 	msgbox SE_Text_WallySinnoh, MSGBOX_YESNO

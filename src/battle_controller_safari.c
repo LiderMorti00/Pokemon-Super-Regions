@@ -340,7 +340,7 @@ static void SafariHandleFaintingCry(enum BattlerId battler)
 
 static void SafariHandleIntroTrainerBallThrow(enum BattlerId battler)
 {
-    UpdateHealthboxAttribute(gHealthboxSpriteIds[battler], GetBattlerMon(battler), HEALTHBOX_SAFARI_ALL_TEXT);
+    UpdateHealthboxAttribute(gHealthboxSpriteIds[battler], NULL, HEALTHBOX_SAFARI_ALL_TEXT);
     StartHealthboxSlideIn(battler);
     SetHealthboxSpriteVisible(gHealthboxSpriteIds[battler]);
     gBattlerControllerFuncs[battler] = Controller_WaitForHealthbox;

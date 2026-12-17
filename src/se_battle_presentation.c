@@ -418,7 +418,6 @@ static const struct SEBattleScenery *GetMapBattleScenery(u16 map)
     case MAP_TIN_TOWER_8F_HNS:
     case MAP_TIN_TOWER_9F_HNS:
         return &sWoodenTower;
-    case MAP_RUSTURF_TUNNEL:
     case MAP_OREBURGH_MINE_B1F_SINNOH:
     case MAP_OREBURGH_MINE_B2F_SINNOH:
     case MAP_IRON_ISLAND_1F_SINNOH:
