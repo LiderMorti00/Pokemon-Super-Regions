@@ -144,25 +144,11 @@
   ],
   "warp_events": [
     {
-      "x": 8,
-      "y": 3,
-      "elevation": 3,
-      "dest_map": "MAP_POKEMON_MANSION_2F",
-      "dest_warp_id": "0"
-    },
-    {
-      "x": 34,
-      "y": 18,
-      "elevation": 3,
-      "dest_map": "MAP_POKEMON_MANSION_2F",
-      "dest_warp_id": "1"
-    },
-    {
       "x": 17,
       "y": 11,
       "elevation": 3,
       "dest_map": "MAP_POKEMON_MANSION_2F",
-      "dest_warp_id": "3"
+      "dest_warp_id": "1"
     },
     {
       "x": 18,
@@ -183,7 +169,7 @@
       "y": 18,
       "elevation": 3,
       "dest_map": "MAP_POKEMON_MANSION_2F",
-      "dest_warp_id": "4"
+      "dest_warp_id": "2"
     },
     {
       "x": 20,
@@ -197,7 +183,7 @@
       "y": 18,
       "elevation": 3,
       "dest_map": "MAP_POKEMON_MANSION_2F",
-      "dest_warp_id": "4"
+      "dest_warp_id": "2"
     }
   ],
   "coord_events": [],

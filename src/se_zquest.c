@@ -244,7 +244,8 @@ bool32 SE_ShouldHideLegend(u16 flagId, mapsec_u16_t mapSection)
     switch (flagId)
     {
     case FLAG_HIDE_MOLTRES:
-        return mapSection == MAPSEC_MT_SILVER && !FlagGet(FLAG_SE_JOHTO_LEAGUE_CLEARED);
+        return mapSection == MAPSEC_MT_SILVER
+            && (!FlagGet(FLAG_SE_JOHTO_LEAGUE_CLEARED) || FlagGet(FLAG_FOUGHT_MOLTRES));
     case FLAG_SN_HIDE_REGISTEEL:
         return mapSection == MAPSEC_IRON_RUINS && !FlagGet(FLAG_SE_SINNOH_LEAGUE_CLEARED);
     case FLAG_SN_HIDE_REGIROCK:

@@ -56,6 +56,7 @@ COMMON_DATA u8 gSelectedObjectEvent = 0;
 static void GetInFrontOfPlayerPosition(struct MapPosition *);
 static u16 GetPlayerCurMetatileBehavior(int);
 static bool8 TryStartInteractionScript(struct MapPosition *, u16, enum Direction);
+static const u8 *GetHiddenItemScript(const struct BgEvent *bgEvent);
 static const u8 *GetInteractionScript(struct MapPosition *, u8, enum Direction);
 static const u8 *GetInteractedObjectEventScript(struct MapPosition *, u8, enum Direction);
 static const u8 *GetInteractedBackgroundEventScript(struct MapPosition *, u8, enum Direction);
@@ -342,6 +343,13 @@ static const u8 *GetInteractionScript(struct MapPosition *position, u8 metatileB
     if (script != NULL)
         return script;
 
+    struct MapPosition currentPosition;
+    GetPlayerPosition(&currentPosition);
+    const struct BgEvent *bgEvent = GetBackgroundEventAtPosition(&gMapHeader,
+        currentPosition.x - MAP_OFFSET, currentPosition.y - MAP_OFFSET, currentPosition.elevation);
+    if (bgEvent != NULL && bgEvent->kind == BG_EVENT_HIDDEN_ITEM)
+        return GetHiddenItemScript(bgEvent);
+
     return NULL;
 }
 
@@ -475,12 +483,7 @@ static const u8 *GetInteractedBackgroundEventScript(struct MapPosition *position
     case BG_EVENT_HIDDEN_ITEM:
         if (bgEvent->bgUnion.hiddenItem.underfoot == TRUE)
             return NULL;
-        gSpecialVar_0x8004 = bgEvent->bgUnion.hiddenItem.hiddenItemId + FLAG_HIDDEN_ITEMS_START;
-        gSpecialVar_0x8005 = bgEvent->bgUnion.hiddenItem.item;
-        gSpecialVar_0x8009 = bgEvent->bgUnion.hiddenItem.quantity;
-        if (FlagGet(gSpecialVar_0x8004) == TRUE)
-            return NULL;
-        return EventScript_HiddenItemScript;
+        return GetHiddenItemScript(bgEvent);
     case BG_EVENT_SECRET_BASE:
         if (direction == DIR_NORTH)
         {
@@ -492,6 +495,18 @@ static const u8 *GetInteractedBackgroundEventScript(struct MapPosition *position
     }
 
     return bgEvent->bgUnion.script;
+}
+
+static const u8 *GetHiddenItemScript(const struct BgEvent *bgEvent)
+{
+    u16 flag = bgEvent->bgUnion.hiddenItem.hiddenItemId + FLAG_HIDDEN_ITEMS_START;
+    if (FlagGet(flag))
+        return NULL;
+
+    gSpecialVar_0x8004 = flag;
+    gSpecialVar_0x8005 = bgEvent->bgUnion.hiddenItem.item;
+    gSpecialVar_0x8009 = bgEvent->bgUnion.hiddenItem.quantity;
+    return EventScript_HiddenItemScript;
 }
 
 static const u8 *GetInteractedMetatileScript(struct MapPosition *position, u8 metatileBehavior, enum Direction direction)
