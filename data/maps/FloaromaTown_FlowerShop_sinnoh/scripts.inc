@@ -36,7 +36,8 @@ FloaromaTown_FlowerShop_EventScript_SNSprayduckDone::
 FloaromaTown_FlowerShop_EventScript_SNSprayduck::
 	lock
 	faceplayer
-	goto_if_set FLAG_SN_RECEIVED_SPRAYDUCK, FloaromaTown_FlowerShop_EventScript_SNSprayduckDone
+	checkitem ITEM_WAILMER_PAIL
+	goto_if_eq VAR_RESULT, TRUE, FloaromaTown_FlowerShop_EventScript_SNSprayduckDone
 	msgbox FloaromaTown_FlowerShop_Text_SNSpray1, MSGBOX_DEFAULT
 	giveitem ITEM_WAILMER_PAIL
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull

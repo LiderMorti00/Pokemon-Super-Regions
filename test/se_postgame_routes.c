@@ -83,6 +83,21 @@ TEST("SE postgame: Kanto and the Sevii Islands first, then Sinnoh")
     EXPECT(SeIsShipRouteOpen(SE_PORT_SLATEPORT, SE_PORT_CANALAVE));
 }
 
+TEST("SE postgame: Canalave remains reachable in older saves without an arrival record")
+{
+    static const u16 legacyFlags[] = {FLAG_SE_SINNOH_INITIALIZED, FLAG_SE_RECEIVED_CANALAVE_TICKET};
+
+    for (u32 i = 0; i < ARRAY_COUNT(legacyFlags); i++)
+    {
+        EXPECT(!SeIsShipRouteOpen(SE_PORT_SLATEPORT, SE_PORT_CANALAVE));
+        FlagSet(legacyFlags[i]);
+        EXPECT(SeIsShipRouteOpen(SE_PORT_SLATEPORT, SE_PORT_CANALAVE));
+        EXPECT(SeIsShipRouteOpen(SE_PORT_OLIVINE, SE_PORT_CANALAVE));
+        EXPECT(SeIsShipRouteOpen(SE_PORT_VERMILION, SE_PORT_CANALAVE));
+        FlagClear(legacyFlags[i]);
+    }
+}
+
 TEST("SE postgame: the port card names what a closed route still needs")
 {
     SetUpJohtoLeagueCleared();

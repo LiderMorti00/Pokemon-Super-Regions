@@ -1352,7 +1352,7 @@ SE_ZQ_EventScript_LusamineCape::
 	lock
 	faceplayer
 	textcolor NPC_TEXT_COLOR_FEMALE
-	call_if_set FLAG_SE_ZQ_LUSAMINE_WON, SE_ZQ_EventScript_LusamineCheckReward
+	goto_if_set FLAG_SE_ZQ_LUSAMINE_WON, SE_ZQ_EventScript_LusamineCheckReward
 	call_if_unset FLAG_SE_LEG_NIHILEGO, SE_ZQ_EventScript_LusamineNihilegoPresent
 	call_if_set FLAG_SE_LEG_NIHILEGO, SE_ZQ_EventScript_LusamineNihilegoCaught
 	msgbox SE_ZQ_Text_LusamineAnomalyHints
@@ -1376,7 +1376,7 @@ SE_ZQ_EventScript_LusamineAfter::
 
 SE_ZQ_EventScript_LusamineCheckReward::
 	goto_if_unset FLAG_SE_ZC_GOT_PSYCHIUM, SE_ZQ_EventScript_LusamineReward
-	return
+	goto SE_ZQ_EventScript_LusamineAfter
 
 SE_ZQ_EventScript_LusamineNihilegoPresent::
 	msgbox SE_ZQ_Text_LusamineCape
@@ -1448,7 +1448,7 @@ SE_ZQ_EventScript_Gladion::
 	lock
 	faceplayer
 	textcolor NPC_TEXT_COLOR_MALE
-	call_if_set FLAG_SE_ZQ_GLADION_WON, SE_ZQ_EventScript_GladionCheckReward
+	goto_if_set FLAG_SE_ZQ_GLADION_WON, SE_ZQ_EventScript_GladionCheckReward
 	msgbox SE_ZQ_Text_GladionIntro
 	msgbox SE_ZQ_Text_GladionOffer, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, SE_ZQ_EventScript_GladionLater
@@ -1470,7 +1470,7 @@ SE_ZQ_EventScript_GladionAfter::
 
 SE_ZQ_EventScript_GladionCheckReward::
 	goto_if_unset FLAG_SE_ZC_GOT_DARKINIUM, SE_ZQ_EventScript_GladionReward
-	return
+	goto SE_ZQ_EventScript_GladionAfter
 
 SE_ZQ_EventScript_GladionLater::
 	msgbox SE_ZQ_Text_GladionLater

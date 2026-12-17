@@ -2488,6 +2488,26 @@ void CB2_ContinueSavedGame(void)
     if (gSaveFileStatus == SAVE_STATUS_ERROR)
         ResetWinStreaks();
 
+    if (GetBugContestFlag())
+    {
+        // A saved contest contains the original party, so end the temporary session on Continue.
+        bool32 sideGate = VarGet(VAR_TEMP_1) == 1 || VarGet(VAR_BUG_CONTEST_STATE) == 5;
+        ExitBugContestMode();
+        RemoveSportBalls();
+        VarSet(VAR_BUG_CONTEST_STATE, 0);
+        SetWarpDestination(MAP_GROUP(MAP_GATE_NATIONAL_PARK_HNS), MAP_NUM(MAP_GATE_NATIONAL_PARK_HNS),
+                           WARP_ID_NONE, sideGate ? 35 : 7, sideGate ? 7 : 2);
+        WarpIntoMap();
+        ClearContinueGameWarpStatus();
+        ResetInitialPlayerAvatarState();
+        PlayTimeCounter_Start();
+        ScriptContext_Init();
+        UnlockPlayerFieldControls();
+        InitMatchCallCounters();
+        SetMainCallback2(CB2_LoadMap);
+        return;
+    }
+
     LoadSaveblockMapHeader();
     // Older saves could keep a regional sailing state after leaving the ship.
     u16 savedMap = ((u8)gSaveBlock1Ptr->location.mapGroup << 8) | (u8)gSaveBlock1Ptr->location.mapNum;

@@ -753,3 +753,4 @@ gSpecials::
 	def_special SE_FinishLisiaTourContest
 
 	def_special SE_StartSinnohRoamer
+	def_special SE_TryHyperTraining

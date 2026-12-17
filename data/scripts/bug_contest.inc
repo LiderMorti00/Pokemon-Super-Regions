@@ -46,15 +46,30 @@ BugContestEventScript_Judging::
 	call_if_eq VAR_RESULT, 2, BugContest_EventScript_Second
 	call_if_eq VAR_RESULT, 3, BugContest_EventScript_Third
 	special TransferBugContestMon
+	call BugContest_EventScript_ShowTransferResult
 	delay 20
 	giveitem VAR_0x8005
-	msgbox BugContest_Text_TransferAndReturn, MSGBOX_DEFAULT
 	playse SE_SUCCESS
 	waitse
 	msgbox BugContest_Text_TakePartInFuture, MSGBOX_DEFAULT
 	closemessage
 	goto BugContest_EventScript_End
 	end
+
+BugContest_EventScript_ShowTransferResult::
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, BugContest_EventScript_TransferToParty
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, BugContest_EventScript_NoRoomForCatch
+BugContest_EventScript_TransferToPC::
+	msgbox BugContest_Text_TransferAndReturn, MSGBOX_DEFAULT
+	return
+
+BugContest_EventScript_TransferToParty::
+	msgbox BugContest_Text_TransferToParty, MSGBOX_DEFAULT
+	return
+
+BugContest_EventScript_NoRoomForCatch::
+	msgbox BugContest_Text_NoRoomForCatch, MSGBOX_DEFAULT
+	return
 
 BugContest_EventScript_Didntcatch::
 	msgbox BugContest_Text_DidntCatch, MSGBOX_DEFAULT
@@ -105,8 +120,8 @@ BugContest_EventScript_Third::
 
 BugContest_EventScript_End::
 	setflag FLAG_DAILY_BUG_CONTEST_COMPLETED
-	special HealPlayerParty
 	special LoadPlayerParty
+	special HealPlayerParty
 	special ExitBugContestMode
 	setvar VAR_BUG_CONTEST_STATE, 0
 	special RemoveSportBalls
@@ -200,3 +215,11 @@ BugContest_Text_TransferAndReturn:
 	.string "Your chosen BUG Pokémon will now\n"
 	.string "be sent to the PC and your party\l"
 	.string "will be returned to you.$"
+
+BugContest_Text_TransferToParty:
+	.string "Your PC is full, so your catch will\n"
+	.string "join the rest of your party.$"
+
+BugContest_Text_NoRoomForCatch:
+	.string "Your PC and party are full, so we\n"
+	.string "can't send you the Pokémon you caught.$"

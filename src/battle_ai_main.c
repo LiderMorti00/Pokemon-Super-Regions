@@ -875,7 +875,7 @@ void SetAiLogicDataForTurn(struct AiLogicData *aiData)
         aiData->reverseBattlerLogicOrder = RandomPercentage(RNG_AI_REVERSE_BATTLER_LOGIC_ORDER, GetConfig(AI_REVERSE_BATTLER_LOGIC_ORDER_CHANCE));
     }
 
-    if (!IsSmartBattle())
+    if (HasAnyBattleFlags(BATTLE_TYPE_SAFARI) || !IsSmartBattle())
         return;
 
     gAiLogicData->aiCalcInProgress = TRUE;

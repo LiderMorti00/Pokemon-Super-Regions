@@ -58,6 +58,8 @@ Route11_EastEntrance_2F_EventScript_Aide::
 	faceplayer
 	call Route11_EastEntrance_2F_EventScript_GetAideRequestInfo
 	goto_if_set FLAG_GOT_ITEMFINDER, Route11_EastEntrance_2F_EventScript_AlreadyGotItemfinder
+	checkitem ITEM_DOWSING_MACHINE
+	goto_if_eq VAR_RESULT, TRUE, Route11_EastEntrance_2F_EventScript_AlreadyGotItemfinder
 	msgbox Route11_EastEntrance_2F_Text_GiveItemfinderIfCaught30, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, Aide_EventScript_DeclineCheckMons
 	setvar VAR_0x8004, 0
@@ -66,9 +68,9 @@ Route11_EastEntrance_2F_EventScript_Aide::
 	call Route11_EastEntrance_2F_EventScript_GetAideRequestInfo
 	goto_if_lt VAR_0x8006, REQUIRED_CAUGHT_MONS, Aide_EventScript_HaventCaughtEnough
 	msgbox Route11_EastEntrance_2F_Text_GreatHereYouGo
-	checkitemspace ITEM_ITEMFINDER
+	checkitemspace ITEM_DOWSING_MACHINE
 	goto_if_eq VAR_RESULT, FALSE, Aide_EventScript_NoRoomForItem
-	giveitem_msg Route11_EastEntrance_2F_Text_ReceivedItemfinderFromAide, ITEM_ITEMFINDER
+	giveitem_msg Route11_EastEntrance_2F_Text_ReceivedItemfinderFromAide, ITEM_DOWSING_MACHINE
 	setflag FLAG_GOT_ITEMFINDER
 	msgbox Route11_EastEntrance_2F_Text_ExplainItemfinder
 	release
@@ -81,7 +83,7 @@ Route11_EastEntrance_2F_EventScript_AlreadyGotItemfinder::
 
 Route11_EastEntrance_2F_EventScript_GetAideRequestInfo::
 	buffernumberstring STR_VAR_1, REQUIRED_CAUGHT_MONS
-	bufferitemname STR_VAR_2, ITEM_ITEMFINDER
+	bufferitemname STR_VAR_2, ITEM_DOWSING_MACHINE
 	return
 
 Route11_EastEntrance_2F_Text_GiveItemfinderIfCaught30::
@@ -109,7 +111,7 @@ Route11_EastEntrance_2F_Text_ReceivedItemfinderFromAide::
 Route11_EastEntrance_2F_Text_ExplainItemfinder::
 	.string "There are items on the ground that\n"
 	.string "may be hidden from view.\p"
-	.string "Use the ITEMFINDER to detect any\n"
+	.string "Use the DOWSING MACHINE to find\n"
 	.string "hidden items close to you.\p"
 	.string "The machine is a bit limited.\n"
 	.string "It can't pinpoint item locations.\p"

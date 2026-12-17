@@ -3563,6 +3563,12 @@ static void TryDoEventsBeforeFirstTurn(void)
         gBattleStruct->eventState.beforeFirstTurn++;
         break;
     case FIRST_TURN_SWITCH_IN_EVENTS:
+        // In the Safari Zone the trainer faces the wild Pokémon directly.
+        if (HasAnyBattleFlags(BATTLE_TYPE_SAFARI))
+        {
+            gBattleStruct->eventState.beforeFirstTurn = FIRST_TURN_EVENTS_END;
+            break;
+        }
         gBattleStruct->eventState.switchIn = 0;
         for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
             gBattleStruct->battlerState[battler].switchIn = TRUE;

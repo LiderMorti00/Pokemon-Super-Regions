@@ -40,7 +40,13 @@ GoldenrodCity_DepartmentStoreBasement_EventScript_Item_UltraBall::
 	end
 
 SE_J_GoldenrodCity_DepartmentStoreBasement_hns_GoldenrodCity_DepartmentStoreBasement_EventScript_Item_ExpShare::
+	checkitem ITEM_EXP_SHARE
+	goto_if_eq VAR_RESULT, TRUE, GoldenrodCity_DepartmentStoreBasement_EventScript_AlreadyHasExpShare
 	finditem ITEM_EXP_SHARE
+	end
+
+GoldenrodCity_DepartmentStoreBasement_EventScript_AlreadyHasExpShare::
+	finditem ITEM_EXP_CANDY_M
 	end
 
 GoldenrodCity_DepartmentStoreBasement_EventScript_Item_Ether::

@@ -62,9 +62,9 @@ Ekans
 Level: 48
 
 === TRAINER_YOUNGSTER_JOEY ===
-Name: Joe
-Class: School Kid
-Pic: School Kid M
+Name: Joey
+Class: Youngster Frlg
+Pic: Youngster Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
@@ -77,10 +77,10 @@ Vaporeon
 Level: 55
 
 === TRAINER_YOUNGSTER_DAN ===
-Name: Shannon
-Class: Lass Frlg
-Pic: Lass Frlg
-Gender: Female
+Name: Dan
+Class: Youngster Frlg
+Pic: Youngster Frlg
+Gender: Male
 Music: Serious
 Double Battle: No
 AI: Check Bad Move
@@ -167,9 +167,9 @@ Raticate
 Level: 50
 
 === TRAINER_YOUNGSTER_DAVE ===
-Name: Herman
-Class: Psychic Frlg
-Pic: Psychic M Frlg
+Name: Dave
+Class: Youngster Frlg
+Pic: Youngster Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
@@ -254,9 +254,9 @@ Metapod
 Level: 60
 
 === TRAINER_BUG_CATCHER_COLTON ===
-Name: Ander
-Class: Black Belt Frlg
-Pic: Black Belt Frlg
+Name: Colton
+Class: Bug Catcher Frlg
+Pic: Bug Catcher Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
@@ -272,9 +272,9 @@ Machoke
 Level: 55
 
 === TRAINER_BUG_CATCHER_GREG ===
-Name: Bruce
-Class: Hiker Frlg
-Pic: Hiker Frlg
+Name: Greg
+Class: Bug Catcher Frlg
+Pic: Bug Catcher Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
@@ -290,12 +290,12 @@ Clefairy
 Level: 56
 
 === TRAINER_BUG_CATCHER_JAMES ===
-Name: Zac & Jen
-Class: Cool Couple Frlg
-Pic: Cool Couple Frlg
+Name: James
+Class: Bug Catcher Frlg
+Pic: Bug Catcher Frlg
 Gender: Male
 Music: Serious
-Double Battle: Yes
+Double Battle: No
 AI: Check Bad Move
 
 Dugtrio
@@ -359,12 +359,12 @@ Kakuna
 Level: 47
 
 === TRAINER_BUG_CATCHER_KEIGO ===
-Name: Day & Dani
-Class: Twins Frlg
-Pic: Twins Frlg
-Gender: Female
+Name: Keigo
+Class: Bug Catcher Frlg
+Pic: Bug Catcher Frlg
+Gender: Male
 Music: Serious
-Double Battle: Yes
+Double Battle: No
 AI: Check Bad Move
 
 Plusle
@@ -419,10 +419,10 @@ Venonat
 Level: 51
 
 === TRAINER_LASS_JANICE ===
-Name: Manford
-Class: Black Belt Frlg
-Pic: Black Belt Frlg
-Gender: Male
+Name: Janice
+Class: Lass Frlg
+Pic: Lass Frlg
+Gender: Female
 Music: Cute
 Double Battle: No
 AI: Check Bad Move
@@ -431,10 +431,10 @@ Poliwrath
 Level: 56
 
 === TRAINER_LASS_SALLY ===
-Name: Otis
-Class: Kindler
-Pic: Kindler
-Gender: Male
+Name: Sally
+Class: Lass Frlg
+Pic: Lass Frlg
+Gender: Female
 Music: Cute
 Double Battle: No
 AI: Check Bad Move
@@ -449,10 +449,10 @@ Camerupt
 Level: 56
 
 === TRAINER_LASS_ROBIN ===
-Name: Jimmy
-Class: Youngster Frlg
-Pic: Youngster Frlg
-Gender: Male
+Name: Robin
+Class: Lass Frlg
+Pic: Lass Frlg
+Gender: Female
 Music: Cute
 Double Battle: No
 AI: Check Bad Move
@@ -467,9 +467,9 @@ Parasect
 Level: 55
 
 === TRAINER_LASS_CRISSY ===
-Name: Hope
-Class: Picnicker Frlg
-Pic: Picnicker Frlg
+Name: Crissy
+Class: Lass Frlg
+Pic: Lass Frlg
 Gender: Female
 Music: Cute
 Double Battle: No
@@ -584,10 +584,10 @@ Pikachu
 Level: 50
 
 === TRAINER_LASS_PAIGE ===
-Name: Milton
-Class: Gentleman Frlg
-Pic: Gentleman Frlg
-Gender: Male
+Name: Paige
+Class: Lass Frlg
+Pic: Lass Frlg
+Gender: Female
 Music: Cute
 Double Battle: No
 AI: Check Bad Move
@@ -638,10 +638,10 @@ Pikachu
 Level: 50
 
 === TRAINER_LASS_JULIA ===
-Name: Zeke
-Class: Biker Frlg
-Pic: Biker Frlg
-Gender: Male
+Name: Julia
+Class: Lass Frlg
+Pic: Lass Frlg
+Gender: Female
 Music: Cute
 Double Battle: No
 AI: Check Bad Move
@@ -908,10 +908,10 @@ Sandslash
 Level: 55
 
 === TRAINER_PICNICKER_DIANA ===
-Name: Eddie
-Class: Sailor Frlg
-Pic: Sailor Frlg
-Gender: Male
+Name: Diana
+Class: Picnicker Frlg
+Pic: Picnicker Frlg
+Gender: Female
 Music: Cute
 Double Battle: No
 AI: Check Bad Move
@@ -950,10 +950,10 @@ Pidgey
 Level: 49
 
 === TRAINER_PICNICKER_KELSEY ===
-Name: Pat
-Class: Super Nerd Frlg
-Pic: Super Nerd Frlg
-Gender: Male
+Name: Kelsey
+Class: Picnicker Frlg
+Pic: Picnicker Frlg
+Gender: Female
 Music: Cute
 Double Battle: No
 AI: Check Bad Move
@@ -1007,10 +1007,10 @@ Clefairy
 Level: 51
 
 === TRAINER_PICNICKER_CAROL ===
-Name: Robert
-Class: Pokefan
-Pic: Pokefan M
-Gender: Male
+Name: Carol
+Class: Picnicker Frlg
+Pic: Picnicker Frlg
+Gender: Female
 Music: Cute
 Double Battle: No
 AI: Check Bad Move
@@ -1357,9 +1357,9 @@ Onix
 Level: 47
 
 === TRAINER_HIKER_FRANKLIN ===
-Name: Dudley
-Class: School Kid
-Pic: School Kid M
+Name: Franklin
+Class: Hiker Frlg
+Pic: Hiker Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
@@ -1369,9 +1369,9 @@ Oddish
 Level: 56
 
 === TRAINER_HIKER_NOB ===
-Name: Kevin
-Class: Cooltrainer Frlg
-Pic: Cooltrainer M Frlg
+Name: Nob
+Class: Hiker Frlg
+Pic: Hiker Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
@@ -1387,10 +1387,10 @@ Wartortle
 Level: 56
 
 === TRAINER_HIKER_WAYNE ===
-Name: Laura
-Class: Lass Frlg
-Pic: Lass Frlg
-Gender: Female
+Name: Wayne
+Class: Hiker Frlg
+Pic: Hiker Frlg
+Gender: Male
 Music: Serious
 Double Battle: No
 AI: Check Bad Move
@@ -1564,9 +1564,9 @@ Graveler
 Level: 51
 
 === TRAINER_BIKER_JARED ===
-Name: Kenny
-Class: Hiker Frlg
-Pic: Hiker Frlg
+Name: Jared
+Class: Biker Frlg
+Pic: Biker Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
@@ -1582,10 +1582,10 @@ Golem
 Level: 52
 
 === TRAINER_BIKER_MALIK ===
-Name: Clarice
-Class: Lady Frlg
-Pic: Lady Frlg
-Gender: Female
+Name: Malik
+Class: Biker Frlg
+Pic: Biker Frlg
+Gender: Male
 Music: Serious
 Double Battle: No
 AI: Check Bad Move
@@ -1597,10 +1597,10 @@ Roselia
 Level: 55
 
 === TRAINER_BIKER_ERNEST ===
-Name: Hillary
-Class: Lady Frlg
-Pic: Lady Frlg
-Gender: Female
+Name: Ernest
+Class: Biker Frlg
+Pic: Biker Frlg
+Gender: Male
 Music: Serious
 Double Battle: No
 AI: Check Bad Move
@@ -1612,9 +1612,9 @@ Aipom
 Level: 51
 
 === TRAINER_BIKER_ALEX ===
-Name: Tommy
-Class: School Kid
-Pic: School Kid M
+Name: Alex
+Class: Biker Frlg
+Pic: Biker Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
@@ -1750,9 +1750,9 @@ Koffing
 Level: 53
 
 === TRAINER_BIKER_ISAAC ===
-Name: Connor
-Class: School Kid
-Pic: School Kid M
+Name: Isaac
+Class: Biker Frlg
+Pic: Biker Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
@@ -1762,9 +1762,9 @@ Zigzagoon
 Level: 55
 
 === TRAINER_BIKER_GERALD ===
-Name: Trevor
-Class: Pokefan
-Pic: Pokefan M
+Name: Gerald
+Class: Biker Frlg
+Pic: Biker Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
@@ -2548,12 +2548,12 @@ Poliwhirl
 Level: 51
 
 === TRAINER_GAMER_RICH ===
-Name: Moe & Lulu
-Class: Young Couple Frlg
-Pic: Young Couple Frlg
+Name: Rich
+Class: Gamer Frlg
+Pic: Gamer Frlg
 Gender: Male
 Music: Serious
-Double Battle: Yes
+Double Battle: No
 AI: Check Bad Move
 
 Seedot
@@ -2581,12 +2581,12 @@ Parasect
 Level: 56
 
 === TRAINER_BEAUTY_TAMIA ===
-Name: Jo & Zoe
-Class: Twins Frlg
-Pic: Twins Frlg
+Name: Tamia
+Class: Beauty Frlg
+Pic: Beauty Frlg
 Gender: Female
 Music: Cute
-Double Battle: Yes
+Double Battle: No
 AI: Check Bad Move
 
 Victreebel
@@ -2608,10 +2608,10 @@ Exeggcute
 Level: 52
 
 === TRAINER_BEAUTY_LOLA ===
-Name: Joshua
-Class: Pokefan
-Pic: Pokefan M
-Gender: Male
+Name: Lola
+Class: Beauty Frlg
+Pic: Beauty Frlg
+Gender: Female
 Music: Cute
 Double Battle: No
 AI: Check Bad Move
@@ -2635,12 +2635,12 @@ Pikachu
 Level: 51
 
 === TRAINER_BEAUTY_SHEILA ===
-Name: Tim & Sue
-Class: Young Couple Frlg
-Pic: Young Couple Frlg
-Gender: Male
+Name: Sheila
+Class: Beauty Frlg
+Pic: Beauty Frlg
+Gender: Female
 Music: Cute
-Double Battle: Yes
+Double Battle: No
 AI: Check Bad Move
 
 Kadabra
@@ -2698,10 +2698,10 @@ Luvdisc
 Level: 54
 
 === TRAINER_BEAUTY_GRACE ===
-Name: Johnny
-Class: School Kid
-Pic: School Kid M
-Gender: Male
+Name: Grace
+Class: Beauty Frlg
+Pic: Beauty Frlg
+Gender: Female
 Music: Cute
 Double Battle: No
 AI: Check Bad Move
@@ -2716,10 +2716,10 @@ Victreebel
 Level: 55
 
 === TRAINER_BEAUTY_OLIVIA ===
-Name: Kipp
-Class: School Kid
-Pic: School Kid M
-Gender: Male
+Name: Olivia
+Class: Beauty Frlg
+Pic: Beauty Frlg
+Gender: Female
 Music: Cute
 Double Battle: No
 AI: Check Bad Move
@@ -3230,12 +3230,12 @@ Clefairy
 Level: 56
 
 === TRAINER_BIRD_KEEPER_CHESTER ===
-Name: Kay & Tia
-Class: Twins Frlg
-Pic: Twins Frlg
-Gender: Female
+Name: Chester
+Class: Bird Keeper Frlg
+Pic: Bird Keeper Frlg
+Gender: Male
 Music: Serious
-Double Battle: Yes
+Double Battle: No
 AI: Check Bad Move
 
 Quagsire
@@ -7010,10 +7010,10 @@ Whismur
 Level: 54
 
 === TRAINER_PICNICKER_VALERIE ===
-Name: Alex
-Class: Pokefan
-Pic: Pokefan M
-Gender: Male
+Name: Valerie
+Class: Picnicker Frlg
+Pic: Picnicker Frlg
+Gender: Female
 Music: Cute
 Double Battle: No
 AI: Check Bad Move
@@ -7028,10 +7028,10 @@ Magikarp
 Level: 62
 
 === TRAINER_PICNICKER_GWEN ===
-Name: Tanner
-Class: Camper Frlg
-Pic: Camper Frlg
-Gender: Male
+Name: Gwen
+Class: Picnicker Frlg
+Pic: Picnicker Frlg
+Gender: Female
 Music: Cute
 Double Battle: No
 AI: Check Bad Move
@@ -7142,9 +7142,9 @@ Clefairy
 Level: 51
 
 === TRAINER_CAMPER_JUSTIN ===
-Name: Gail
-Class: Bird Keeper Frlg
-Pic: Bird Keeper Frlg
+Name: Justin
+Class: Camper Frlg
+Pic: Camper Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
@@ -7157,10 +7157,10 @@ Spearow
 Level: 54
 
 === TRAINER_PICNICKER_YAZMIN ===
-Name: Billy
-Class: School Kid
-Pic: School Kid M
-Gender: Male
+Name: Yazmin
+Class: Picnicker Frlg
+Pic: Picnicker Frlg
+Gender: Female
 Music: Cute
 Double Battle: No
 AI: Check Bad Move
@@ -7175,9 +7175,9 @@ Ditto
 Level: 52
 
 === TRAINER_PICNICKER_KINDRA ===
-Name: Eleanor
-Class: Pokefan
-Pic: Pokefan F
+Name: Kindra
+Class: Picnicker Frlg
+Pic: Picnicker Frlg
 Gender: Female
 Music: Cute
 Double Battle: No
@@ -7190,10 +7190,10 @@ Illumise
 Level: 54
 
 === TRAINER_PICNICKER_BECKY ===
-Name: Boone
-Class: Pokefan
-Pic: Pokefan M
-Gender: Male
+Name: Becky
+Class: Picnicker Frlg
+Pic: Picnicker Frlg
+Gender: Female
 Music: Cute
 Double Battle: No
 AI: Check Bad Move
@@ -7349,12 +7349,12 @@ Seaking
 Level: 54
 
 === TRAINER_SIS_AND_BRO_LIL_IAN ===
-Name: Nikki
-Class: Swimmer F Frlg
-Pic: Swimmer F Frlg
-Gender: Female
+Name: Lil & Ian
+Class: Sis And Bro Frlg
+Pic: Sis And Bro Frlg
+Gender: Male
 Music: Serious
-Double Battle: No
+Double Battle: Yes
 AI: Check Bad Move
 
 Seel
@@ -7499,10 +7499,10 @@ Sandshrew
 Level: 54
 
 === TRAINER_LASS_JANICE_2 ===
-Name: Manford
-Class: Black Belt Frlg
-Pic: Black Belt Frlg
-Gender: Male
+Name: Janice
+Class: Lass Frlg
+Pic: Lass Frlg
+Gender: Female
 Music: Cute
 Double Battle: No
 AI: Check Bad Move
@@ -7511,10 +7511,10 @@ Poliwrath
 Level: 59
 
 === TRAINER_LASS_JANICE_3 ===
-Name: Manford
-Class: Black Belt Frlg
-Pic: Black Belt Frlg
-Gender: Male
+Name: Janice
+Class: Lass Frlg
+Pic: Lass Frlg
+Gender: Female
 Music: Cute
 Double Battle: No
 AI: Check Bad Move
@@ -7538,9 +7538,9 @@ Sandshrew
 Level: 57
 
 === TRAINER_HIKER_FRANKLIN_2 ===
-Name: Dudley
-Class: School Kid
-Pic: School Kid M
+Name: Franklin
+Class: Hiker Frlg
+Pic: Hiker Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
@@ -9323,10 +9323,10 @@ Sandslash
 Level: 61
 
 === TRAINER_PICNICKER_KELSEY_2 ===
-Name: Pat
-Class: Super Nerd Frlg
-Pic: Super Nerd Frlg
-Gender: Male
+Name: Kelsey
+Class: Picnicker Frlg
+Pic: Picnicker Frlg
+Gender: Female
 Music: Cute
 Double Battle: No
 AI: Check Bad Move
@@ -9335,10 +9335,10 @@ Porygon
 Level: 59
 
 === TRAINER_PICNICKER_KELSEY_3 ===
-Name: Pat
-Class: Super Nerd Frlg
-Pic: Super Nerd Frlg
-Gender: Male
+Name: Kelsey
+Class: Picnicker Frlg
+Pic: Picnicker Frlg
+Gender: Female
 Music: Cute
 Double Battle: No
 AI: Check Bad Move
@@ -9347,10 +9347,10 @@ Porygon
 Level: 62
 
 === TRAINER_PICNICKER_KELSEY_4 ===
-Name: Pat
-Class: Super Nerd Frlg
-Pic: Super Nerd Frlg
-Gender: Male
+Name: Kelsey
+Class: Picnicker Frlg
+Pic: Picnicker Frlg
+Gender: Female
 Music: Cute
 Double Battle: No
 AI: Check Bad Move
@@ -9803,12 +9803,12 @@ Muk
 Level: 58
 
 === TRAINER_GAMER_RICH_2 ===
-Name: Moe & Lulu
-Class: Young Couple Frlg
-Pic: Young Couple Frlg
+Name: Rich
+Class: Gamer Frlg
+Pic: Gamer Frlg
 Gender: Male
 Music: Serious
-Double Battle: Yes
+Double Battle: No
 AI: Check Bad Move
 
 Seedot
@@ -9863,12 +9863,12 @@ Noctowl
 Level: 57
 
 === TRAINER_BEAUTY_SHEILA_2 ===
-Name: Tim & Sue
-Class: Young Couple Frlg
-Pic: Young Couple Frlg
-Gender: Male
+Name: Sheila
+Class: Beauty Frlg
+Pic: Beauty Frlg
+Gender: Female
 Music: Cute
-Double Battle: Yes
+Double Battle: No
 AI: Check Bad Move
 
 Kadabra
@@ -10025,10 +10025,10 @@ Squirtle
 Level: 59
 
 === TRAINER_BEAUTY_GRACE_2 ===
-Name: Johnny
-Class: School Kid
-Pic: School Kid M
-Gender: Male
+Name: Grace
+Class: Beauty Frlg
+Pic: Beauty Frlg
+Gender: Female
 Music: Cute
 Double Battle: No
 AI: Check Bad Move
@@ -10043,12 +10043,12 @@ Victreebel
 Level: 58
 
 === TRAINER_BIRD_KEEPER_CHESTER_2 ===
-Name: Kay & Tia
-Class: Twins Frlg
-Pic: Twins Frlg
-Gender: Female
+Name: Chester
+Class: Bird Keeper Frlg
+Pic: Bird Keeper Frlg
+Gender: Male
 Music: Serious
-Double Battle: Yes
+Double Battle: No
 AI: Check Bad Move
 
 Quagsire
@@ -10058,12 +10058,12 @@ Quagsire
 Level: 57
 
 === TRAINER_BIRD_KEEPER_CHESTER_3 ===
-Name: Kay & Tia
-Class: Twins Frlg
-Pic: Twins Frlg
-Gender: Female
+Name: Chester
+Class: Bird Keeper Frlg
+Pic: Bird Keeper Frlg
+Gender: Male
 Music: Serious
-Double Battle: Yes
+Double Battle: No
 AI: Check Bad Move
 
 Quagsire
@@ -10073,10 +10073,10 @@ Quagsire
 Level: 60
 
 === TRAINER_PICNICKER_BECKY_2 ===
-Name: Boone
-Class: Pokefan
-Pic: Pokefan M
-Gender: Male
+Name: Becky
+Class: Picnicker Frlg
+Pic: Picnicker Frlg
+Gender: Female
 Music: Cute
 Double Battle: No
 AI: Check Bad Move
@@ -10088,10 +10088,10 @@ Volbeat
 Level: 57
 
 === TRAINER_PICNICKER_BECKY_3 ===
-Name: Boone
-Class: Pokefan
-Pic: Pokefan M
-Gender: Male
+Name: Becky
+Class: Picnicker Frlg
+Pic: Picnicker Frlg
+Gender: Female
 Music: Cute
 Double Battle: No
 AI: Check Bad Move
@@ -10103,10 +10103,10 @@ Volbeat
 Level: 60
 
 === TRAINER_PICNICKER_BECKY_4 ===
-Name: Boone
-Class: Pokefan
-Pic: Pokefan M
-Gender: Male
+Name: Becky
+Class: Picnicker Frlg
+Pic: Picnicker Frlg
+Gender: Female
 Music: Cute
 Double Battle: No
 AI: Check Bad Move
@@ -10346,12 +10346,12 @@ Poliwhirl
 Level: 56
 
 === TRAINER_SIS_AND_BRO_LIL_IAN_2 ===
-Name: Nikki
-Class: Swimmer F Frlg
-Pic: Swimmer F Frlg
-Gender: Female
+Name: Lil & Ian
+Class: Sis And Bro Frlg
+Pic: Sis And Bro Frlg
+Gender: Male
 Music: Serious
-Double Battle: No
+Double Battle: Yes
 AI: Check Bad Move
 
 Seel
@@ -10361,12 +10361,12 @@ Dewgong
 Level: 58
 
 === TRAINER_SIS_AND_BRO_LIL_IAN_3 ===
-Name: Nikki
-Class: Swimmer F Frlg
-Pic: Swimmer F Frlg
-Gender: Female
+Name: Lil & Ian
+Class: Sis And Bro Frlg
+Pic: Sis And Bro Frlg
+Gender: Male
 Music: Serious
-Double Battle: No
+Double Battle: Yes
 AI: Check Bad Move
 
 Seel
@@ -10995,9 +10995,9 @@ Tsareena
 Level: 65
 
 === TRAINER_BUG_CATCHER_COLTON_2 ===
-Name: Ander
-Class: Black Belt Frlg
-Pic: Black Belt Frlg
+Name: Colton
+Class: Bug Catcher Frlg
+Pic: Bug Catcher Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
@@ -11013,9 +11013,9 @@ Machoke
 Level: 58
 
 === TRAINER_BUG_CATCHER_COLTON_3 ===
-Name: Ander
-Class: Black Belt Frlg
-Pic: Black Belt Frlg
+Name: Colton
+Class: Bug Catcher Frlg
+Pic: Bug Catcher Frlg
 Gender: Male
 Music: Serious
 Double Battle: No
@@ -11031,9 +11031,9 @@ Machoke
 Level: 61
 
 === TRAINER_BUG_CATCHER_COLTON_4 ===
-Name: Ander
-Class: Black Belt Frlg
-Pic: Black Belt Frlg
+Name: Colton
+Class: Bug Catcher Frlg
+Pic: Bug Catcher Frlg
 Gender: Male
 Music: Serious
 Double Battle: No

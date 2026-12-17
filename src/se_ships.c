@@ -22,16 +22,18 @@ bool32 SeIsShipRouteOpen(u32 from, u32 to)
     switch (to)
     {
     case SE_PORT_OLIVINE:
-        return HasItem(ITEM_JOHTO_TICKET) || VarGet(VAR_SE_JOHTO_ARRIVAL) != 0;
+        return HasItem(ITEM_JOHTO_TICKET) || VarGet(VAR_SE_JOHTO_ARRIVAL) != 0
+            || FlagGet(FLAG_SE_JOHTO_INITIALIZED) || FlagGet(FLAG_SE_RECEIVED_JOHTO_TICKET);
     case SE_PORT_SLATEPORT:
         if (from == SE_PORT_LILYCOVE)
             return hoennLeague;
         return TRUE;
     case SE_PORT_VERMILION:
         // The Rainbow Pass comes from Kanto and also recovers the route for older saves.
-        return FlagGet(FLAG_SE_KANTO_INITIALIZED) || FlagGet(FLAG_SE_JOHTO_LEAGUE_CLEARED) || HasItem(ITEM_RAINBOW_PASS);
+        return FlagGet(FLAG_SE_JOHTO_LEAGUE_CLEARED) || HasItem(ITEM_RAINBOW_PASS);
     case SE_PORT_CANALAVE:
-        return HasItem(ITEM_CANALAVE_TICKET) || VarGet(VAR_SE_SINNOH_ARRIVAL) != 0;
+        return HasItem(ITEM_CANALAVE_TICKET) || VarGet(VAR_SE_SINNOH_ARRIVAL) != 0
+            || FlagGet(FLAG_SE_SINNOH_INITIALIZED) || FlagGet(FLAG_SE_RECEIVED_CANALAVE_TICKET);
     case SE_PORT_SEVII:
         return HasItem(ITEM_RAINBOW_PASS);
     case SE_PORT_LILYCOVE:

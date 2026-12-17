@@ -24,6 +24,8 @@ Route15_WestEntrance_2F_EventScript_Aide::
 	faceplayer
 	call Route15_WestEntrance_2F_EventScript_GetAideRequestInfo
 	goto_if_set FLAG_GOT_EXP_SHARE_FROM_OAKS_AIDE, Route15_WestEntrance_2F_EventScript_AlreadyGotExpShare
+	checkitem ITEM_EXP_SHARE
+	goto_if_eq VAR_RESULT, TRUE, Route15_WestEntrance_2F_EventScript_AlreadyGotExpShare
 	msgbox Route15_WestEntrance_2F_Text_GiveItemIfCaughtEnough, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, Aide_EventScript_DeclineCheckMons
 	setvar VAR_0x8004, 0
@@ -73,11 +75,10 @@ Route15_WestEntrance_2F_Text_ReceivedItemFromAide::
 	.string "from the AIDE.$"
 
 Route15_WestEntrance_2F_Text_ExplainExpShare::
-	.string "EXP. SHARE is an item to be held\n"
-	.string "by a Pokémon.\p"
-	.string "The Pokémon will receive a share\n"
-	.string "of the EXP. Points without having\l"
-	.string "to battle.$"
+	.string "You can turn the EXP. SHARE on or\n"
+	.string "off from your KEY ITEMS pocket.\p"
+	.string "While it's on, Pokémon in your party\n"
+	.string "share EXP. even if they don't battle.$"
 
 Route15_WestEntrance_2F_Text_LargeShiningBird::
 	.string "Let's see what the binoculars have\n"

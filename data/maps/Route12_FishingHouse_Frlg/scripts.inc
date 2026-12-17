@@ -5,6 +5,8 @@ Route12_FishingHouse_EventScript_FishingGuruBrother::
 	lock
 	faceplayer
 	goto_if_set FLAG_GOT_SUPER_ROD, Route12_FishingHouse_EventScript_CheckMagikarpRecord
+	checkitem ITEM_SUPER_ROD
+	goto_if_eq VAR_RESULT, TRUE, Route12_FishingHouse_EventScript_CheckMagikarpRecord
 	msgbox Route12_FishingHouse_Text_DoYouLikeToFish, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, Route12_FishingHouse_EventScript_GiveSuperRod
 	msgbox Route12_FishingHouse_Text_OhThatsDisappointing

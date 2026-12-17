@@ -265,6 +265,40 @@ void ReducePlayerPartyToSelectedMons(void)
     SE_PwtScaleParty(); // Super Emerald: level 50 in the PWT
 }
 
+bool32 SE_TryHyperTraining(void)
+{
+    u32 partyIndex = gSpecialVar_0x8004;
+    u32 stat = gSpecialVar_0x8005;
+    bool32 trainAll = stat == NUM_STATS;
+    enum Item cap = trainAll ? ITEM_GOLD_BOTTLE_CAP : ITEM_BOTTLE_CAP;
+    bool8 trained = TRUE;
+    u32 stats = 0;
+
+    if (partyIndex >= PARTY_SIZE || stat > NUM_STATS)
+        return FALSE;
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][partyIndex];
+    if (GetMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE || GetMonData(mon, MON_DATA_IS_EGG))
+        return FALSE;
+
+    for (u32 i = 0; i < NUM_STATS; i++)
+    {
+        if ((trainAll || i == stat)
+         && !GetMonData(mon, MON_DATA_HYPER_TRAINED_HP + i)
+         && GetMonData(mon, MON_DATA_HP_IV + i) < MAX_PER_STAT_IVS)
+            stats |= 1u << i;
+    }
+    if (!stats || !RemoveBagItem(cap, 1))
+        return FALSE;
+
+    for (u32 i = 0; i < NUM_STATS; i++)
+    {
+        if (stats & (1u << i))
+            SetMonData(mon, MON_DATA_HYPER_TRAINED_HP + i, &trained);
+    }
+    CalculateMonStats(mon);
+    return TRUE;
+}
+
 void CanHyperTrain(struct ScriptContext *ctx)
 {
     u32 stat = ScriptReadByte(ctx);

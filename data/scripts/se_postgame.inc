@@ -523,17 +523,18 @@ SFR_EventScript_RegigigasRan::
 @ ---------------------------------------------------------------------------
 @ Event tickets after becoming Champion
 SE_EventScript_RivalEonTicket::
-	goto_if_set FLAG_SFR_RECEIVED_EON_TICKET, Common_EventScript_NopReturn
+	checkitem ITEM_EON_TICKET
+	goto_if_eq VAR_RESULT, TRUE, SE_EventScript_RivalUnlockEonTicket
 	msgbox SE_Text_RivalEonTicket, MSGBOX_DEFAULT
 	giveitem ITEM_EON_TICKET
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_NopReturn
+	msgbox SE_Text_TicketUseAtLilycove, MSGBOX_DEFAULT
+SE_EventScript_RivalUnlockEonTicket:
 	setflag FLAG_SFR_RECEIVED_EON_TICKET
 	setflag FLAG_ENABLE_SHIP_SOUTHERN_ISLAND
-	msgbox SE_Text_TicketUseAtLilycove, MSGBOX_DEFAULT
 	return
 
 SE_EventScript_BrineyOldSeaMap::
-	goto_if_set FLAG_SFR_RECEIVED_OLD_SEA_MAP, Common_EventScript_NopReturn
 	checkitem ITEM_OLD_SEA_MAP
 	goto_if_eq VAR_RESULT, TRUE, SE_EventScript_BrineyUnlockFarawayIsland
 	msgbox SE_Text_BrineyOldSeaMap, MSGBOX_DEFAULT
@@ -547,16 +548,24 @@ SE_EventScript_BrineyUnlockFarawayIsland:
 	return
 
 SE_EventScript_CozmoAuroraTicket::
-	goto_if_set FLAG_SFR_RECEIVED_AURORA_TICKET, SE_EventScript_CozmoAfterTicket
-	goto_if_set FLAG_RECEIVED_AURORA_TICKET, SE_EventScript_CozmoAfterTicket
+	checkitem ITEM_AURORA_TICKET
+	goto_if_eq VAR_RESULT, TRUE, SE_EventScript_CozmoUnlockBirthIsland
 	msgbox SE_Text_CozmoAuroraTicket, MSGBOX_DEFAULT
 	giveitem ITEM_AURORA_TICKET
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_NopReturn
-	setflag FLAG_SFR_RECEIVED_AURORA_TICKET
-	setflag FLAG_ENABLE_SHIP_BIRTH_ISLAND
 	msgbox SE_Text_TicketUseAtLilycove, MSGBOX_DEFAULT
+	call SE_EventScript_CozmoRecordAuroraTicket
 	release
 	end
+
+SE_EventScript_CozmoUnlockBirthIsland:
+	call SE_EventScript_CozmoRecordAuroraTicket
+	goto SE_EventScript_CozmoAfterTicket
+
+SE_EventScript_CozmoRecordAuroraTicket:
+	setflag FLAG_SFR_RECEIVED_AURORA_TICKET
+	setflag FLAG_ENABLE_SHIP_BIRTH_ISLAND
+	return
 
 @ Talking to COZMO again once the player has the AURORA TICKET (also from older saves)
 SE_EventScript_CozmoAfterTicket::
@@ -589,13 +598,15 @@ SE_Text_CozmoBirthIslandMet:
 	.string "something new to look for.$"
 
 SE_EventScript_WallyMysticTicket::
-	goto_if_set FLAG_SFR_RECEIVED_MYSTIC_TICKET, Common_EventScript_NopReturn
+	checkitem ITEM_MYSTIC_TICKET
+	goto_if_eq VAR_RESULT, TRUE, SE_EventScript_WallyUnlockMysticTicket
 	msgbox SE_Text_WallyMysticTicket, MSGBOX_DEFAULT
 	giveitem ITEM_MYSTIC_TICKET
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_NopReturn
+	msgbox SE_Text_TicketUseAtLilycove, MSGBOX_DEFAULT
+SE_EventScript_WallyUnlockMysticTicket:
 	setflag FLAG_SFR_RECEIVED_MYSTIC_TICKET
 	setflag FLAG_ENABLE_SHIP_NAVEL_ROCK
-	msgbox SE_Text_TicketUseAtLilycove, MSGBOX_DEFAULT
 	return
 
 SE_Text_RivalEonTicket:

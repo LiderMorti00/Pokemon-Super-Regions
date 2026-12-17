@@ -64,11 +64,19 @@ const struct TmHmIndexKey gTMHMItemMoveIds[NUM_ALL_MACHINES + 1] =
 #undef UNPACK_TM_ITEM_ID
 #undef UNPACK_HM_ITEM_ID
 
+static inline struct ItemSlot *BagPocket_GetSlot(struct BagPocket *pocket, u32 pos)
+{
+    if (pocket->extraSlots && pos >= pocket->primaryCapacity)
+        return &pocket->extraSlots[pos - pocket->primaryCapacity];
+    return &pocket->itemSlots[pos];
+}
+
 static inline struct ItemSlot NONNULL BagPocket_GetSlotDataGeneric(struct BagPocket *pocket, u32 pocketPos)
 {
+    const struct ItemSlot *slot = BagPocket_GetSlot(pocket, pocketPos);
     return (struct ItemSlot) {
-        .itemId = pocket->itemSlots[pocketPos].itemId,
-        .quantity = pocket->itemSlots[pocketPos].quantity ^ gSaveBlock2Ptr->encryptionKey,
+        .itemId = slot->itemId,
+        .quantity = slot->quantity ^ gSaveBlock2Ptr->encryptionKey,
     };
 }
 
@@ -82,8 +90,9 @@ static inline struct ItemSlot NONNULL BagPocket_GetSlotDataPC(struct BagPocket *
 
 static inline void NONNULL BagPocket_SetSlotDataGeneric(struct BagPocket *pocket, u32 pocketPos, struct ItemSlot newSlot)
 {
-    pocket->itemSlots[pocketPos].itemId = newSlot.itemId;
-    pocket->itemSlots[pocketPos].quantity = newSlot.quantity ^ gSaveBlock2Ptr->encryptionKey;
+    struct ItemSlot *slot = BagPocket_GetSlot(pocket, pocketPos);
+    slot->itemId = newSlot.itemId;
+    slot->quantity = newSlot.quantity ^ gSaveBlock2Ptr->encryptionKey;
 }
 
 static inline void NONNULL BagPocket_SetSlotDataPC(struct BagPocket *pocket, u32 pocketPos, struct ItemSlot newSlot)
@@ -139,15 +148,18 @@ void ApplyNewEncryptionKeyToBagItems(u32 newKey)
     for (pocketId = 0; pocketId < POCKETS_COUNT; pocketId++)
     {
         for (item = ITEM_NONE; item < gBagPockets[pocketId].capacity; item++)
-            ApplyNewEncryptionKeyToHword(&(gBagPockets[pocketId].itemSlots[item].quantity), newKey);
+            ApplyNewEncryptionKeyToHword(&BagPocket_GetSlot(&gBagPockets[pocketId], item)->quantity, newKey);
     }
 }
 
 void InitializeBagPocket(enum Pocket pocket, enum BagCounts count, struct ItemSlot *slot)
 {
-    gBagPockets[pocket].itemSlots = slot;
-    gBagPockets[pocket].capacity = count;
-    gBagPockets[pocket].id = pocket;
+    gBagPockets[pocket] = (struct BagPocket) {
+        .itemSlots = slot,
+        .primaryCapacity = count,
+        .capacity = count,
+        .id = pocket,
+    };
 }
 
 // Super Emerald: old saves kept the TM/HM pocket in SaveBlock1 (64 slots, too few for every TM
@@ -176,11 +188,22 @@ void SE_MoveItemPockets(void)
 
 void SetBagItemsPointers(void)
 {
-    InitializeBagPocket(POCKET_ITEMS, SE_BAG_ITEMS_COUNT, gSaveBlock1Ptr->seItems); // Super Emerald
-    InitializeBagPocket(POCKET_KEY_ITEMS, SE_BAG_KEYITEMS_COUNT, gSaveBlock1Ptr->seKeyItems); // Super Emerald
+    InitializeBagPocket(POCKET_ITEMS, SE_BAG_ITEMS_PRIMARY_COUNT, gSaveBlock1Ptr->seItems);
+    InitializeBagPocket(POCKET_KEY_ITEMS, SE_BAG_KEYITEMS_PRIMARY_COUNT, gSaveBlock1Ptr->seKeyItems);
+    gBagPockets[POCKET_ITEMS].extraSlots = gSaveBlock1Ptr->bag.items;
+    gBagPockets[POCKET_ITEMS].capacity = SE_BAG_ITEMS_COUNT;
+    gBagPockets[POCKET_KEY_ITEMS].extraSlots = gSaveBlock1Ptr->bag.keyItems;
+    gBagPockets[POCKET_KEY_ITEMS].capacity = SE_BAG_KEYITEMS_COUNT;
     InitializeBagPocket(POCKET_POKE_BALLS, BAG_POKEBALLS_COUNT, gSaveBlock1Ptr->bag.pokeBalls);
     InitializeBagPocket(POCKET_TM_HM, SE_BAG_TMHM_COUNT, gSaveBlock3Ptr->seTMsHMs); // Super Emerald
     InitializeBagPocket(POCKET_BERRIES, BAG_BERRIES_COUNT, gSaveBlock1Ptr->bag.berries);
+    // The TM/HM migration empties these slots before the player can use the Bag.
+    STATIC_ASSERT(SE_BAG_POKEBALLS_COUNT - BAG_POKEBALLS_COUNT + SE_BAG_BERRIES_COUNT - BAG_BERRIES_COUNT
+                  <= BAG_TMHM_COUNT, BagExtensionFitsLegacyTMHM);
+    gBagPockets[POCKET_POKE_BALLS].extraSlots = gSaveBlock1Ptr->bag.TMsHMs;
+    gBagPockets[POCKET_POKE_BALLS].capacity = SE_BAG_POKEBALLS_COUNT;
+    gBagPockets[POCKET_BERRIES].extraSlots = gSaveBlock1Ptr->bag.TMsHMs + SE_BAG_POKEBALLS_COUNT - BAG_POKEBALLS_COUNT;
+    gBagPockets[POCKET_BERRIES].capacity = SE_BAG_BERRIES_COUNT;
 }
 
 u8 *CopyItemName(enum Item itemId, u8 *dst)

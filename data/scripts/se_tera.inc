@@ -11,6 +11,7 @@ SE_TERA_EventScript_GeetaSafari::
 	faceplayer
 	textcolor NPC_TEXT_COLOR_FEMALE
 	goto_if_set FLAG_SE_TERA_GEETA_REMATCH, SE_TERA_EventScript_ParadoxResearch
+	goto_if_set FLAG_SE_TERA_GEETA_MET, SE_TERA_EventScript_GeetaPracticeDone
 	goto_if_set FLAG_SE_TERA_GEETA_LOST, SE_TERA_EventScript_GeetaAgain
 	checkitem ITEM_TERA_ORB
 	goto_if_eq VAR_RESULT, TRUE, SE_TERA_EventScript_GeetaAskBattle
@@ -34,6 +35,13 @@ SE_TERA_EventScript_GeetaBattle::
 	special HealPlayerParty
 	goto_if_ne VAR_RESULT, B_OUTCOME_WON, SE_TERA_EventScript_GeetaLost
 	setflag FLAG_SE_TERA_GEETA_MET
+	clearflag FLAG_SE_TERA_GEETA_LOST
+	msgbox SE_TERA_Text_GeetaWon
+	release
+	end
+
+SE_TERA_EventScript_GeetaPracticeDone::
+	call SE_TERA_EventScript_GiveTeraBlastTM
 	msgbox SE_TERA_Text_GeetaWon
 	release
 	end

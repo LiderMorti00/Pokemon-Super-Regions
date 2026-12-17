@@ -107,6 +107,9 @@ Std_FindItem::
 	lock
 	faceplayer
 	waitse
+#if I_KEY_ESCAPE_ROPE >= GEN_8
+	call_if_eq ITEMID, ITEM_ESCAPE_ROPE, SE_EventScript_CheckExtraEscapeRope
+#endif
 	copyvar VAR_0x8006, ITEMID
 	copyvar VAR_0x8004, ITEMID
 	copyvar VAR_0x8005, AMOUNT
@@ -119,6 +122,20 @@ Std_FindItem::
 	call_if_eq VAR_0x8007, FALSE, EventScript_NoRoomToPickUpItem
 	release
 	return
+
+#if I_KEY_ESCAPE_ROPE >= GEN_8
+SE_EventScript_CheckExtraEscapeRope:
+	checkitem ITEM_ESCAPE_ROPE
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_NopReturn
+	setvar ITEMID, ITEM_REPEL
+	return
+
+SE_EventScript_CheckHiddenExtraEscapeRope:
+	checkitem ITEM_ESCAPE_ROPE
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_NopReturn
+	setvar VAR_0x8005, ITEM_REPEL
+	return
+#endif
 
 EventScript_PickUpItem::
 	removeobject VAR_LAST_TALKED
@@ -176,6 +193,9 @@ EventScript_HiddenItemScript::
 	lockall
 	waitse
 	goto_if_eq VAR_0x8005, 0, EventScript_TryPickUpHiddenCoins
+#if I_KEY_ESCAPE_ROPE >= GEN_8
+	call_if_eq VAR_0x8005, ITEM_ESCAPE_ROPE, SE_EventScript_CheckHiddenExtraEscapeRope
+#endif
 	copyvar VAR_0x8006, VAR_0x8005
 	additem VAR_0x8005, VAR_0x8009
 	copyvar VAR_0x8007, VAR_RESULT

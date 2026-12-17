@@ -1,4 +1,5 @@
 #include "global.h"
+#include "constants/maps.h"
 #include "regions.h"
 #include "hall_of_fame.h"
 #include "task.h"
@@ -318,6 +319,55 @@ static const u16 sHallOfFame_Pal[] = INCGFX_U16("graphics/misc/japanese_hof.png"
 
 static const u32 sHallOfFame_Gfx[] = INCGFX_U32("graphics/misc/japanese_hof.png", ".4bpp.smol", "-num_tiles 29 -Wnum_tiles");
 
+// These fields share the padding byte in existing Hall of Fame records.
+STATIC_ASSERT(sizeof(struct HallofFameMon) == 24, HallOfFameMonLayout);
+STATIC_ASSERT(offsetof(struct HallofFameMon, nickname) == 11, HallOfFameNicknameLayout);
+
+enum HallOfFameLeague
+{
+    HOF_LEAGUE_HOENN = 1,
+    HOF_LEAGUE_JOHTO,
+    HOF_LEAGUE_KANTO,
+    HOF_LEAGUE_SINNOH,
+};
+
+void SE_RecordHallOfFameDetails(struct HallofFameMon *record, struct Pokemon *mon)
+{
+    u32 map = (u8)gSaveBlock1Ptr->location.mapGroup * 256
+            + (u8)gSaveBlock1Ptr->location.mapNum;
+    if (map == MAP_POKEMON_LEAGUE_HALL_OF_FAME_ROOM_SINNOH)
+        record->league = HOF_LEAGUE_SINNOH;
+    else if (map == MAP_POKEMON_LEAGUE_HALL_OF_FAME)
+        record->league = FlagGet(FLAG_SE_KANTO_COMPLETE) ? HOF_LEAGUE_KANTO : HOF_LEAGUE_JOHTO;
+    else
+        record->league = HOF_LEAGUE_HOENN;
+
+    enum Species mega = GetFormChangeTargetSpecies(mon, FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM);
+    u32 megaForm = GetFormIdFromFormSpeciesId(mega);
+    record->megaForm = mega != record->species && record->species != SPECIES_EGG && megaForm < 32 ? megaForm : 0;
+}
+
+u16 SE_GetHallOfFameDisplaySpecies(const struct HallofFameMon *record)
+{
+    if (record->league >= HOF_LEAGUE_HOENN && record->league <= HOF_LEAGUE_SINNOH
+     && record->megaForm != 0)
+        return GetFormSpeciesId(record->species, record->megaForm);
+    return record->species;
+}
+
+void SE_FormatHallOfFameNumber(u8 *out, const struct HallofFameTeam *team)
+{
+    static const u8 *const regionalTitles[] = {
+        [HOF_LEAGUE_HOENN] = COMPOUND_STRING("Hoenn League {STR_VAR_1}"),
+        [HOF_LEAGUE_JOHTO] = COMPOUND_STRING("Johto League {STR_VAR_1}"),
+        [HOF_LEAGUE_KANTO] = COMPOUND_STRING("Kanto League {STR_VAR_1}"),
+        [HOF_LEAGUE_SINNOH] = COMPOUND_STRING("Sinnoh League {STR_VAR_1}"),
+    };
+    u32 league = team->mon[0].league;
+    StringExpandPlaceholders(out, league >= HOF_LEAGUE_HOENN && league <= HOF_LEAGUE_SINNOH
+                             ? regionalTitles[league] : gText_HOFNumber);
+}
+
 static const struct HallofFameMon sDummyFameMon =
 {
     .tid = 0x3EA03EA,
@@ -443,6 +493,7 @@ static void Task_Hof_InitMonData(u8 taskId)
             sHofMonPtr->mon[i].isShiny = GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_IS_SHINY);
             sHofMonPtr->mon[i].personality = GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_PERSONALITY);
             sHofMonPtr->mon[i].lvl = GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_LEVEL);
+            SE_RecordHallOfFameDetails(&sHofMonPtr->mon[i], &gParties[B_TRAINER_PLAYER][i]);
             GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_NICKNAME, nickname);
             for (j = 0; j < POKEMON_NAME_LENGTH; j++)
                 sHofMonPtr->mon[i].nickname[j] = nickname[j];
@@ -584,7 +635,7 @@ static void Task_Hof_DisplayMon(u8 taskId)
     if (currMon->species == SPECIES_EGG)
         destY += 10;
 
-    spriteId = CreateMonPicSprite_Affine(currMon->species, currMon->isShiny, currMon->personality, MON_PIC_AFFINE_FRONT, startX, startY, currMonId, TAG_NONE);
+    spriteId = CreateMonPicSprite_Affine(SE_GetHallOfFameDisplaySpecies(currMon), currMon->isShiny, currMon->personality, MON_PIC_AFFINE_FRONT, startX, startY, currMonId, TAG_NONE);
     gSprites[spriteId].tDestinationX = destX;
     gSprites[spriteId].tDestinationY = destY;
     gSprites[spriteId].data[0] = 0;
@@ -926,7 +977,7 @@ static void Task_HofPC_DrawSpritesPrintText(u8 taskId)
             if (currMon->species == SPECIES_EGG)
                 posY += 10;
 
-            spriteId = CreateMonPicSprite(currMon->species, currMon->isShiny, currMon->personality, TRUE, posX, posY, i, TAG_NONE);
+            spriteId = CreateMonPicSprite(SE_GetHallOfFameDisplaySpecies(currMon), currMon->isShiny, currMon->personality, TRUE, posX, posY, i, TAG_NONE);
             gSprites[spriteId].oam.priority = 1;
             gTasks[taskId].tMonSpriteId(i) = spriteId;
         }
@@ -939,7 +990,7 @@ static void Task_HofPC_DrawSpritesPrintText(u8 taskId)
     BlendPalettes(PALETTES_OBJECTS, 0xC, RGB(16, 29, 24));
 
     ConvertIntToDecimalStringN(gStringVar1, gTasks[taskId].tCurrPageNo, STR_CONV_MODE_RIGHT_ALIGN, 3);
-    StringExpandPlaceholders(gStringVar4, gText_HOFNumber);
+    SE_FormatHallOfFameNumber(gStringVar4, savedTeams);
 
     if (gTasks[taskId].tCurrTeamNo <= 0)
         HofPCTopBar_PrintPair(gStringVar4, gText_PickCancel, FALSE, 0, TRUE);

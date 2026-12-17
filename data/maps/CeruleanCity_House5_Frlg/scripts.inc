@@ -4,7 +4,8 @@ CeruleanCity_House5_Frlg_MapScripts::
 CeruleanCity_House5_EventScript_BerryPowderMan::
 	lock
 	faceplayer
-	goto_if_set FLAG_GOT_POWDER_JAR, CeruleanCity_House5_EventScript_AskToExchangePowder
+	checkitem ITEM_POWDER_JAR
+	goto_if_eq VAR_RESULT, TRUE, CeruleanCity_House5_EventScript_AskToExchangePowder
 	msgbox CeruleanCity_House1_Text_AnyInterestInBerries, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, CeruleanCity_House5_EventScript_NoInterestInBerries
 	goto_if_unset FLAG_SYS_GOT_BERRY_POUCH, CeruleanCity_House5_EventScript_NoBerries

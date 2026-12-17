@@ -735,6 +735,7 @@ SE_EventScript_KantoLeagueCleared::
 
 SE_EventScript_KantoRibbonRegion::
 	setvar VAR_0x8004, 1 @ Kanto League ribbon (the rematch after the eight Kanto badges)
+	special SE_GiveLeagueRibbon
 	return
 
 SE_EventScript_HallOfFameRespawn::

@@ -5,6 +5,8 @@ VermilionCity_House1_EventScript_FishingGuru::
 	lock
 	faceplayer
 	goto_if_set FLAG_GOT_OLD_ROD, VermilionCity_House1_EventScript_AlreadyGotOldRod
+	checkitem ITEM_OLD_ROD
+	goto_if_eq VAR_RESULT, TRUE, VermilionCity_House1_EventScript_AlreadyGotOldRod
 	msgbox VermilionCity_House1_Text_ImFishingGuruDoYouLikeToFish, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, VermilionCity_House1_EventScript_GiveOldRod
 	msgbox VermilionCity_House1_Text_OhThatsSoDisappointing

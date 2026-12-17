@@ -31,6 +31,9 @@ SE_BPShop_EventScript_PwtMenu::
 	dynmultipush SE_BPShop_Text_Pwt_ADRENALINE_ORB, 17
 	dynmultipush SE_BPShop_Text_Pwt_BINDING_BAND, 18
 	dynmultipush SE_BPShop_Text_Pwt_TERA_SHARDS, 19
+	dynmultipush SE_BPShop_Text_Pwt_RING_TARGET, 20
+	dynmultipush SE_BPShop_Text_Pwt_ABILITY_CAPSULE, 21
+	dynmultipush SE_BPShop_Text_Pwt_ABILITY_PATCH, 22
 	dynmultipush gText_Cancel, 255
 	dynmultistack 14, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
 	goto_if_eq VAR_RESULT, 0, SE_BPShop_EventScript_Pwt_POWER_WEIGHT
@@ -53,6 +56,9 @@ SE_BPShop_EventScript_PwtMenu::
 	goto_if_eq VAR_RESULT, 17, SE_BPShop_EventScript_Pwt_ADRENALINE_ORB
 	goto_if_eq VAR_RESULT, 18, SE_BPShop_EventScript_Pwt_BINDING_BAND
 	goto_if_eq VAR_RESULT, 19, SE_TERA_EventScript_BPShards
+	goto_if_eq VAR_RESULT, 20, SE_BPShop_EventScript_Pwt_RING_TARGET
+	goto_if_eq VAR_RESULT, 21, SE_BPShop_EventScript_Pwt_ABILITY_CAPSULE
+	goto_if_eq VAR_RESULT, 22, SE_BPShop_EventScript_Pwt_ABILITY_PATCH
 	goto SE_BPShop_EventScript_Goodbye
 
 SE_BPShop_EventScript_Pwt_POWER_WEIGHT:
@@ -191,6 +197,30 @@ SE_BPShop_Text_Pwt_BINDING_BAND:
 SE_BPShop_Text_Pwt_TERA_SHARDS:
 	.string "5 Tera Shards 12BP$"
 
+SE_BPShop_EventScript_Pwt_RING_TARGET:
+	setvar VAR_0x8009, ITEM_RING_TARGET
+	setvar VAR_0x8008, 16
+	goto SE_BPShop_EventScript_Confirm
+
+SE_BPShop_Text_Pwt_RING_TARGET:
+	.string "Ring Target 16BP$"
+
+SE_BPShop_EventScript_Pwt_ABILITY_CAPSULE:
+	setvar VAR_0x8009, ITEM_ABILITY_CAPSULE
+	setvar VAR_0x8008, 24
+	goto SE_BPShop_EventScript_Confirm
+
+SE_BPShop_Text_Pwt_ABILITY_CAPSULE:
+	.string "Ability Capsule 24BP$"
+
+SE_BPShop_EventScript_Pwt_ABILITY_PATCH:
+	setvar VAR_0x8009, ITEM_ABILITY_PATCH
+	setvar VAR_0x8008, 48
+	goto SE_BPShop_EventScript_Confirm
+
+SE_BPShop_Text_Pwt_ABILITY_PATCH:
+	.string "Ability Patch 48BP$"
+
 SE_BPShop_EventScript_TowerClerk::
 	lock
 	faceplayer
@@ -217,6 +247,7 @@ SE_BPShop_EventScript_TowerMenu::
 	dynmultipush SE_BPShop_Text_Tower_JABOCA_BERRY, 14
 	dynmultipush SE_BPShop_Text_Tower_ROWAP_BERRY, 15
 	dynmultipush SE_BPShop_Text_Tower_ENIGMA_BERRY, 16
+	dynmultipush SE_HyperTraining_Text_Option, 17
 	dynmultipush gText_Cancel, 255
 	dynmultistack 14, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
 	goto_if_eq VAR_RESULT, 0, SE_BPShop_EventScript_Tower_EXP_CANDY_S
@@ -236,6 +267,7 @@ SE_BPShop_EventScript_TowerMenu::
 	goto_if_eq VAR_RESULT, 14, SE_BPShop_EventScript_Tower_JABOCA_BERRY
 	goto_if_eq VAR_RESULT, 15, SE_BPShop_EventScript_Tower_ROWAP_BERRY
 	goto_if_eq VAR_RESULT, 16, SE_BPShop_EventScript_Tower_ENIGMA_BERRY
+	goto_if_eq VAR_RESULT, 17, SE_HyperTraining_EventScript_Start
 	goto SE_BPShop_EventScript_Goodbye
 
 SE_BPShop_EventScript_Tower_EXP_CANDY_S:
@@ -449,3 +481,90 @@ SE_Text_AlreadyHaveFrontierPass:
 	.string "Johto or the Battle Park in Sinnoh.\p"
 	.string "We're all part of the same group,\n"
 	.string "so your Battle Points count here too.$"
+
+SE_HyperTraining_EventScript_Start:
+	msgbox SE_HyperTraining_Text_PickCap
+	dynmultipush SE_HyperTraining_Text_Silver, 0
+	dynmultipush SE_HyperTraining_Text_Gold, 1
+	dynmultipush gText_Cancel, 255
+	dynmultistack 0, 0, FALSE, 3, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	goto_if_gt VAR_RESULT, 1, SE_BPShop_EventScript_TowerMenu
+	copyvar VAR_0x8005, VAR_RESULT
+	setvar VAR_TEMP_3, ITEM_BOTTLE_CAP
+	call_if_eq VAR_0x8005, 1, SE_HyperTraining_EventScript_SetGold
+	checkitem VAR_TEMP_3
+	goto_if_eq VAR_RESULT, FALSE, SE_HyperTraining_EventScript_NoCap
+	special CloseBattlePointsWindow
+	msgbox SE_HyperTraining_Text_WhichMon
+	special ChoosePartyMon
+	goto_if_ge VAR_0x8004, PARTY_SIZE, SE_HyperTraining_EventScript_Return
+	setvar VAR_0x8005, NUM_STATS
+	goto_if_eq VAR_TEMP_3, ITEM_GOLD_BOTTLE_CAP, SE_HyperTraining_EventScript_Confirm
+	msgbox SE_HyperTraining_Text_WhichStat
+	dynmultipush SE_HyperTraining_Text_HP, STAT_HP
+	dynmultipush SE_HyperTraining_Text_Attack, STAT_ATK
+	dynmultipush SE_HyperTraining_Text_Defense, STAT_DEF
+	dynmultipush SE_HyperTraining_Text_SpAtk, STAT_SPATK
+	dynmultipush SE_HyperTraining_Text_SpDef, STAT_SPDEF
+	dynmultipush SE_HyperTraining_Text_Speed, STAT_SPEED
+	dynmultipush gText_Cancel, 255
+	dynmultistack 0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	goto_if_ge VAR_RESULT, NUM_STATS, SE_HyperTraining_EventScript_Return
+	copyvar VAR_0x8005, VAR_RESULT
+
+SE_HyperTraining_EventScript_Confirm:
+	msgbox SE_HyperTraining_Text_Confirm, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, SE_HyperTraining_EventScript_Return
+	specialvar VAR_RESULT, SE_TryHyperTraining
+	goto_if_eq VAR_RESULT, FALSE, SE_HyperTraining_EventScript_Cannot
+	msgbox SE_HyperTraining_Text_Done
+	goto SE_HyperTraining_EventScript_Return
+
+SE_HyperTraining_EventScript_SetGold:
+	setvar VAR_TEMP_3, ITEM_GOLD_BOTTLE_CAP
+	return
+
+SE_HyperTraining_EventScript_NoCap:
+	msgbox SE_HyperTraining_Text_NoCap
+	goto SE_BPShop_EventScript_TowerMenu
+
+SE_HyperTraining_EventScript_Cannot:
+	msgbox SE_HyperTraining_Text_Cannot
+SE_HyperTraining_EventScript_Return:
+	special ShowBattlePointsWindow
+	goto SE_BPShop_EventScript_TowerMenu
+
+SE_HyperTraining_Text_Option:
+	.string "Hyper Training$"
+SE_HyperTraining_Text_PickCap:
+	.string "A Bottle Cap trains one stat.\n"
+	.string "A Gold Bottle Cap trains them all.$"
+SE_HyperTraining_Text_Silver:
+	.string "Bottle Cap$"
+SE_HyperTraining_Text_Gold:
+	.string "Gold Bottle Cap$"
+SE_HyperTraining_Text_WhichMon:
+	.string "Which Pokémon should I train?$"
+SE_HyperTraining_Text_WhichStat:
+	.string "Which stat should I train?$"
+SE_HyperTraining_Text_HP:
+	.string "HP$"
+SE_HyperTraining_Text_Attack:
+	.string "Attack$"
+SE_HyperTraining_Text_Defense:
+	.string "Defense$"
+SE_HyperTraining_Text_SpAtk:
+	.string "Sp. Atk$"
+SE_HyperTraining_Text_SpDef:
+	.string "Sp. Def$"
+SE_HyperTraining_Text_Speed:
+	.string "Speed$"
+SE_HyperTraining_Text_Confirm:
+	.string "Trade the cap for Hyper Training?$"
+SE_HyperTraining_Text_NoCap:
+	.string "You'll need the right Bottle Cap.$"
+SE_HyperTraining_Text_Cannot:
+	.string "I can't train those stats on this\n"
+	.string "Pokémon. Keep your Bottle Cap.$"
+SE_HyperTraining_Text_Done:
+	.string "Hyper Training is complete!$"

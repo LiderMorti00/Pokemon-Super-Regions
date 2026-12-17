@@ -265,6 +265,7 @@ BerryBlender_EventScript_Blender1NoSpareBerries:
 BerryBlender_EventScript_Blender1GiveSpareBerry:
 	msgbox BerryBlender_Text_CanHaveOneOfMyBerries, MSGBOX_DEFAULT
 	giveitem ITEM_PECHA_BERRY
+	goto_if_eq VAR_RESULT, FALSE, BerryBlender_EventScript_SpareBerryNoRoom
 	setflag FLAG_DAILY_CONTEST_LOBBY_RECEIVED_BERRY
 	goto BerryBlender_EventScript_UseBerryBlender1
 	end
@@ -525,9 +526,14 @@ BerryBlender_EventScript_ExpertMNoSpareBerries:
 BerryBlender_EventScript_ExpertMGiveBerry:
 	msgbox BerryBlender_Text_DontHaveAnyBerriesHaveOne, MSGBOX_DEFAULT
 	giveitem ITEM_PECHA_BERRY
+	goto_if_eq VAR_RESULT, FALSE, BerryBlender_EventScript_SpareBerryNoRoom
 	setflag FLAG_DAILY_CONTEST_LOBBY_RECEIVED_BERRY
 	msgbox BerryBlender_Text_UseItToMakePokeblocksTogether, MSGBOX_DEFAULT
 	release
+	end
+
+BerryBlender_EventScript_SpareBerryNoRoom:
+	releaseall
 	end
 
 BerryBlender_Movement_BlendLeaderWalkInPlace:

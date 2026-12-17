@@ -214,8 +214,8 @@ RustboroCity_Gym_Text_ExplainRockTomb:
 	.string "rocks, it also lowers SPEED.\p"
 	.string "If you use a TM, it instantly teaches\n"
 	.string "the move to a Pokémon.\p"
-	.string "Remember, a TM can be used only once,\n"
-	.string "so think before you use it.$"
+	.string "You can use this TM as often as\n"
+	.string "you like.$"
 
 RustboroCity_Gym_Text_RoxannePostBattle:
 	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Roxanne:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Since you are so strong, you should\n"

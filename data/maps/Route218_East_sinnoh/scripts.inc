@@ -18,7 +18,10 @@ Route218_East_EventScript_SNFisher::
 	lock
 	faceplayer
 	goto_if_set FLAG_SN_RECEIVED_OLD_ROD, Route218_East_EventScript_SNFisher_Done
+	checkitem ITEM_OLD_ROD
+	goto_if_eq VAR_RESULT, TRUE, Route218_East_EventScript_SNFisher_Done
 	msgbox Route218_East_EventScript_SNFisher_Ask, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Route218_East_EventScript_SNFisher_Done
 	giveitem ITEM_OLD_ROD
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_SN_RECEIVED_OLD_ROD

@@ -151,12 +151,27 @@ RustboroCity_DevonCorp_3F_Movement_PlayerApproachDesk:
 RustboroCity_DevonCorp_3F_EventScript_MrStone::
 	lock
 	faceplayer
+	call_if_unset FLAG_DELIVERED_STEVEN_LETTER, RustboroCity_DevonCorp_3F_EventScript_RecoverLetter
 	goto_if_set FLAG_RECEIVED_EXP_SHARE, RustboroCity_DevonCorp_3F_EventScript_MrStoneAfterFavor
+	checkitem ITEM_EXP_SHARE
+	goto_if_eq VAR_RESULT, TRUE, RustboroCity_DevonCorp_3F_EventScript_MrStoneAfterFavor
 	goto_if_set FLAG_DELIVERED_STEVEN_LETTER, RustboroCity_DevonCorp_3F_EventScript_GiveExpShare
 	msgbox RustboroCity_DevonCorp_3F_Text_CountingOnYou, MSGBOX_DEFAULT
 	closemessage
 	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
 	waitmovement 0
+	release
+	end
+
+RustboroCity_DevonCorp_3F_EventScript_RecoverLetter::
+	checkitem ITEM_LETTER
+	goto_if_eq VAR_RESULT, TRUE, Common_EventScript_NopReturn
+	msgbox RustboroCity_DevonCorp_3F_Text_MrStoneIHaveFavor, MSGBOX_DEFAULT
+	giveitem ITEM_LETTER
+	goto_if_eq VAR_RESULT, FALSE, RustboroCity_DevonCorp_3F_EventScript_LetterNoRoom
+	return
+
+RustboroCity_DevonCorp_3F_EventScript_LetterNoRoom::
 	release
 	end
 
@@ -251,13 +266,10 @@ RustboroCity_DevonCorp_3F_Text_ThankYouForDeliveringLetter:
 	.string "It should help you, a trainer.$"
 
 RustboroCity_DevonCorp_3F_Text_ExplainExpShare:
-	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Mr. Stone:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} A Pokémon holding that\n"
-	.string "EXP. SHARE will be given some of the\l"
-	.string "EXP Points from battle.\p"
-	.string "It will get EXP Points even if it didn't\n"
-	.string "actually battle.\p"
-	.string "I would say EXP. SHARE is quite useful\n"
-	.string "for raising weak Pokémon.$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Mr. Stone:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Switch EXP. SHARE on\n"
+	.string "from your KEY ITEMS pocket.\p"
+	.string "It shares EXP Points with your party,\n"
+	.string "even with Pokémon that didn't battle.$"
 
 RustboroCity_DevonCorp_3F_Text_NotFamiliarWithTrends:
 	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Mr. Stone:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Since my youth, I've immersed\n"

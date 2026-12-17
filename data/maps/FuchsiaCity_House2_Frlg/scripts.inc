@@ -5,6 +5,8 @@ FuchsiaCity_House2_EventScript_FishingGurusBrother::
 	lock
 	faceplayer
 	goto_if_set FLAG_GOT_GOOD_ROD, FuchsiaCity_House2_EventScript_AlreadyGotGoodRod
+	checkitem ITEM_GOOD_ROD
+	goto_if_eq VAR_RESULT, TRUE, FuchsiaCity_House2_EventScript_AlreadyGotGoodRod
 	msgbox FuchsiaCity_House2_Text_DoYouLikeToFish, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, FuchsiaCity_House2_EventScript_GiveGoodRod
 	msgbox FuchsiaCity_House2_Text_OhThatsDisappointing

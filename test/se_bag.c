@@ -71,20 +71,26 @@ TEST("SE bag: an old save's items and key items move once to the bigger pockets"
     ClearBag();
 }
 
-TEST("SE bag: 64 different key items fit")
+TEST("SE bag: every key item fits and the final slot is addressable")
 {
-    u32 n = 0;
-    enum Item item;
+    struct BagPocket *pocket = &gBagPockets[POCKET_KEY_ITEMS];
+    u32 count = 0;
 
     ClearBag();
-    for (item = ITEM_NONE + 1; item < ITEMS_COUNT && n < SE_BAG_KEYITEMS_COUNT; item++)
+    for (enum Item item = ITEM_NONE + 1; item < ITEMS_COUNT; item++)
     {
         if (GetItemPocket(item) != POCKET_KEY_ITEMS)
             continue;
         EXPECT(AddBagItem(item, 1));
-        n++;
+        EXPECT(CheckBagHasItem(item, 1));
+        count++;
     }
-    EXPECT_EQ(n, SE_BAG_KEYITEMS_COUNT);
+
+    EXPECT(count > SE_BAG_KEYITEMS_PRIMARY_COUNT);
+    EXPECT(count <= SE_BAG_KEYITEMS_COUNT);
+    EXPECT_EQ((u32)pocket->capacity, SE_BAG_KEYITEMS_COUNT);
+    BagPocket_SetSlotItemIdAndCount(pocket, pocket->capacity - 1, ITEM_BICYCLE, 1);
+    EXPECT_EQ(gSaveBlock1Ptr->bag.keyItems[BAG_KEYITEMS_COUNT - 1].itemId, ITEM_BICYCLE);
     ClearBag();
 }
 

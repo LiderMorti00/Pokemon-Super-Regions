@@ -20,6 +20,9 @@
 // Populates gBattleStruct->gimmick.usableGimmick for each battler.
 void AssignUsableGimmicks(void)
 {
+    if (HasAnyBattleFlags(BATTLE_TYPE_SAFARI))
+        return;
+
     for (enum BattlerId battler = 0; battler < gBattlersCount; ++battler)
     {
         gBattleStruct->gimmick.usableGimmick[battler] = GIMMICK_NONE;

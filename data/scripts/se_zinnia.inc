@@ -33,6 +33,7 @@ SE_EventScript_ZinniaSpaceCenter::
 SE_EventScript_ZinniaSkyPillar::
 	lock
 	faceplayer
+	goto_if_defeated TRAINER_SE_ZINNIA_SKY_PILLAR, SE_EventScript_ZinniaThanks
 	playbgm MUS_ENCOUNTER_FEMALE, TRUE
 	msgbox SE_Text_ZinniaPillarIntro, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_SE_ZINNIA_SKY_PILLAR, SE_Text_ZinniaPillarDefeat
@@ -76,10 +77,17 @@ SE_EventScript_ZinniaThanks::
 	checkitem ITEM_METEORITE
 	goto_if_eq VAR_RESULT, TRUE, SE_EventScript_ZinniaFarewell
 	giveitem ITEM_METEORITE
+	goto_if_eq VAR_RESULT, FALSE, SE_EventScript_ZinniaMeteoriteNoRoom
 SE_EventScript_ZinniaFarewell::
 	msgbox SE_Text_ZinniaFarewell, MSGBOX_DEFAULT
 	setflag FLAG_SE_ZINNIA_SKY_PILLAR
 	goto SE_EventScript_ZinniaLeave
+
+SE_EventScript_ZinniaMeteoriteNoRoom::
+	savebgm MUS_DUMMY
+	fadedefaultbgm
+	release
+	end
 
 @ Only when Rayquaza stood here before the battle (its hide flag was set by removeobject)
 SE_EventScript_ZinniaRayquazaBack::

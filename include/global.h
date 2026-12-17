@@ -1271,8 +1271,8 @@ struct SaveBlock1
     u16 extVars[EXT_VARS_COUNT];
     struct Roamer roamerExt[LEGACY_ROAMER_COUNT - ROAMER_COUNT_SAVE1]; // Super Emerald: Johto beasts
     // Super Emerald: bigger Items and Key Items pockets (the old ones in `bag` move here once)
-    struct ItemSlot seItems[SE_BAG_ITEMS_COUNT];
-    struct ItemSlot seKeyItems[SE_BAG_KEYITEMS_COUNT];
+    struct ItemSlot seItems[SE_BAG_ITEMS_PRIMARY_COUNT];
+    struct ItemSlot seKeyItems[SE_BAG_KEYITEMS_PRIMARY_COUNT];
     u8 seItemPocketsMoved;
     // sizeof: 0x3???
 };

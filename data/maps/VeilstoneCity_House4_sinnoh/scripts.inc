@@ -6,6 +6,8 @@ VeilstoneCity_House4_EventScript_PtNpc1::
 	lock
 	faceplayer
 	goto_if_set FLAG_SN_RECEIVED_COIN_CASE, VeilstoneCity_House4_EventScript_SNClownDone
+	checkitem ITEM_COIN_CASE
+	goto_if_eq VAR_RESULT, TRUE, VeilstoneCity_House4_EventScript_SNClownDone
 	msgbox VeilstoneCity_House4_Text_SNWatch, MSGBOX_DEFAULT
 	msgbox VeilstoneCity_House4_Text_SNSpin, MSGBOX_DEFAULT
 	message VeilstoneCity_House4_Text_SNWhich

@@ -15,7 +15,11 @@ Gate_NationalPark_EventScript_AttendantStart::
 	playbgm MUS_HG_BUG_CONTEST_PREP, FALSE
 	msgbox Route35NationalParkGate_Text_OfficerAskToUseFirstMon, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, FALSE, Gate_NationalPark_EventScript_AttendantCancel
+	checkitemspace ITEM_SPORT_BALL, 30
+	goto_if_eq VAR_RESULT, FALSE, Gate_NationalPark_EventScript_NoBallSpace
 	getpartysize
+	call_if_eq VAR_RESULT, PARTY_SIZE, Gate_NationalPark_EventScript_CheckStorage
+	goto_if_eq VAR_RESULT, 0, Gate_NationalPark_EventScript_NoCatchSpace
 	call_if_eq VAR_RESULT, 1, Gate_NationalPark_EventScript_OnlyOneMon
 	msgbox Route35NationalParkGate_Text_OfficerHoldYourMon, MSGBOX_DEFAULT
 	closemessage
@@ -44,6 +48,8 @@ Gate_NationalPark_EventScript_AttendantStart::
 
 Gate_NationalPark_EventScript_OnlyOneMon::
 	special SavePlayerParty
+	special SE_BugContestKeepFirstMon
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, Gate_NationalPark_EventScript_AttendantFaint
 	msgbox Route35NationalParkGate_Text_OfficerGiveSportBalls, MSGBOX_DEFAULT
 	closemessage
 	giveitem ITEM_SPORT_BALL, 30
@@ -70,6 +76,24 @@ Gate_NationalPark_EventScript_AttendantEnterBot::
 	waitmovement 0
 	return
 
+
+Gate_NationalPark_EventScript_CheckStorage::
+	specialvar VAR_RESULT, ScriptCheckFreePokemonStorageSpace
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_NopReturn
+	setvar VAR_RESULT, PARTY_SIZE
+	return
+
+Gate_NationalPark_EventScript_NoCatchSpace::
+	msgbox Route35NationalParkGate_Text_MakeRoom
+	fadedefaultbgm
+	releaseall
+	end
+
+Gate_NationalPark_EventScript_NoBallSpace::
+	call Common_EventScript_BagIsFull
+	fadedefaultbgm
+	releaseall
+	end
 
 Gate_NationalPark_EventScript_AttendantFaint::	
 	msgbox Route35NationalParkGate_Text_FirstMonCantBattle, MSGBOX_DEFAULT
@@ -123,7 +147,11 @@ Gate_NationalPark_EventScript_BAttendantStart::
 	playbgm MUS_HG_BUG_CONTEST_PREP, FALSE
 	msgbox Route35NationalParkGate_Text_OfficerAskToUseFirstMon, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, FALSE, Gate_NationalPark_EventScript_AttendantCancel
+	checkitemspace ITEM_SPORT_BALL, 30
+	goto_if_eq VAR_RESULT, FALSE, Gate_NationalPark_EventScript_NoBallSpace
 	getpartysize
+	call_if_eq VAR_RESULT, PARTY_SIZE, Gate_NationalPark_EventScript_CheckStorage
+	goto_if_eq VAR_RESULT, 0, Gate_NationalPark_EventScript_NoCatchSpace
 	call_if_eq VAR_RESULT, 1, Gate_NationalPark_EventScript_OnlyOneMonB
 	msgbox Route35NationalParkGate_Text_OfficerHoldYourMon, MSGBOX_DEFAULT
 	closemessage
@@ -152,6 +180,8 @@ Gate_NationalPark_EventScript_BAttendantStart::
 
 Gate_NationalPark_EventScript_OnlyOneMonB::
 	special SavePlayerParty
+	special SE_BugContestKeepFirstMon
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, Gate_NationalPark_EventScript_AttendantFaint
 	msgbox Route35NationalParkGate_Text_OfficerGiveSportBalls, MSGBOX_DEFAULT
 	closemessage
 	giveitem ITEM_SPORT_BALL, 30
@@ -211,6 +241,8 @@ Route35NationalParkGate_Text_OfficerAskToParticipate:
 	.string "Would you like to give it a try?$"
 
 Route35NationalParkGate_Text_OfficerGiveSportBalls:
+	.string "If you save and resume, you will\n"
+	.string "leave with your original party.\p"
 	.string "Any EXP your Pokémon gains during\n"
 	.string "the contest will be reverted when\l"
 	.string "you leave.\p"

@@ -30,8 +30,8 @@ struct LoadedSaveData
  /*0x0000*/ struct Bag bag;
  /*0x02E8*/ struct Mail mail[MAIL_COUNT];
     // Super Emerald: the bigger pockets outside `bag`
-    struct ItemSlot seItems[SE_BAG_ITEMS_COUNT];
-    struct ItemSlot seKeyItems[SE_BAG_KEYITEMS_COUNT];
+    struct ItemSlot seItems[SE_BAG_ITEMS_PRIMARY_COUNT];
+    struct ItemSlot seKeyItems[SE_BAG_KEYITEMS_PRIMARY_COUNT];
     struct ItemSlot seTMsHMs[SE_BAG_TMHM_COUNT];
 };
 
@@ -175,6 +175,10 @@ void ClearContinueGameWarpStatus2(void)
 void SavePlayerParty(void)
 {
     int i;
+    // The contest keeps the original party in the save block until it ends.
+    if (FlagGet(FLAG_SYS_BUG_CONTEST_MODE))
+        return;
+
     *GetSavedPlayerPartyCount() = gPartiesCount[B_TRAINER_PLAYER];
 
     for (i = 0; i < PARTY_SIZE; i++)

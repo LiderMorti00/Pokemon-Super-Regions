@@ -106,6 +106,13 @@ bool8 TransferBugContestMon(void)
         CompactPartySlots();
         gSpecialVar_Result = MON_GIVEN_TO_PC;
     }
+    else if (*GetSavedPlayerPartyCount() < PARTY_SIZE)
+    {
+        // Keep the catch in the restored party if the PC has no free space.
+        SavePlayerPartyMon(*GetSavedPlayerPartyCount(), mon);
+        (*GetSavedPlayerPartyCount())++;
+        gSpecialVar_Result = MON_GIVEN_TO_PARTY;
+    }
     else
     {
         gSpecialVar_Result = MON_CANT_GIVE;

@@ -183,7 +183,10 @@ Route209_EventScript_SNFisher::
 	lock
 	faceplayer
 	goto_if_set FLAG_SN_RECEIVED_GOOD_ROD, Route209_EventScript_SNFisher_Done
+	checkitem ITEM_GOOD_ROD
+	goto_if_eq VAR_RESULT, TRUE, Route209_EventScript_SNFisher_Done
 	msgbox Route209_EventScript_SNFisher_Ask, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Route209_EventScript_SNFisher_Done
 	giveitem ITEM_GOOD_ROD
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_SN_RECEIVED_GOOD_ROD

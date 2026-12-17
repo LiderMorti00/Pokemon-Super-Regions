@@ -114,7 +114,10 @@ FightArea_EventScript_SNFisher::
 	lock
 	faceplayer
 	goto_if_set FLAG_SN_RECEIVED_SUPER_ROD, FightArea_EventScript_SNFisher_Done
+	checkitem ITEM_SUPER_ROD
+	goto_if_eq VAR_RESULT, TRUE, FightArea_EventScript_SNFisher_Done
 	msgbox FightArea_EventScript_SNFisher_Ask, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, FightArea_EventScript_SNFisher_Done
 	giveitem ITEM_SUPER_ROD
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_SN_RECEIVED_SUPER_ROD

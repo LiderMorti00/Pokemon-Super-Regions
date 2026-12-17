@@ -13,9 +13,12 @@ LilycoveCity_ContestLobby_EventScript_ReceptionWelcome::
 	return
 
 LilycoveCity_ContestLobby_EventScript_GivePokeblockCase::
+	checkitem ITEM_POKEBLOCK_CASE
+	goto_if_eq VAR_RESULT, TRUE, SE_EventScript_RecordPokeblockCase
 	msgbox LilycoveCity_ContestLobby_Text_ReceptionDontHavePokeblockCase, MSGBOX_DEFAULT
 	giveitem ITEM_POKEBLOCK_CASE
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+SE_EventScript_RecordPokeblockCase::
 	setflag FLAG_RECEIVED_POKEBLOCK_CASE
 	msgbox LilycoveCity_ContestLobby_Text_NowThatWeveClearedThatUp, MSGBOX_DEFAULT
 	return

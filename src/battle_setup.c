@@ -1288,7 +1288,16 @@ static void BattleSetup_ConfigureTrainerBattle(TrainerBattleParameter *battlePar
         return;
     }
 
-    if (battleParams->params.isDoubleBattle && !HasEnoughMonsForDoubleBattle2())
+#if FREE_MATCH_CALL == FALSE
+    if (battleParams->params.isRematch)
+        battleParams->params.opponentA = GetRematchTrainerId(battleParams->params.opponentA);
+#endif //FREE_MATCH_CALL
+
+    // A rematch may use a different battle format from the first team.
+    bool32 needsTwoMons = battleParams->params.isDoubleBattle
+        || (battleParams->params.isRematch
+         && GetTrainerBattleType(battleParams->params.opponentA) == TRAINER_BATTLE_TYPE_DOUBLES);
+    if (needsTwoMons && !HasEnoughMonsForDoubleBattle2())
     {
         PUSH(EventSnippet_NotEnoughMonsForDoubleBattle)
         return;
@@ -1298,13 +1307,6 @@ static void BattleSetup_ConfigureTrainerBattle(TrainerBattleParameter *battlePar
     {
         gNoOfApproachingTrainers = 2;
     }
-
-#if FREE_MATCH_CALL == FALSE
-    if (battleParams->params.isRematch)
-    {
-        battleParams->params.opponentA = GetRematchTrainerId(battleParams->params.opponentA);
-    }
-#endif //FREE_MATCH_CALL
 
     PUSH_IF_SET(EventSnippet_PlayTrainerEncounterMusic, battleParams->params.playMusicA)
     PUSH_IF_SET(EventSnippet_SetTrainerFacingDirection, battleParams->params.facePlayer);
@@ -1884,7 +1886,10 @@ const u8 *GetTrainerWonSpeech(void)
 
 static const u8 *GetTrainerCantBattleSpeech(void)
 {
-    return ReturnEmptyStringIfNull(TRAINER_BATTLE_PARAM.cannotBattleText);
+    extern const u8 SE_Text_DoubleTrainerNeedTwo[];
+    if (TRAINER_BATTLE_PARAM.cannotBattleText == NULL)
+        return SE_Text_DoubleTrainerNeedTwo;
+    return TRAINER_BATTLE_PARAM.cannotBattleText;
 }
 
 s32 FirstBattleTrainerIdToRematchTableId(const struct RematchTrainer *table, u16 trainerId)

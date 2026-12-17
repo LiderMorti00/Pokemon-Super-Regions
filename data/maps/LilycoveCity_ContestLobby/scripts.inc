@@ -1122,10 +1122,11 @@ SE_LisiaTour_Enter:
 	goto SE_ContestLobby_FinishEntry
 
 SE_LisiaTour_GiveCase:
+	checkitem ITEM_POKEBLOCK_CASE
+	goto_if_eq VAR_RESULT, TRUE, SE_EventScript_RecordPokeblockCase
 	giveitem ITEM_POKEBLOCK_CASE
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	setflag FLAG_RECEIVED_POKEBLOCK_CASE
-	return
+	goto SE_EventScript_RecordPokeblockCase
 
 SE_LisiaTour_Text_JuanInvite:
 	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Juan:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Lisia and I are putting\n"

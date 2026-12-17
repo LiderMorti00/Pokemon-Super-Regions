@@ -118,7 +118,7 @@ struct ListBuffer2 {
 
 struct TempWallyBag {
     struct ItemSlot bagPocket_Items[SE_BAG_ITEMS_COUNT];
-    struct ItemSlot bagPocket_PokeBalls[BAG_POKEBALLS_COUNT];
+    struct ItemSlot bagPocket_PokeBalls[SE_BAG_POKEBALLS_COUNT];
     u16 cursorPosition[POCKETS_COUNT];
     u16 scrollPosition[POCKETS_COUNT];
     u16 unused;
@@ -2475,16 +2475,22 @@ static void PrepareBagForWallyTutorial(void)
     u32 i;
 
     sTempWallyBag = AllocZeroed(sizeof(*sTempWallyBag));
-    memcpy(sTempWallyBag->bagPocket_Items, gSaveBlock1Ptr->seItems, sizeof(gSaveBlock1Ptr->seItems));
-    memcpy(sTempWallyBag->bagPocket_PokeBalls, gSaveBlock1Ptr->bag.pokeBalls, sizeof(gSaveBlock1Ptr->bag.pokeBalls));
+    for (i = 0; i < SE_BAG_ITEMS_COUNT; i++)
+    {
+        sTempWallyBag->bagPocket_Items[i] = BagPocket_GetSlotData(&gBagPockets[POCKET_ITEMS], i);
+        BagPocket_SetSlotData(&gBagPockets[POCKET_ITEMS], i, (struct ItemSlot){0});
+    }
+    for (i = 0; i < SE_BAG_POKEBALLS_COUNT; i++)
+    {
+        sTempWallyBag->bagPocket_PokeBalls[i] = BagPocket_GetSlotData(&gBagPockets[POCKET_POKE_BALLS], i);
+        BagPocket_SetSlotData(&gBagPockets[POCKET_POKE_BALLS], i, (struct ItemSlot){0});
+    }
     sTempWallyBag->pocket = gBagPosition.pocket;
     for (i = 0; i < POCKETS_COUNT; i++)
     {
         sTempWallyBag->cursorPosition[i] = gBagPosition.cursorPosition[i];
         sTempWallyBag->scrollPosition[i] = gBagPosition.scrollPosition[i];
     }
-    memset(gSaveBlock1Ptr->seItems, 0, sizeof(gSaveBlock1Ptr->seItems));
-    memset(gSaveBlock1Ptr->bag.pokeBalls, 0, sizeof(gSaveBlock1Ptr->bag.pokeBalls));
     ResetBagScrollPositions();
 }
 
@@ -2492,8 +2498,10 @@ static void RestoreBagAfterWallyTutorial(void)
 {
     u32 i;
 
-    memcpy(gSaveBlock1Ptr->seItems, sTempWallyBag->bagPocket_Items, sizeof(sTempWallyBag->bagPocket_Items));
-    memcpy(gSaveBlock1Ptr->bag.pokeBalls, sTempWallyBag->bagPocket_PokeBalls, sizeof(sTempWallyBag->bagPocket_PokeBalls));
+    for (i = 0; i < SE_BAG_ITEMS_COUNT; i++)
+        BagPocket_SetSlotData(&gBagPockets[POCKET_ITEMS], i, sTempWallyBag->bagPocket_Items[i]);
+    for (i = 0; i < SE_BAG_POKEBALLS_COUNT; i++)
+        BagPocket_SetSlotData(&gBagPockets[POCKET_POKE_BALLS], i, sTempWallyBag->bagPocket_PokeBalls[i]);
     gBagPosition.pocket = sTempWallyBag->pocket;
     for (i = 0; i < POCKETS_COUNT; i++)
     {

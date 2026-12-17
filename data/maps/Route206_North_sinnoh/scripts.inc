@@ -38,6 +38,8 @@ Route206_North_EventScript_SNDawnFather::
 	lock
 	faceplayer
 	goto_if_set FLAG_SN_RECEIVED_EXP_SHARE, Route206_North_EventScript_SNDawnFather_After
+	checkitem ITEM_EXP_SHARE
+	goto_if_eq VAR_RESULT, TRUE, Route206_North_EventScript_SNDawnFather_After
 	setvar VAR_0x8004, 0
 	special ScriptGetPokedexInfo
 	buffernumberstring STR_VAR_1, VAR_0x8005
@@ -60,17 +62,8 @@ Route206_North_EventScript_SNDawnFather_G_N::
 	goto Route206_North_EventScript_SNDawnFather_End
 
 Route206_North_EventScript_SNDawnFather_T3::
-	.string "A Pokémon holding an EXP. SHARE will\n"
-	.string "get some of the Exp. Points from\l"
-	.string "battle.\p"
-	.string "It will get Exp. Points even if it didn't\n"
-	.string "actually battle.\p"
-	.string "Therefore, it should be held by a\n"
-	.string "Pokémon you want to raise quickly.\p"
-	.string "Also, a Pokémon you get in a trade may\n"
-	.string "disobey you if it is too high in level.\p"
-	.string "Don't worry, though. It will obey if you\n"
-	.string "have enough gym badges.$"
+	.string "You can switch the EXP. SHARE on or\n"
+	.string "off in the KEY ITEMS pocket.$"
 
 Route206_North_EventScript_SNDawnFather_T2::
 	.string "Oh, my! You've met {STR_VAR_1} Pokémon!\p"

@@ -56,7 +56,7 @@ CeladonCity_Gym_EventScript_Bridget::
 	end
 
 CeladonCity_Gym_EventScript_Tamia::
-	trainerbattle_double TRAINER_BEAUTY_TAMIA, CeladonCity_Gym_Text_TamiaIntro, CeladonCity_Gym_Text_TamiaDefeat, SE_Text_DoubleTrainerNeedTwo
+	trainerbattle_single TRAINER_BEAUTY_TAMIA, CeladonCity_Gym_Text_TamiaIntro, CeladonCity_Gym_Text_TamiaDefeat
 	famechecker FAMECHECKER_ERIKA, 3
 	msgbox CeladonCity_Gym_Text_TamiaPostBattle, MSGBOX_AUTOCLOSE
 	end

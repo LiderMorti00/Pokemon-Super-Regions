@@ -106,7 +106,13 @@ GoldenrodUnderground_Text_PokemaniacDonaldSeen::
     .string "Let me see them!$"
 
 GoldenrodCity_UndergroundTunnel_EventScript_Item_CoinCase::
+	checkitem ITEM_COIN_CASE
+	goto_if_eq VAR_RESULT, TRUE, SE_EventScript_GoldenrodCoinCaseOwned
 	finditem ITEM_COIN_CASE
+	end
+
+SE_EventScript_GoldenrodCoinCaseOwned::
+	finditem ITEM_NUGGET
 	end
 
 GoldenrodCity_UndergroundTunnel_EventScript_Item_ParalyzeHeal::
