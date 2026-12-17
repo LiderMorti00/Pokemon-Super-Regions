@@ -60,7 +60,7 @@ CaveOfOrigin_B1F_EventScript_AtSkyPillar::
 	end
 
 CaveOfOrigin_B1F_Text_WallaceStory:
-	.string "Ah, so you are {PLAYER}{KUN}?\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Wallace:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Ah, so you are {PLAYER}{KUN}?\n"
 	.string "I've heard tales of your exploits.\p"
 	.string "My name is Wallace.\p"
 	.string "I am the gym leader of Sootopolis.\p"

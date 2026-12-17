@@ -1684,7 +1684,7 @@ SootopolisCity_Text_ThankYouForHelpAcceptThis:
 	.string "Please accept it.$"
 
 SootopolisCity_Text_ExplainWaterfallGoToGym:
-	.string "That HIDDEN MACHINE contains\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Wallace:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} That HIDDEN MACHINE contains\n"
 	.string "WATERFALL.\p"
 	.string "With the Rain Badge and a Pokémon\n"
 	.string "that can learn WATERFALL, you can\l"

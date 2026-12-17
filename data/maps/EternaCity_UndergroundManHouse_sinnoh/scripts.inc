@@ -86,7 +86,7 @@ EternaCity_UndergroundManHouse_EventScript_SNFossilGift::
 	goto EternaCity_UndergroundManHouse_EventScript_SNFossilGift_Fossil
 
 EternaCity_UndergroundManHouse_Text_SNSecretPower2::
-	.string "The tunnels are too dangerous for\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Underground Man:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} The tunnels are too dangerous for\n"
 	.string "visitors right now, though.\p"
 	.string "But come and see me every day.\n"
 	.string "I find FOSSILS while digging!$"

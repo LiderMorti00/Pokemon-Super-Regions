@@ -123,7 +123,7 @@ LavenderTown_VolunteerPokemonHouse_Text_ReceivedPokeFluteFromMrFuji::
 	.string "from Mr. Fuji.$"
 
 LavenderTown_VolunteerPokemonHouse_Text_ExplainPokeFlute::
-	.string "Upon hearing the POKé FLUTE,\n"
+	.string "{TEXT_COLORS GREEN LIGHT_GREEN WHITE}Mr. Fuji:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Upon hearing the POKé FLUTE,\n"
 	.string "sleeping Pokémon will spring awake.\p"
 	.string "Try using it on Pokémon that are\n"
 	.string "sleeping obstacles.$"

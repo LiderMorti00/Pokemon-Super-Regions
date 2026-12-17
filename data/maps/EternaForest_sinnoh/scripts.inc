@@ -34,7 +34,7 @@ EternaForest_Text_CherylHeal::
 	.string "perfect health.$"
 
 EternaForest_Text_CherylAsk::
-	.string "Hello, my name's Cheryl. And you are…?\p"
+	.string "{TEXT_COLORS RED LIGHT_RED WHITE}Cheryl:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Hello, my name's Cheryl. And you are…?\p"
 	.string "OK, so your name is {PLAYER}. I'm\n"
 	.string "sincerely glad to meet you.\p"
 	.string "{PLAYER}, may I ask a big favor of you?\p"

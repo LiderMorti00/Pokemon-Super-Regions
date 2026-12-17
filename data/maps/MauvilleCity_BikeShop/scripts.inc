@@ -221,7 +221,7 @@ MauvilleCity_BikeShop_EventScript_ExitAcroHandbook::
 	end
 
 MauvilleCity_BikeShop_Text_RydelGreeting:
-	.string "Well, well, what have we here?\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Rydel:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Well, well, what have we here?\n"
 	.string "A most energetic customer!\p"
 	.string "Me? You may call me Rydel.\n"
 	.string "I'm the owner of this cycle shop.$"
@@ -291,7 +291,7 @@ MauvilleCity_BikeShop_Text_HappyYouLikeIt:
 	.string "I'm happy that you like it!$"
 
 MauvilleCity_BikeShop_Text_OhYourBikeIsInPC:
-	.string "Oh? What happened to that BIKE\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Rydel:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Oh? What happened to that BIKE\n"
 	.string "I gave you?\p"
 	.string "Oh, I get it, you stored it using your PC.\p"
 	.string "Well, take it out of PC storage,\n"

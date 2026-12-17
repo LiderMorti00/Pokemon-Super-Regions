@@ -294,7 +294,7 @@ Route103_Text_MayRoute103Pokemon:
 	.string "on Route 103 include…$"
 
 Route103_Text_MayLetsBattle:
-	.string "Oh, hi, {PLAYER}{KUN}!\p"
+	.string "{TEXT_COLORS RED LIGHT_RED WHITE}May:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Oh, hi, {PLAYER}{KUN}!\p"
 	.string "…Oh, I see, my dad gave you\n"
 	.string "a Pokémon as a gift.\p"
 	.string "Since we're here, let's have a quick\n"
@@ -321,7 +321,7 @@ Route103_Text_BrendanRoute103Pokemon:
 	.string "that one that live on Route 103…$"
 
 Route103_Text_BrendanLetsBattle:
-	.string "Hey, it's {PLAYER}!\p"
+	.string "{TEXT_COLORS GREEN LIGHT_GREEN WHITE}Brendan:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Hey, it's {PLAYER}!\p"
 	.string "…Oh, yeah, Dad gave you a Pokémon.\p"
 	.string "Since we're here, how about a little\n"
 	.string "battle?\p"

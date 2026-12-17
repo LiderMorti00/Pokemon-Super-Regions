@@ -521,7 +521,7 @@ BattleFrontier_BattlePalaceBattleRoom_Text_SpenserPostSilverBattle:
 	.string "Bring me the thing!$"
 
 BattleFrontier_BattlePalaceBattleRoom_Text_LetsSeeFrontierPass:
-	.string "My, my, if only you could maintain that\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Spenser:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} My, my, if only you could maintain that\n"
 	.string "facade of distinguished authority…\p"
 	.string "Here!\n"
 	.string "Let's see your FRONTIER PASS!$"
@@ -559,7 +559,7 @@ BattleFrontier_BattlePalaceBattleRoom_Text_SpenserYourTeamIsAdmirable:
 	.string "Bring me that thing, will you?$"
 
 BattleFrontier_BattlePalaceBattleRoom_Text_HurryWithFrontierPass:
-	.string "My, my, if only you could maintain\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Spenser:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} My, my, if only you could maintain\n"
 	.string "a certain level of decorum…\p"
 	.string "Gaaah, here!\n"
 	.string "Hurry with that FRONTIER PASS, you!$"

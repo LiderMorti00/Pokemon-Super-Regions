@@ -297,7 +297,7 @@ BattleFrontier_BattlePyramidTop_Text_BrandonYouveReturned:
 	.string "life-affirming adventures are back…$"
 
 BattleFrontier_BattlePyramidTop_Text_MyCourageIsOffMeter:
-	.string "Now, then!\p"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Brandon:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Now, then!\p"
 	.string "I sense my own courage is off\n"
 	.string "the meter!$"
 

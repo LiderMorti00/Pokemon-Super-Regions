@@ -190,7 +190,7 @@ EternaCity_Gym_EventScript_SNRematch_Defeat::
 	.string "Amazing… You really are the CHAMPION!$"
 
 EternaCity_Gym_EventScript_SNRematch_Go::
-	.string "Then I won't hold back this time!$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Gardenia:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Then I won't hold back this time!$"
 
 EternaCity_Gym_EventScript_SNRematch_No::
 	msgbox EternaCity_Gym_EventScript_SNRematch_NoT, MSGBOX_DEFAULT

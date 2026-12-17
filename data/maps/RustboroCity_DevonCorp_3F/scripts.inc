@@ -213,7 +213,7 @@ RustboroCity_DevonCorp_3F_EventScript_RareRocksDisplay::
 	end
 
 RustboroCity_DevonCorp_3F_Text_MrStoneIHaveFavor:
-	.string "I'm Mr. Stone, the PRESIDENT of\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Mr. Stone:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} I'm Mr. Stone, the PRESIDENT of\n"
 	.string "the Devon Corporation.\p"
 	.string "I'd just got word about you!\p"
 	.string "You saved our staff not just once,\n"

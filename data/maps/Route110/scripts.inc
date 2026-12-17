@@ -509,14 +509,14 @@ Route110_EventScript_RivalGiftStillPending:
 	end
 
 Route110_Text_RivalGiftPending:
-	.string "Your Bag is full. Make some room,\n"
+	.string "{TEXT_COLORS GREEN LIGHT_GREEN WHITE}{RIVAL}:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Your Bag is full. Make some room,\n"
 	.string "and I'll give you the Dowsing Machine.$"
 
 Route110_Text_RivalGiftReceived:
-	.string "Try using it to find hidden items!$"
+	.string "{TEXT_COLORS GREEN LIGHT_GREEN WHITE}{RIVAL}:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Try using it to find hidden items!$"
 
 Route110_Text_RivalBeforeBattle:
-	.string "Let's battle down on the path!$"
+	.string "{TEXT_COLORS GREEN LIGHT_GREEN WHITE}{RIVAL}:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Let's battle down on the path!$"
 
 Route110_EventScript_RivalExit::
 	closemessage
@@ -1022,7 +1022,7 @@ Route110_Text_ImagineSeeingYouHere:
 	.string "And where might my {RIVAL} be?$"
 
 Route110_Text_HeardYouInstallMatchCall:
-	.string "Oh, I see!\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Prof. Birch:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Oh, I see!\n"
 	.string "You two are running separately.\l"
 	.string "Well, that's fine.\p"
 	.string "Oh, yes, I heard that your PokéNav\n"

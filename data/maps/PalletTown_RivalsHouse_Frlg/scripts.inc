@@ -221,7 +221,7 @@ PalletTown_RivalsHouse_Text_DontNeedAnyGrooming::
 	.string "Okay, we'll just have tea.$"
 
 PalletTown_RivalsHouse_Text_GroomWhichOne::
-	.string "Which one should I groom?$"
+	.string "{TEXT_COLORS RED LIGHT_RED WHITE}Daisy:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Which one should I groom?$"
 
 PalletTown_RivalsHouse_Text_LookingNiceInNoTime::
 	.string "{TEXT_COLORS RED LIGHT_RED WHITE}Daisy:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Okay, I'll get it looking\n"

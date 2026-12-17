@@ -58,6 +58,7 @@ SFR_EventScript_BrockRematch::
 	goto_if_eq VAR_RESULT, NO, SFR_EventScript_KantoRematchDecline
 	cleartrainerflag TRAINER_SFR_BROCK_REMATCH
 	trainerbattle_no_intro TRAINER_SFR_BROCK_REMATCH, SFR_Text_BrockRematchDefeat
+	buffertrainername STR_VAR_3, TRAINER_SFR_BROCK_REMATCH
 	msgbox SFR_Text_KantoRematchAfter, MSGBOX_DEFAULT
 	release
 	end
@@ -80,6 +81,7 @@ SFR_EventScript_MistyRematch::
 	goto_if_eq VAR_RESULT, NO, SFR_EventScript_KantoRematchDecline
 	cleartrainerflag TRAINER_SFR_MISTY_REMATCH
 	trainerbattle_no_intro TRAINER_SFR_MISTY_REMATCH, SFR_Text_MistyRematchDefeat
+	buffertrainername STR_VAR_3, TRAINER_SFR_MISTY_REMATCH
 	msgbox SFR_Text_KantoRematchAfter, MSGBOX_DEFAULT
 	release
 	end
@@ -101,6 +103,7 @@ SFR_EventScript_LtSurgeRematch::
 	goto_if_eq VAR_RESULT, NO, SFR_EventScript_KantoRematchDecline
 	cleartrainerflag TRAINER_SFR_LT_SURGE_REMATCH
 	trainerbattle_no_intro TRAINER_SFR_LT_SURGE_REMATCH, SFR_Text_LtSurgeRematchDefeat
+	buffertrainername STR_VAR_3, TRAINER_SFR_LT_SURGE_REMATCH
 	msgbox SFR_Text_KantoRematchAfter, MSGBOX_DEFAULT
 	release
 	end
@@ -121,6 +124,7 @@ SFR_EventScript_ErikaRematch::
 	goto_if_eq VAR_RESULT, NO, SFR_EventScript_KantoRematchDecline
 	cleartrainerflag TRAINER_SFR_ERIKA_REMATCH
 	trainerbattle_no_intro TRAINER_SFR_ERIKA_REMATCH, SFR_Text_ErikaRematchDefeat
+	buffertrainername STR_VAR_3, TRAINER_SFR_ERIKA_REMATCH
 	msgbox SFR_Text_KantoRematchAfter, MSGBOX_DEFAULT
 	release
 	end
@@ -141,6 +145,7 @@ SFR_EventScript_KogaRematch::
 	goto_if_eq VAR_RESULT, NO, SFR_EventScript_KantoRematchDecline
 	cleartrainerflag TRAINER_SFR_KOGA_REMATCH
 	trainerbattle_no_intro TRAINER_SFR_KOGA_REMATCH, SFR_Text_KogaRematchDefeat
+	buffertrainername STR_VAR_3, TRAINER_SFR_KOGA_REMATCH
 	msgbox SFR_Text_KantoRematchAfter, MSGBOX_DEFAULT
 	release
 	end
@@ -163,6 +168,7 @@ SFR_EventScript_SabrinaRematch::
 	goto_if_eq VAR_RESULT, NO, SFR_EventScript_KantoRematchDecline
 	cleartrainerflag TRAINER_SFR_SABRINA_REMATCH
 	trainerbattle_no_intro TRAINER_SFR_SABRINA_REMATCH, SFR_Text_SabrinaRematchDefeat
+	buffertrainername STR_VAR_3, TRAINER_SFR_SABRINA_REMATCH
 	msgbox SFR_Text_KantoRematchAfter, MSGBOX_DEFAULT
 	release
 	end
@@ -184,6 +190,7 @@ SFR_EventScript_BlaineRematch::
 	goto_if_eq VAR_RESULT, NO, SFR_EventScript_KantoRematchDecline
 	cleartrainerflag TRAINER_SFR_BLAINE_REMATCH
 	trainerbattle_no_intro TRAINER_SFR_BLAINE_REMATCH, SFR_Text_BlaineRematchDefeat
+	buffertrainername STR_VAR_3, TRAINER_SFR_BLAINE_REMATCH
 	msgbox SFR_Text_KantoRematchAfter, MSGBOX_DEFAULT
 	release
 	end
@@ -204,6 +211,7 @@ SFR_EventScript_BlueRematch::
 	goto_if_eq VAR_RESULT, NO, SFR_EventScript_KantoRematchDecline
 	cleartrainerflag TRAINER_SE_BLUE_REMATCH
 	trainerbattle_no_intro TRAINER_SE_BLUE_REMATCH, SE_Text_BlueRematchDefeat
+	buffertrainername STR_VAR_3, TRAINER_SE_BLUE_REMATCH
 	msgbox SFR_Text_KantoRematchAfter, MSGBOX_DEFAULT
 	release
 	end
@@ -227,7 +235,7 @@ SFR_Text_KantoRematchDecline:
 	.string "Come back whenever you're ready.$"
 
 SFR_Text_KantoRematchAfter:
-	.string "That was a great battle!\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}{STR_VAR_3}:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} That was a great battle!\n"
 	.string "Come challenge me again anytime.$"
 
 @ ---------------------------------------------------------------------------
@@ -1142,6 +1150,7 @@ SE_EventScript_DojoBrock::
 	cleartrainerflag TRAINER_SFR_BROCK_REMATCH
 	trainerbattle_no_intro TRAINER_SFR_BROCK_REMATCH, SFR_Text_BrockRematchDefeat
 	setflag FLAG_DAILY_SE_DOJO_BROCK
+	buffertrainername STR_VAR_3, TRAINER_SFR_BROCK_REMATCH
 	msgbox SE_Text_DojoAfter, MSGBOX_DEFAULT
 	release
 	end
@@ -1153,6 +1162,7 @@ SE_EventScript_DojoMisty::
 	cleartrainerflag TRAINER_SFR_MISTY_REMATCH
 	trainerbattle_no_intro TRAINER_SFR_MISTY_REMATCH, SFR_Text_MistyRematchDefeat
 	setflag FLAG_DAILY_SE_DOJO_MISTY
+	buffertrainername STR_VAR_3, TRAINER_SFR_MISTY_REMATCH
 	msgbox SE_Text_DojoAfter, MSGBOX_DEFAULT
 	release
 	end
@@ -1164,6 +1174,7 @@ SE_EventScript_DojoLtSurge::
 	cleartrainerflag TRAINER_SFR_LT_SURGE_REMATCH
 	trainerbattle_no_intro TRAINER_SFR_LT_SURGE_REMATCH, SFR_Text_LtSurgeRematchDefeat
 	setflag FLAG_DAILY_SE_DOJO_LT_SURGE
+	buffertrainername STR_VAR_3, TRAINER_SFR_LT_SURGE_REMATCH
 	msgbox SE_Text_DojoAfter, MSGBOX_DEFAULT
 	release
 	end
@@ -1175,6 +1186,7 @@ SE_EventScript_DojoErika::
 	cleartrainerflag TRAINER_SFR_ERIKA_REMATCH
 	trainerbattle_no_intro TRAINER_SFR_ERIKA_REMATCH, SFR_Text_ErikaRematchDefeat
 	setflag FLAG_DAILY_SE_DOJO_ERIKA
+	buffertrainername STR_VAR_3, TRAINER_SFR_ERIKA_REMATCH
 	msgbox SE_Text_DojoAfter, MSGBOX_DEFAULT
 	release
 	end
@@ -1186,6 +1198,7 @@ SE_EventScript_DojoKoga::
 	cleartrainerflag TRAINER_SFR_KOGA_REMATCH
 	trainerbattle_no_intro TRAINER_SFR_KOGA_REMATCH, SFR_Text_KogaRematchDefeat
 	setflag FLAG_DAILY_SE_DOJO_KOGA
+	buffertrainername STR_VAR_3, TRAINER_SFR_KOGA_REMATCH
 	msgbox SE_Text_DojoAfter, MSGBOX_DEFAULT
 	release
 	end
@@ -1197,6 +1210,7 @@ SE_EventScript_DojoSabrina::
 	cleartrainerflag TRAINER_SFR_SABRINA_REMATCH
 	trainerbattle_no_intro TRAINER_SFR_SABRINA_REMATCH, SFR_Text_SabrinaRematchDefeat
 	setflag FLAG_DAILY_SE_DOJO_SABRINA
+	buffertrainername STR_VAR_3, TRAINER_SFR_SABRINA_REMATCH
 	msgbox SE_Text_DojoAfter, MSGBOX_DEFAULT
 	release
 	end
@@ -1208,6 +1222,7 @@ SE_EventScript_DojoBlaine::
 	cleartrainerflag TRAINER_SFR_BLAINE_REMATCH
 	trainerbattle_no_intro TRAINER_SFR_BLAINE_REMATCH, SFR_Text_BlaineRematchDefeat
 	setflag FLAG_DAILY_SE_DOJO_BLAINE
+	buffertrainername STR_VAR_3, TRAINER_SFR_BLAINE_REMATCH
 	msgbox SE_Text_DojoAfter, MSGBOX_DEFAULT
 	release
 	end
@@ -1219,6 +1234,7 @@ SE_EventScript_DojoBlue::
 	cleartrainerflag TRAINER_SE_BLUE_REMATCH
 	trainerbattle_no_intro TRAINER_SE_BLUE_REMATCH, SE_Text_BlueRematchDefeat
 	setflag FLAG_DAILY_SE_DOJO_BLUE
+	buffertrainername STR_VAR_3, TRAINER_SE_BLUE_REMATCH
 	msgbox SE_Text_DojoAfter, MSGBOX_DEFAULT
 	release
 	end
@@ -1230,6 +1246,7 @@ SE_EventScript_DojoFalkner::
 	cleartrainerflag TRAINER_SE_LEADER_FALKNER_REMATCH
 	trainerbattle_no_intro TRAINER_SE_LEADER_FALKNER_REMATCH, SE_Text_FalknerRematchDefeat
 	setflag FLAG_DAILY_SE_DOJO_FALKNER
+	buffertrainername STR_VAR_3, TRAINER_SE_LEADER_FALKNER_REMATCH
 	msgbox SE_Text_DojoAfter, MSGBOX_DEFAULT
 	release
 	end
@@ -1241,6 +1258,7 @@ SE_EventScript_DojoBugsy::
 	cleartrainerflag TRAINER_SE_LEADER_BUGSY_REMATCH
 	trainerbattle_no_intro TRAINER_SE_LEADER_BUGSY_REMATCH, SE_Text_BugsyRematchDefeat
 	setflag FLAG_DAILY_SE_DOJO_BUGSY
+	buffertrainername STR_VAR_3, TRAINER_SE_LEADER_BUGSY_REMATCH
 	msgbox SE_Text_DojoAfter, MSGBOX_DEFAULT
 	release
 	end
@@ -1252,6 +1270,7 @@ SE_EventScript_DojoWhitney::
 	cleartrainerflag TRAINER_SE_LEADER_WHITNEY_REMATCH
 	trainerbattle_no_intro TRAINER_SE_LEADER_WHITNEY_REMATCH, SE_Text_WhitneyRematchDefeat
 	setflag FLAG_DAILY_SE_DOJO_WHITNEY
+	buffertrainername STR_VAR_3, TRAINER_SE_LEADER_WHITNEY_REMATCH
 	msgbox SE_Text_DojoAfter, MSGBOX_DEFAULT
 	release
 	end
@@ -1263,6 +1282,7 @@ SE_EventScript_DojoMorty::
 	cleartrainerflag TRAINER_SE_LEADER_MORTY_REMATCH
 	trainerbattle_no_intro TRAINER_SE_LEADER_MORTY_REMATCH, SE_Text_MortyRematchDefeat
 	setflag FLAG_DAILY_SE_DOJO_MORTY
+	buffertrainername STR_VAR_3, TRAINER_SE_LEADER_MORTY_REMATCH
 	msgbox SE_Text_DojoAfter, MSGBOX_DEFAULT
 	release
 	end
@@ -1274,6 +1294,7 @@ SE_EventScript_DojoChuck::
 	cleartrainerflag TRAINER_SE_LEADER_CHUCK_REMATCH
 	trainerbattle_no_intro TRAINER_SE_LEADER_CHUCK_REMATCH, SE_Text_ChuckRematchDefeat
 	setflag FLAG_DAILY_SE_DOJO_CHUCK
+	buffertrainername STR_VAR_3, TRAINER_SE_LEADER_CHUCK_REMATCH
 	msgbox SE_Text_DojoAfter, MSGBOX_DEFAULT
 	release
 	end
@@ -1285,6 +1306,7 @@ SE_EventScript_DojoJasmine::
 	cleartrainerflag TRAINER_SE_LEADER_JASMINE_REMATCH
 	trainerbattle_no_intro TRAINER_SE_LEADER_JASMINE_REMATCH, SE_Text_JasmineRematchDefeat
 	setflag FLAG_DAILY_SE_DOJO_JASMINE
+	buffertrainername STR_VAR_3, TRAINER_SE_LEADER_JASMINE_REMATCH
 	msgbox SE_Text_DojoAfter, MSGBOX_DEFAULT
 	release
 	end
@@ -1296,6 +1318,7 @@ SE_EventScript_DojoPryce::
 	cleartrainerflag TRAINER_SE_LEADER_PRYCE_REMATCH
 	trainerbattle_no_intro TRAINER_SE_LEADER_PRYCE_REMATCH, SE_Text_PryceRematchDefeat
 	setflag FLAG_DAILY_SE_DOJO_PRYCE
+	buffertrainername STR_VAR_3, TRAINER_SE_LEADER_PRYCE_REMATCH
 	msgbox SE_Text_DojoAfter, MSGBOX_DEFAULT
 	release
 	end
@@ -1307,6 +1330,7 @@ SE_EventScript_DojoClair::
 	cleartrainerflag TRAINER_SE_LEADER_CLAIR_REMATCH
 	trainerbattle_no_intro TRAINER_SE_LEADER_CLAIR_REMATCH, SE_Text_ClairRematchDefeat
 	setflag FLAG_DAILY_SE_DOJO_CLAIR
+	buffertrainername STR_VAR_3, TRAINER_SE_LEADER_CLAIR_REMATCH
 	msgbox SE_Text_DojoAfter, MSGBOX_DEFAULT
 	release
 	end
@@ -1317,7 +1341,7 @@ SE_EventScript_DojoDoneToday::
 	end
 
 SE_Text_DojoAfter:
-	.string "What a battle! I'll keep training\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}{STR_VAR_3}:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} What a battle! I'll keep training\n"
 	.string "here. Come back tomorrow!$"
 
 SE_Text_DojoDoneToday:

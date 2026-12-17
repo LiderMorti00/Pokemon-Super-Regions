@@ -417,7 +417,7 @@ SunyshoreCity_Gym_EventScript_SNRematch_Defeat::
 	.string "Amazing… You really are the CHAMPION!$"
 
 SunyshoreCity_Gym_EventScript_SNRematch_Go::
-	.string "Then I won't hold back this time!$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Volkner:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Then I won't hold back this time!$"
 
 SunyshoreCity_Gym_EventScript_SNRematch_No::
 	msgbox SunyshoreCity_Gym_EventScript_SNRematch_NoT, MSGBOX_DEFAULT

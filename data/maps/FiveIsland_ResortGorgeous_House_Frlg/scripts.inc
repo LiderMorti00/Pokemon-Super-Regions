@@ -195,7 +195,7 @@ FiveIsland_ResortGorgeous_House_Text_ButlerBagAppearsToBeFull::
 	.string "unfortunately full.$"
 
 FiveIsland_ResortGorgeous_House_Text_OhHowDisappointing::
-	.string "Oh…\n"
+	.string "{TEXT_COLORS RED LIGHT_RED WHITE}Butler:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Oh…\n"
 	.string "How disappointing.$"
 
 FiveIsland_ResortGorgeous_House_Text_SelphyWishYouBestOfLuck::

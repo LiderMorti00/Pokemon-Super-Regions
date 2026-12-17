@@ -31,7 +31,7 @@ GalacticHQ_4F_EventScript_SNCyrus::
 	end
 
 GalacticHQ_4F_Text_SNWarpPanel::
-	.string "If you wish to save the Pokémon from\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Cyrus:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} If you wish to save the Pokémon from\n"
 	.string "the lakes, take the warp panel ahead.\p"
 	.string "I am off to Mt. Coronet.\p"
 	.string "I will ascend the mountain to its peak\n"

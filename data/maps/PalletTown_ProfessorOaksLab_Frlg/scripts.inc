@@ -1140,7 +1140,7 @@ PalletTown_ProfessorOaksLab_Text_RivalLeaveItToMeGramps::
 	.string "Leave it all to me!$"
 
 PalletTown_ProfessorOaksLab_Text_RivalTellSisNotToGiveYouMap::
-	.string "{PLAYER}, I hate to say it, but you\n"
+	.string "{TEXT_COLORS RED LIGHT_RED WHITE}{RIVAL}:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} {PLAYER}, I hate to say it, but you\n"
 	.string "won't be necessary for this.\p"
 	.string "I know! I'll borrow a TOWN MAP\n"
 	.string "from my sis!\p"

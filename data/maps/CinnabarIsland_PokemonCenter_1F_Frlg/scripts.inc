@@ -171,6 +171,6 @@ CinnabarIsland_PokemonCenter_1F_Text_OhNotDoneYet::
 	.string "Oh, you're still not done yet?$"
 
 CinnabarIsland_PokemonCenter_1F_Text_LetsGo::
-	.string "Well, that's it.\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Bill:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Well, that's it.\n"
 	.string "Let's go!$"
 

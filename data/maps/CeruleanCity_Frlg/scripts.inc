@@ -387,7 +387,7 @@ CeruleanCity_Text_RivalPostBattle::
 	.string "Smell ya later!$"
 
 CeruleanCity_Text_OhRightLittlePresentAsFavor::
-	.string "Oh, yeah, right.\p"
+	.string "{TEXT_COLORS RED LIGHT_RED WHITE}{RIVAL}:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Oh, yeah, right.\p"
 	.string "I feel sorry for you. No, really.\n"
 	.string "You're always plodding behind me.\p"
 	.string "So here, I'll give you a little\n"

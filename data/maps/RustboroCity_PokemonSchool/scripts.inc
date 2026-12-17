@@ -302,7 +302,7 @@ RustboroCity_PokemonSchool_Text_StudentsNotes:
 	.string "challengers in POKéMON GYMS.$"
 
 RustboroCity_PokemonSchool_Text_ScottMetAlreadyCut:
-	.string "Hello? Didn't we meet before?\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Scott:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Hello? Didn't we meet before?\n"
 	.string "I think back in Petalburg City.\p"
 	.string "Let me introduce myself.\n"
 	.string "My name's Scott.\p"
@@ -332,7 +332,7 @@ RustboroCity_PokemonSchool_Text_ScottStoneBadge:
 	.string "a trainer from a League badge.$"
 
 RustboroCity_PokemonSchool_Text_ScottMetAlreadyStoneBadge:
-	.string "Hello? Didn't we meet before?\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Scott:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Hello? Didn't we meet before?\n"
 	.string "I think back in Petalburg City.\p"
 	.string "Let me introduce myself.\n"
 	.string "My name's Scott.\p"

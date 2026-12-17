@@ -244,7 +244,7 @@ BattleFrontier_BattleFactoryBattleRoom_Text_GetAMoveOn:
 	.string "Get a move on!$"
 
 BattleFrontier_BattleFactoryBattleRoom_Text_NolandImFactoryHead:
-	.string "Hey, my name's Noland!\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Noland:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Hey, my name's Noland!\n"
 	.string "I'm basically in charge of this place,\l"
 	.string "which is why I'm the FACTORY HEAD!\p"
 	.string "I had a look at your Battle Swap data.\p"

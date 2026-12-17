@@ -565,7 +565,7 @@ BattleFrontier_BattleArenaBattleRoom_Text_GretaYoureChallenger:
 	.string "…Wait, are you the challenger?$"
 
 BattleFrontier_BattleArenaBattleRoom_Text_IsThatRight:
-	.string "Is that right? Hmm…\n"
+	.string "{TEXT_COLORS RED LIGHT_RED WHITE}Greta:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Is that right? Hmm…\n"
 	.string "Hmhm…$"
 
 BattleFrontier_BattleArenaBattleRoom_Text_YouLookWeakTakeThingsEasy:
@@ -603,7 +603,7 @@ BattleFrontier_BattleArenaBattleRoom_Text_GretaLookingForwardToSeeingAgain:
 	.string "you again!$"
 
 BattleFrontier_BattleArenaBattleRoom_Text_SoAreYouReady:
-	.string "… … …\n"
+	.string "{TEXT_COLORS RED LIGHT_RED WHITE}Greta:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} … … …\n"
 	.string "So, are you ready?$"
 
 BattleFrontier_BattleArenaBattleRoom_Text_WontAllowHalfheartedEffort:

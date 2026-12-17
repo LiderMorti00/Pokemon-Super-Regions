@@ -576,7 +576,7 @@ OneIsland_PokemonCenter_1F_Text_BillHowsYourResearchComing::
 	.string "…Oh, wait a sec.$"
 
 OneIsland_PokemonCenter_1F_Text_ThisIsMyBuddyCelio::
-	.string "{PLAYER}, this is my buddy Celio.\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Bill:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} {PLAYER}, this is my buddy Celio.\n"
 	.string "He's one dedicated PC MANIAC!$"
 
 OneIsland_PokemonCenter_1F_Text_PlayerIsRisingPokemonChamp::
@@ -611,7 +611,7 @@ OneIsland_PokemonCenter_1F_Text_BillLetMeHelpYou::
 	.string "Let me help you, okay?$"
 
 OneIsland_PokemonCenter_1F_Text_CanYouDeliverThisMeteoritePlayer::
-	.string "{PLAYER}, can I get you to wait for\n"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Bill:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} {PLAYER}, can I get you to wait for\n"
 	.string "me just a bit?\p"
 	.string "…Actually, can I get you to do\n"
 	.string "me a favor?\p"
@@ -635,7 +635,7 @@ OneIsland_PokemonCenter_1F_Text_CelioPleaseTakeThis::
 	.string "to Two Island, please take this.$"
 
 OneIsland_PokemonCenter_1F_Text_PassLetsYouTravelBetweenIslands::
-	.string "It's a PASS for the ferry service\n"
+	.string "{TEXT_COLORS RED LIGHT_RED WHITE}Celio:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} It's a PASS for the ferry service\n"
 	.string "serving the local islands.\p"
 	.string "It will let you travel between the\n"
 	.string "Islands One, Two, and Three.\p"

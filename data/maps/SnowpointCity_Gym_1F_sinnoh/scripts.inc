@@ -133,7 +133,7 @@ SnowpointCity_Gym_1F_EventScript_SNRematch_Defeat::
 	.string "Amazing… You really are the CHAMPION!$"
 
 SnowpointCity_Gym_1F_EventScript_SNRematch_Go::
-	.string "Then I won't hold back this time!$"
+	.string "{TEXT_COLORS BLUE LIGHT_BLUE WHITE}Candice:{TEXT_COLORS DARK_GRAY LIGHT_GRAY WHITE} Then I won't hold back this time!$"
 
 SnowpointCity_Gym_1F_EventScript_SNRematch_No::
 	msgbox SnowpointCity_Gym_1F_EventScript_SNRematch_NoT, MSGBOX_DEFAULT
