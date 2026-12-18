@@ -2952,15 +2952,17 @@ static void CreateFlyDestIcons(void)
     {
         // Super Emerald: the joint Johto + Kanto map shows both regions' destinations,
         // but you can only fly within the region you are in
-        bool32 otherRegion = FALSE;
-        if (sFlyLocations[i].regionMapType != regionMapType)
-        {
-            if (!IsRegionMapJoint() || !IsJointRegionMapType(sFlyLocations[i].regionMapType))
-                continue;
-            otherRegion = TRUE;
-        }
+        if (sFlyLocations[i].regionMapType != regionMapType
+         && (!IsRegionMapJoint() || !IsJointRegionMapType(sFlyLocations[i].regionMapType)))
+            continue;
 
-        GetMapSecDimensions(sFlyLocations[i].mapsec, &x, &y, &width, &height);
+        mapsec_u16_t mapSecId = sFlyLocations[i].mapsec;
+        GetMapSecDimensions(mapSecId, &x, &y, &width, &height);
+        // Route 26 is six cursor tiles long, but its drawn destination at
+        // the League Reception Gate covers the first two tiles.
+        if (IsRegionMapJoint() && mapSecId == MAPSEC_ROUTE_26)
+            height = 2;
+
         x = (x + MAPCURSOR_X_MIN) * 8 + 4;
         y = (y + MAPCURSOR_Y_MIN) * 8 + 4;
 
@@ -2976,7 +2978,7 @@ static void CreateFlyDestIcons(void)
         {
             gSprites[spriteId].oam.shape = shape;
 
-            if (FlagGet(sFlyLocations[i].flag) && !otherRegion)
+            if (GetMapsecType(mapSecId) == MAPSECTYPE_CITY_CANFLY)
             {
                 gSprites[spriteId].callback = SpriteCB_FlyDestIcon;
             }
@@ -2987,7 +2989,7 @@ static void CreateFlyDestIcons(void)
             }
 
             StartSpriteAnim(&gSprites[spriteId], shape);
-            gSprites[spriteId].sIconMapSec = sFlyLocations[i].mapsec;
+            gSprites[spriteId].sIconMapSec = mapSecId;
         }
     }
 }

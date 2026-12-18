@@ -1019,16 +1019,17 @@ void BattleTransition_Start(u8 transitionId)
 bool8 IsBattleTransitionDone(void)
 {
     u8 taskId = FindTaskIdByFunc(Task_BattleTransition);
-    if (gTasks[taskId].tTransitionDone)
-    {
-        DestroyTask(taskId);
-        FREE_AND_SET_NULL(sTransitionData);
-        return TRUE;
-    }
-    else
-    {
+    if (taskId == TASK_NONE || !gTasks[taskId].tTransitionDone)
         return FALSE;
-    }
+
+    // The last VBlank can rearm a transition's window or scroll DMA after its
+    // main task has stopped. Detach the callbacks before freeing their data.
+    SetVBlankCallback(NULL);
+    SetHBlankCallback(NULL);
+    DmaStop(0);
+    DestroyTask(taskId);
+    FREE_AND_SET_NULL(sTransitionData);
+    return TRUE;
 }
 
 static void LaunchBattleTransitionTask(u8 transitionId)
