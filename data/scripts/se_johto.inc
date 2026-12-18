@@ -964,6 +964,7 @@ SE_Text_OroVictoryRoadAfter:
 SE_EventScript_MagnetTrainGoldenrod::
 	lock
 	faceplayer
+	goto_if_eq VAR_REGIONS_CAMPAIGN, REGIONS_CAMPAIGN_KANTO, RegionsKanto_EventScript_MagnetTrainTesting
 	checkitem ITEM_PASS
 	goto_if_eq VAR_RESULT, FALSE, SE_EventScript_MagnetTrainClosed
 	msgbox SE_Text_MagnetTrainToSaffron, MSGBOX_YESNO
@@ -981,6 +982,7 @@ SE_EventScript_MagnetTrainGoldenrod::
 SE_EventScript_MagnetTrainSaffron::
 	lock
 	faceplayer
+	goto_if_eq VAR_REGIONS_CAMPAIGN, REGIONS_CAMPAIGN_KANTO, RegionsKanto_EventScript_MagnetTrainTesting
 	checkitem ITEM_PASS
 	goto_if_eq VAR_RESULT, FALSE, SE_EventScript_MagnetTrainClosed
 	msgbox SE_Text_MagnetTrainToGoldenrod, MSGBOX_YESNO

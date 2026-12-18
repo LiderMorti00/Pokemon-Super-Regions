@@ -238,6 +238,11 @@ static bool32 IsExpeditionLegend(u16 flagId)
 
 bool32 SE_ShouldHideLegend(u16 flagId, mapsec_u16_t mapSection)
 {
+    if (flagId == FLAG_SE_LEG_VICTINI
+     && mapSection == MAPSEC_POKEMON_MANSION
+     && VarGet(VAR_REGIONS_CAMPAIGN) == REGIONS_CAMPAIGN_KANTO)
+        return TRUE;
+
     if (IsExpeditionLegend(flagId))
         return FlagGet(flagId) || !FlagGet(FLAG_SE_ZQ_REPORTED);
 

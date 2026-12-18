@@ -55,7 +55,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PokemonMansion_3F_EventScript_Agatha",
-      "flag": "0"
+      "flag": "FLAG_REGIONS_HIDE_MANSION_HOTEL_STAFF"
     },
     {
       "type": "object",
@@ -69,7 +69,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PokemonMansion_3F_EventScript_AgathaMaid",
-      "flag": "0"
+      "flag": "FLAG_REGIONS_HIDE_MANSION_HOTEL_STAFF"
     },
     {
       "type": "object",
@@ -83,7 +83,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PokemonMansion_3F_EventScript_Reader",
-      "flag": "0"
+      "flag": "FLAG_REGIONS_HIDE_MANSION_HOTEL_STAFF"
     },
     {
       "type": "object",
@@ -97,7 +97,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PokemonMansion_3F_EventScript_Reader2",
-      "flag": "0"
+      "flag": "FLAG_REGIONS_HIDE_MANSION_HOTEL_STAFF"
     },
     {
       "type": "object",
@@ -111,7 +111,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PokemonMansion_3F_EventScript_Painter",
-      "flag": "0"
+      "flag": "FLAG_REGIONS_HIDE_MANSION_HOTEL_STAFF"
     },
     {
       "type": "object",
@@ -125,7 +125,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PokemonMansion_3F_EventScript_GalleryOldMan",
-      "flag": "0"
+      "flag": "FLAG_REGIONS_HIDE_MANSION_HOTEL_STAFF"
     },
     {
       "type": "object",
@@ -139,7 +139,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PokemonMansion_3F_EventScript_Maid",
-      "flag": "0"
+      "flag": "FLAG_REGIONS_HIDE_MANSION_HOTEL_STAFF"
     }
   ],
   "warp_events": [

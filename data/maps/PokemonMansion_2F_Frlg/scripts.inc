@@ -1,18 +1,22 @@
 @ Super Emerald: Pokémon Mansion Hotel, first floor. Guest rooms and two terraces where guests
 @ challenge the player: different guests from different regions each day.
 PokemonMansion_2F_Frlg_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, RegionsKanto_Mansion_OnTransition
 	map_script MAP_SCRIPT_ON_LOAD, PokemonMansion_2F_OnLoad
 	.byte 0
 
 PokemonMansion_2F_EventScript_Statue::
+	goto_if_eq VAR_REGIONS_CAMPAIGN, REGIONS_CAMPAIGN_KANTO, PokemonMansion_2F_EventScript_Statue_BeforeReconstruction
 	msgbox PokemonMansion_2F_Text_Vase, MSGBOX_SIGN
 	end
 
 PokemonMansion_2F_EventScript_DiaryJuly5th::
+	goto_if_eq VAR_REGIONS_CAMPAIGN, REGIONS_CAMPAIGN_KANTO, PokemonMansion_2F_EventScript_DiaryJuly5th_BeforeReconstruction
 	msgbox PokemonMansion_2F_Text_GuestBook, MSGBOX_SIGN
 	end
 
 PokemonMansion_2F_EventScript_DiaryJuly10th::
+	goto_if_eq VAR_REGIONS_CAMPAIGN, REGIONS_CAMPAIGN_KANTO, PokemonMansion_2F_EventScript_DiaryJuly10th_BeforeReconstruction
 	msgbox PokemonMansion_2F_Text_Postcard, MSGBOX_SIGN
 	end
 
@@ -111,7 +115,9 @@ PokemonMansion_2F_Text_Maid2::
 
 @ Terrace guests: five of the 24 hotel guests each day (src/se_hotel.c), once a day each.
 PokemonMansion_2F_OnLoad::
+	goto_if_eq VAR_REGIONS_CAMPAIGN, REGIONS_CAMPAIGN_KANTO, RegionsKanto_Mansion2F_NoGuests
 	special SE_HotelSelectGuests
+RegionsKanto_Mansion2F_NoGuests::
 	end
 
 PokemonMansion_2F_EventScript_GuestSlot0::
@@ -741,3 +747,28 @@ PokemonMansion_2F_Text_Post_SCIENTIST_JACQ::
 	.string "Cinnabar once had a famous lab.\n"
 	.string "I'm glad it's a hotel now.$"
 
+
+PokemonMansion_2F_EventScript_Statue_BeforeReconstruction::
+	msgbox PokemonMansion_2F_EventScript_Statue_BeforeReconstruction_Text, MSGBOX_SIGN
+	end
+
+PokemonMansion_2F_EventScript_Statue_BeforeReconstruction_Text:
+	.string "A chipped vase lies on its side.\n"
+	.string "The flowers have long dried out.$"
+
+PokemonMansion_2F_EventScript_DiaryJuly5th_BeforeReconstruction::
+	msgbox PokemonMansion_2F_EventScript_DiaryJuly5th_BeforeReconstruction_Text, MSGBOX_SIGN
+	end
+
+PokemonMansion_2F_EventScript_DiaryJuly5th_BeforeReconstruction_Text:
+	.string "An inventory with singed edges.\p"
+	.string "Two storage crates were moved\n"
+	.string "to the basement before the fire.$"
+
+PokemonMansion_2F_EventScript_DiaryJuly10th_BeforeReconstruction::
+	msgbox PokemonMansion_2F_EventScript_DiaryJuly10th_BeforeReconstruction_Text, MSGBOX_SIGN
+	end
+
+PokemonMansion_2F_EventScript_DiaryJuly10th_BeforeReconstruction_Text:
+	.string "An unfinished postcard lies under\n"
+	.string "a thick layer of ash.$"

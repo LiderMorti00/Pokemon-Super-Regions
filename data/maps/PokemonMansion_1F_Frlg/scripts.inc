@@ -6,9 +6,11 @@ PokemonMansion_1F_Frlg_MapScripts::
 
 PokemonMansion_1F_OnTransition::
 	setworldmapflag FLAG_WORLD_MAP_POKEMON_MANSION_1F
+	call RegionsKanto_EventScript_StyleMansion
 	end
 
 PokemonMansion_1F_EventScript_Statue::
+	goto_if_eq VAR_REGIONS_CAMPAIGN, REGIONS_CAMPAIGN_KANTO, PokemonMansion_1F_EventScript_Statue_BeforeReconstruction
 	msgbox PokemonMansion_1F_Text_Plaque, MSGBOX_SIGN
 	end
 
@@ -167,3 +169,22 @@ PokemonMansion_1F_Text_GuestUnova::
 PokemonMansion_1F_Text_Maid::
 	.string "Madam Agatha wants every corner to\n"
 	.string "shine. Not one speck of ash!$"
+
+RegionsKanto_Mansion_OnTransition::
+	call RegionsKanto_EventScript_StyleMansion
+	end
+
+RegionsKanto_EventScript_StyleMansion::
+	goto_if_ne VAR_REGIONS_CAMPAIGN, REGIONS_CAMPAIGN_KANTO, Common_EventScript_NopReturn
+	setflag FLAG_REGIONS_HIDE_MANSION_HOTEL_STAFF
+	setweather WEATHER_SHADE
+	return
+
+PokemonMansion_1F_EventScript_Statue_BeforeReconstruction::
+	msgbox PokemonMansion_1F_EventScript_Statue_BeforeReconstruction_Text, MSGBOX_SIGN
+	end
+
+PokemonMansion_1F_EventScript_Statue_BeforeReconstruction_Text:
+	.string "An old evacuation notice.\p"
+	.string "“Return the Gym spare key to the\n"
+	.string "basement storage register.”$"

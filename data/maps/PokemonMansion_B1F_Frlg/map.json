@@ -84,7 +84,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PokemonMansion_B1F_EventScript_Cook",
-      "flag": "0"
+      "flag": "FLAG_REGIONS_HIDE_MANSION_HOTEL_STAFF"
     },
     {
       "type": "object",
@@ -98,7 +98,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PokemonMansion_B1F_EventScript_Chef",
-      "flag": "0"
+      "flag": "FLAG_REGIONS_HIDE_MANSION_HOTEL_STAFF"
     },
     {
       "type": "object",
@@ -112,7 +112,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PokemonMansion_B1F_EventScript_Cook2",
-      "flag": "0"
+      "flag": "FLAG_REGIONS_HIDE_MANSION_HOTEL_STAFF"
     },
     {
       "type": "object",
@@ -126,7 +126,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PokemonMansion_B1F_EventScript_Porter",
-      "flag": "0"
+      "flag": "FLAG_REGIONS_HIDE_MANSION_HOTEL_STAFF"
     },
     {
       "type": "object",
@@ -140,7 +140,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PokemonMansion_B1F_EventScript_Maid",
-      "flag": "0"
+      "flag": "FLAG_REGIONS_HIDE_MANSION_HOTEL_STAFF"
     },
     {
       "type": "object",
@@ -154,7 +154,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PokemonMansion_B1F_EventScript_WaitressBreak",
-      "flag": "0"
+      "flag": "FLAG_REGIONS_HIDE_MANSION_HOTEL_STAFF"
     },
     {
       "type": "object",
@@ -168,7 +168,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PokemonMansion_B1F_EventScript_WaiterBreak",
-      "flag": "0"
+      "flag": "FLAG_REGIONS_HIDE_MANSION_HOTEL_STAFF"
     },
     {
       "type": "object",
@@ -182,7 +182,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PokemonMansion_B1F_EventScript_CookVictini",
-      "flag": "0"
+      "flag": "FLAG_REGIONS_HIDE_MANSION_HOTEL_STAFF"
     }
   ],
   "warp_events": [

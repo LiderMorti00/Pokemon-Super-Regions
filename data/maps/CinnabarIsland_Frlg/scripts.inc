@@ -333,6 +333,7 @@ CinnabarIsland_EventScript_Woman::
 	end
 
 CinnabarIsland_EventScript_OldMan::
+	goto_if_eq VAR_REGIONS_CAMPAIGN, REGIONS_CAMPAIGN_KANTO, CinnabarIsland_EventScript_OldMan_BeforeReconstruction
 	msgbox CinnabarIsland_Text_ScientistsExperimentInMansion, MSGBOX_NPC
 	end
 
@@ -543,3 +544,13 @@ CinnabarIsland_Text_SE_LittleBoy::
 	.string "I saw a Tentacool in the waves!\p"
 	.string "Daddy says I can't catch it\n"
 	.string "without a Poké Ball…$"
+
+CinnabarIsland_EventScript_OldMan_BeforeReconstruction::
+	msgbox CinnabarIsland_EventScript_OldMan_BeforeReconstruction_Text, MSGBOX_NPC
+	end
+
+CinnabarIsland_EventScript_OldMan_BeforeReconstruction_Text:
+	.string "The old mansion is empty since the\n"
+	.string "fire. The stairs are still standing.\p"
+	.string "Blaine used to keep a spare Gym key\n"
+	.string "in the basement, with the supplies.$"

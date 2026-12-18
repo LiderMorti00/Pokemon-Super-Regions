@@ -1,13 +1,16 @@
 @ Super Emerald: Pokémon Mansion Hotel, basement. Kitchens, storerooms and staff room.
 @ Victini (static, se_dexfill.inc) lives in the back storeroom; the staff talk about it.
 PokemonMansion_B1F_Frlg_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, RegionsKanto_Mansion_OnTransition
 	.byte 0
 
 PokemonMansion_B1F_EventScript_Statue::
+	goto_if_eq VAR_REGIONS_CAMPAIGN, REGIONS_CAMPAIGN_KANTO, PokemonMansion_B1F_EventScript_Statue_BeforeReconstruction
 	msgbox PokemonMansion_B1F_Text_Crates, MSGBOX_SIGN
 	end
 
 PokemonMansion_B1F_EventScript_DiarySep1st::
+	goto_if_eq VAR_REGIONS_CAMPAIGN, REGIONS_CAMPAIGN_KANTO, RegionsKanto_EventScript_MansionSpareKey
 	msgbox PokemonMansion_B1F_Text_Roster, MSGBOX_SIGN
 	end
 
@@ -113,3 +116,35 @@ PokemonMansion_B1F_Text_CookVictiniGone::
 	.string "No more missing macarons since you\n"
 	.string "met our little guest.\p"
 	.string "I miss it a bit, to be honest.$"
+
+PokemonMansion_B1F_EventScript_Statue_BeforeReconstruction::
+	msgbox PokemonMansion_B1F_EventScript_Statue_BeforeReconstruction_Text, MSGBOX_SIGN
+	end
+
+PokemonMansion_B1F_EventScript_Statue_BeforeReconstruction_Text:
+	.string "The crates are empty. Someone took\n"
+	.string "their contents before leaving.$"
+
+RegionsKanto_EventScript_MansionSpareKey::
+	lockall
+	goto_if_set FLAG_HIDE_POKEMON_MANSION_B1F_SECRET_KEY, RegionsKanto_EventScript_MansionRegisterEmpty
+	msgbox RegionsKanto_Text_MansionSpareKey, MSGBOX_DEFAULT
+	giveitem ITEM_SECRET_KEY
+	goto_if_eq VAR_RESULT, FALSE, RegionsKanto_EventScript_MansionSpareKeyDone
+	setflag FLAG_HIDE_POKEMON_MANSION_B1F_SECRET_KEY
+RegionsKanto_EventScript_MansionSpareKeyDone::
+	releaseall
+	end
+
+RegionsKanto_EventScript_MansionRegisterEmpty::
+	msgbox RegionsKanto_Text_MansionRegisterEmpty, MSGBOX_DEFAULT
+	releaseall
+	end
+
+RegionsKanto_Text_MansionSpareKey:
+	.string "A key is tied to the old storage\n"
+	.string "register. The tag reads “GYM.”$"
+
+RegionsKanto_Text_MansionRegisterEmpty:
+	.string "The storage register is open to\n"
+	.string "the entry for the Gym's spare key.$"

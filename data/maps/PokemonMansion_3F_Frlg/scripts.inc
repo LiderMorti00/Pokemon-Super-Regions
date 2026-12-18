@@ -1,13 +1,16 @@
 @ Super Emerald: Pokémon Mansion Hotel, top floor. The gallery, the great hall with the book of the
 @ rebuilding, and the room of the manager, Agatha (optional battle, ghost team).
 PokemonMansion_3F_Frlg_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, RegionsKanto_Mansion_OnTransition
 	.byte 0
 
 PokemonMansion_3F_EventScript_Statue::
+	goto_if_eq VAR_REGIONS_CAMPAIGN, REGIONS_CAMPAIGN_KANTO, PokemonMansion_3F_EventScript_Statue_BeforeReconstruction
 	msgbox PokemonMansion_3F_Text_Portrait, MSGBOX_SIGN
 	end
 
 PokemonMansion_3F_EventScript_DiaryFeb6th::
+	goto_if_eq VAR_REGIONS_CAMPAIGN, REGIONS_CAMPAIGN_KANTO, PokemonMansion_3F_EventScript_DiaryFeb6th_BeforeReconstruction
 	msgbox PokemonMansion_3F_Text_Book1, MSGBOX_SIGN
 	msgbox PokemonMansion_3F_Text_Book2, MSGBOX_SIGN
 	msgbox PokemonMansion_3F_Text_Book3, MSGBOX_SIGN
@@ -181,3 +184,20 @@ PokemonMansion_3F_Text_GalleryOldMan::
 PokemonMansion_3F_Text_Maid::
 	.string "The gallery windows face the sea.\n"
 	.string "Guests come up here at sunset.$"
+
+PokemonMansion_3F_EventScript_Statue_BeforeReconstruction::
+	msgbox PokemonMansion_3F_EventScript_Statue_BeforeReconstruction_Text, MSGBOX_SIGN
+	end
+
+PokemonMansion_3F_EventScript_Statue_BeforeReconstruction_Text:
+	.string "Smoke has blackened the portrait.\n"
+	.string "Only the frame still has color.$"
+
+PokemonMansion_3F_EventScript_DiaryFeb6th_BeforeReconstruction::
+	msgbox PokemonMansion_3F_EventScript_DiaryFeb6th_BeforeReconstruction_Text, MSGBOX_SIGN
+	end
+
+PokemonMansion_3F_EventScript_DiaryFeb6th_BeforeReconstruction_Text:
+	.string "There are field notes in the book.\p"
+	.string "The pages about the lower floors\n"
+	.string "are too badly burned to read.$"
