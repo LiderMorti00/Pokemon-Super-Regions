@@ -211,6 +211,7 @@ SE_J_Route34_hns_Route34_EventScript_DaycareMan::
 	end
 
 SE_J_Route34_hns_Route34_EventScript_Item_Embargo::
+	finditem ITEM_TM_EMBARGO
 	end
 
 Route34_EventScript_Sign3::

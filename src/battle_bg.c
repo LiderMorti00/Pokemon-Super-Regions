@@ -1008,16 +1008,15 @@ static u8 GetBattleEnvironmentOverride(void)
     return GetBattleEnvironmentByMapScene(battleScene);
 }
 
-u32 GetBattleIntroSplitY(void)
+bool32 BattleIntroScrollsBackdrop(void)
 {
     u16 environment = GetBattleEnvironmentOverride();
     if (environment >= NELEMS(gBattleEnvironmentInfo))
         environment = BATTLE_ENVIRONMENT_PLAIN;
 
-    // Modern scenery places the entire opponent platform above the player band at y=88.
-    if (GetModernBattleBackdrop(environment) != NULL)
-        return 88;
-    return DISPLAY_HEIGHT / 2;
+    // The full-width custom scenery includes the terrain platforms. Splitting it
+    // into two scrolling bands exposes the edges where the tilemap wraps.
+    return GetModernBattleBackdrop(environment) == NULL;
 }
 
 void BattleInitBgsAndWindows(void)

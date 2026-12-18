@@ -23,7 +23,6 @@ static void BattleIntroNoSlide(u8);
 
 #define tState data[0]
 #define tEnvironment data[1]
-#define tSplitY data[7]
 
 void HandleIntroSlide(u8 environment)
 {
@@ -56,17 +55,18 @@ void HandleIntroSlide(u8 environment)
     gTasks[taskId].data[4] = 0;
     gTasks[taskId].data[5] = 0;
     gTasks[taskId].data[6] = 0;
-    gTasks[taskId].tSplitY = GetBattleIntroSplitY();
 }
 
 static void UpdateBattleIntroScanlines(u8 taskId)
 {
     u16 *scanlines = gScanlineEffectRegBuffers[gScanlineEffect.srcBuffer];
     s16 offset = gTasks[taskId].data[2];
-    s16 splitY = gTasks[taskId].tSplitY;
     s16 y;
 
-    for (y = 0; y < splitY; y++)
+    if (gScanlineEffect.state == 0)
+        return;
+
+    for (y = 0; y < DISPLAY_HEIGHT / 2; y++)
         scanlines[y] = offset;
     for (; y < DISPLAY_HEIGHT; y++)
         scanlines[y] = -offset;

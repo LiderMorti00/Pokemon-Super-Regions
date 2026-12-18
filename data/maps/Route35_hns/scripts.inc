@@ -198,6 +198,7 @@ Route35_Text_BugCatcherArnieSeen::
 	.string "appear there.$"
 
 SE_J_Route35_hns_Route35_EventScript_Item_Payback::
+	finditem ITEM_TM_PAYBACK
 	end
 
 Route35_EventScript_Item_Nugget::

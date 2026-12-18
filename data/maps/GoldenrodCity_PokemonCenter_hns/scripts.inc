@@ -171,15 +171,17 @@ GoldenrodCity_PokemonCenter_EventScript_TraitBye:
 GoldenrodCity_PokemonCenter_Text_TraitIntro:
 	.string "I can see into a Pokémon's heart…\n"
 	.string "and gently reshape it.\p"
-	.string "I can change its nature or its\n"
-	.string "gender, free of charge.\p"
+	.string "I can adjust how its stats grow,\n"
+	.string "just like a mint, or change its\l"
+	.string "gender. It's free of charge.\p"
 	.string "Shall I try with one of yours?$"
 
 GoldenrodCity_PokemonCenter_Text_TraitWhichMon:
 	.string "Which Pokémon?$"
 
 GoldenrodCity_PokemonCenter_Text_TraitWhat:
-	.string "{STR_VAR_1} has a {STR_VAR_2} nature.\n"
+	.string "{STR_VAR_1}'s stats grow as if it\n"
+	.string "had a {STR_VAR_2} nature.\p"
 	.string "What should I change?$"
 
 GoldenrodCity_PokemonCenter_Text_OptNature:
@@ -189,20 +191,20 @@ GoldenrodCity_PokemonCenter_Text_OptGender:
 	.string "Gender$"
 
 GoldenrodCity_PokemonCenter_Text_TraitWhichNature:
-	.string "Which nature should it have?$"
+	.string "Which nature should guide its stats?$"
 
 GoldenrodCity_PokemonCenter_Text_TraitNatureDone:
 	.string "Hmmm… Haaa!\p"
-	.string "{STR_VAR_1}'s nature is now\n"
-	.string "{STR_VAR_2}!$"
+	.string "{STR_VAR_1}'s stats now grow as if it\n"
+	.string "had a {STR_VAR_2} nature!$"
 
 GoldenrodCity_PokemonCenter_Text_TraitGenderDone:
 	.string "Hmmm… Haaa!\p"
 	.string "{STR_VAR_1} is now {STR_VAR_2}!$"
 
 GoldenrodCity_PokemonCenter_Text_TraitSameNature:
-	.string "{STR_VAR_1} already has a\n"
-	.string "{STR_VAR_2} nature.$"
+	.string "{STR_VAR_1}'s stats already grow as\n"
+	.string "if it had a {STR_VAR_2} nature.$"
 
 GoldenrodCity_PokemonCenter_Text_TraitOneGender:
 	.string "{STR_VAR_1}'s kind has only one\n"

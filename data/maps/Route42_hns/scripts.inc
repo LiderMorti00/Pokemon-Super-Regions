@@ -58,6 +58,7 @@ Route42_Text_HikerBenjaminSeen::
 	.string "I feel so free!$"
 
 SE_J_Route42_hns_Route42_EventScript_Item_Shadow_Claw::
+	finditem ITEM_TM_SHADOW_CLAW
 	end
 
 Route42_EventScript_MortarSign::

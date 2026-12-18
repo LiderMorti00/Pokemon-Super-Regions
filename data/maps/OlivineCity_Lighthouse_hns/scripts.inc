@@ -241,6 +241,7 @@ OlivineLighthouse_EventScript_Item_HyperPotion::
     end
 
 SE_J_OlivineCity_Lighthouse_hns_OlivineLighthouse_EventScript_Item_TMSwagger::
+	finditem ITEM_TM_SWAGGER
 	end
 
 OlivineLighthouse_EventScript_Item_RareCandy::

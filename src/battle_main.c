@@ -577,10 +577,9 @@ static void CB2_InitBattleInternal(void)
     {
         gBattle_WIN0V = WIN_RANGE(DISPLAY_HEIGHT / 2, DISPLAY_HEIGHT / 2 + 1);
         ScanlineEffect_Clear();
-        if (B_FAST_INTRO_NO_SLIDE == FALSE && !gTestRunnerHeadless)
+        if (B_FAST_INTRO_NO_SLIDE == FALSE && !gTestRunnerHeadless && BattleIntroScrollsBackdrop())
         {
-            u32 splitY = GetBattleIntroSplitY();
-            for (i = 0; i < splitY; i++)
+            for (i = 0; i < DISPLAY_HEIGHT / 2; i++)
             {
                 gScanlineEffectRegBuffers[0][i] = 0xF0;
                 gScanlineEffectRegBuffers[1][i] = 0xF0;
