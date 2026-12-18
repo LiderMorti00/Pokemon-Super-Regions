@@ -3,6 +3,7 @@
 // and is computed from the flags, vars and items the events themselves use. Nothing here
 // changes the save.
 #include "global.h"
+#include "constants/regions_campaign.h"
 #include "event_data.h"
 #include "item.h"
 #include "battle_setup.h"
@@ -765,10 +766,39 @@ static void Main_Epilogue(struct JournalBuilder *b)
 
 // ---------------------------------------------------------------------------
 
+static void Main_KantoCampaign(struct JournalBuilder *b)
+{
+    struct JournalEntry *entry = Add(b, JOURNAL_SECTION_MAIN, COMPOUND_STRING("Kanto field survey"));
+
+    if (entry == NULL)
+        return;
+
+    entry->total = 1;
+    if (FlagGet(FLAG_BADGE09_GET))
+    {
+        SET(entry, "KANTO · PEWTER CITY", "You earned the Boulder Badge.");
+        entry->progress = 1;
+        entry->status = JOURNAL_STATUS_DONE;
+        return;
+    }
+
+    entry->isNext = TRUE;
+    if (!FlagGet(FLAG_SFR_DEXNAV_GET))
+        SET(entry, "KANTO · ROUTE 2", "An assistant near Viridian City\ncan install the DexNav. Continue\nthrough the forest to Pewter City.");
+    else
+        SET(entry, "KANTO · PEWTER CITY", "Head through Viridian Forest\nand challenge Brock at the Gym.");
+}
+
 u32 SE_Journal_Build(struct JournalEntry *entries, u32 max)
 {
     struct JournalBuilder b = { .entries = entries, .count = 0, .max = max };
     u32 i;
+
+    if (VarGet(VAR_REGIONS_CAMPAIGN) == REGIONS_CAMPAIGN_KANTO)
+    {
+        Main_KantoCampaign(&b);
+        return b.count;
+    }
 
     Main_Epilogue(&b);
     Main_Hoenn(&b);

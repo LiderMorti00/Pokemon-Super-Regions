@@ -1,4 +1,5 @@
 #include "global.h"
+#include "constants/regions_campaign.h"
 #include "regions.h"
 #include "sinnoh_specials.h"
 #include "battle_setup.h"
@@ -383,6 +384,32 @@ static u32 ChooseWildMonIndex_Fishing(u8 rod)
     return wildMonIndex;
 }
 
+void ApplyKantoCampaignEncounterLevels(u8 *min, u8 *max)
+{
+    u8 base;
+
+    if (VarGet(VAR_REGIONS_CAMPAIGN) != REGIONS_CAMPAIGN_KANTO)
+        return;
+
+    switch (gMapHeader.regionMapSectionId)
+    {
+    case MAPSEC_ROUTE_1:
+        base = 2;
+        break;
+    case MAPSEC_ROUTE_2:
+        base = 3;
+        break;
+    case MAPSEC_VIRIDIAN_FOREST:
+        base = 4;
+        break;
+    default:
+        return;
+    }
+
+    *min = base;
+    *max = base + 2;
+}
+
 u8 ChooseWildMonLevel(const struct WildPokemon *wildPokemon, u8 wildMonIndex, enum WildPokemonArea area)
 {
     u8 min;
@@ -403,6 +430,7 @@ u8 ChooseWildMonLevel(const struct WildPokemon *wildPokemon, u8 wildMonIndex, en
             min = wildPokemon[wildMonIndex].maxLevel;
             max = wildPokemon[wildMonIndex].minLevel;
         }
+        ApplyKantoCampaignEncounterLevels(&min, &max);
         range = max - min + 1;
         rand = Random() % range;
 

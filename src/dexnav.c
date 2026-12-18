@@ -1615,6 +1615,7 @@ static u8 GetEncounterLevelFromMapData(enum Species species, enum EncounterType 
     if (max == 0)
         return MON_LEVEL_NONEXISTENT;
 
+    ApplyKantoCampaignEncounterLevels(&min, &max);
     return RandomUniform(RNG_DEXNAV_ENCOUNTER_LEVEL, min, max);
 }
 

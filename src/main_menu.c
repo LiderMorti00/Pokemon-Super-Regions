@@ -1,4 +1,5 @@
 #include "global.h"
+#include "constants/regions_campaign.h"
 #include "trainer_pokemon_sprites.h"
 #include "bg.h"
 #include "constants/rgb.h"
@@ -1077,7 +1078,7 @@ static void Task_HandleMainMenuAPressed(u8 taskId)
         {
         case ACTION_NEW_GAME:
         default:
-            if (FALSE /* Super Emerald: was IS_FRLG */)
+            if (REGIONS_START_IN_KANTO)
             {
                 DestroyTask(taskId);
                 FreeAllWindowBuffers();

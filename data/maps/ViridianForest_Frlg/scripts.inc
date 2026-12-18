@@ -39,27 +39,47 @@ ViridianForest_EventScript_ExitSign::
 	end
 
 ViridianForest_EventScript_Rick::
+#if REGIONS_START_IN_KANTO
+	trainerbattle_single TRAINER_REGIONS_FOREST_RICK, ViridianForest_Text_RickIntro, ViridianForest_Text_RickDefeat
+#else
 	trainerbattle_single TRAINER_BUG_CATCHER_RICK, ViridianForest_Text_RickIntro, ViridianForest_Text_RickDefeat
+#endif
 	msgbox ViridianForest_Text_RickPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 ViridianForest_EventScript_Doug::
+#if REGIONS_START_IN_KANTO
+	trainerbattle_single TRAINER_REGIONS_FOREST_DOUG, ViridianForest_Text_DougIntro, ViridianForest_Text_DougDefeat
+#else
 	trainerbattle_single TRAINER_BUG_CATCHER_DOUG, ViridianForest_Text_DougIntro, ViridianForest_Text_DougDefeat
+#endif
 	msgbox ViridianForest_Text_DougPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 ViridianForest_EventScript_Sammy::
+#if REGIONS_START_IN_KANTO
+	trainerbattle_single TRAINER_REGIONS_FOREST_SAMMY, ViridianForest_Text_SammyIntro, ViridianForest_Text_SammyDefeat
+#else
 	trainerbattle_single TRAINER_BUG_CATCHER_SAMMY, ViridianForest_Text_SammyIntro, ViridianForest_Text_SammyDefeat
+#endif
 	msgbox ViridianForest_Text_SammyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 ViridianForest_EventScript_Anthony::
+#if REGIONS_START_IN_KANTO
+	trainerbattle_single TRAINER_REGIONS_FOREST_ANTHONY, ViridianForest_Text_AnthonyIntro, ViridianForest_Text_AnthonyDefeat
+#else
 	trainerbattle_single TRAINER_BUG_CATCHER_ANTHONY, ViridianForest_Text_AnthonyIntro, ViridianForest_Text_AnthonyDefeat
+#endif
 	msgbox ViridianForest_Text_AnthonyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 ViridianForest_EventScript_Charlie::
+#if REGIONS_START_IN_KANTO
+	trainerbattle_single TRAINER_REGIONS_FOREST_CHARLIE, ViridianForest_Text_CharlieIntro, ViridianForest_Text_CharlieDefeat
+#else
 	trainerbattle_single TRAINER_BUG_CATCHER_CHARLIE, ViridianForest_Text_CharlieIntro, ViridianForest_Text_CharlieDefeat
+#endif
 	msgbox ViridianForest_Text_CharliePostBattle, MSGBOX_AUTOCLOSE
 	end
 

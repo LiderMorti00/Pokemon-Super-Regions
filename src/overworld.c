@@ -1,4 +1,5 @@
 #include "global.h"
+#include "constants/regions_campaign.h"
 #include "bug_contest.h"
 #include "regions.h"
 #include "overworld.h"
@@ -2065,7 +2066,7 @@ void CB2_NewGame(void)
     PlayTimeCounter_Start();
     ScriptContext_Init();
     UnlockPlayerFieldControls();
-    if (FALSE /* Super Emerald: was IS_FRLG */)
+    if (REGIONS_START_IN_KANTO)
         gFieldCallback = FieldCB_WarpExitFadeFromBlack;
     else
         gFieldCallback = ExecuteTruckSequence;

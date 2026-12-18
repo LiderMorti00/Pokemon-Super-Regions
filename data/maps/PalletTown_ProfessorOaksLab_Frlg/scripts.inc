@@ -546,6 +546,7 @@ PalletTown_ProfessorOaksLab_Movement_PlayerWatchRivalExitAfterBattleRight::
 	step_end
 
 PalletTown_ProfessorOaksLab_EventScript_Rival::
+	goto_if_eq VAR_REGIONS_CAMPAIGN, REGIONS_CAMPAIGN_KANTO, RegionsKanto_EventScript_Rival
 	lock
 	faceplayer
 	goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 3, PalletTown_ProfessorOaksLab_EventScript_RivalChoseStarter
@@ -565,6 +566,7 @@ PalletTown_ProfessorOaksLab_EventScript_RivalChoseStarter::
 	end
 
 PalletTown_ProfessorOaksLab_EventScript_ProfOak::
+	goto_if_eq VAR_REGIONS_CAMPAIGN, REGIONS_CAMPAIGN_KANTO, RegionsKanto_EventScript_Oak
 	lock
 	faceplayer
 	call_if_set FLAG_SE_KANTO_CHAMPION, SFR_EventScript_OakAfterHoenn @ Super Emerald: after the Kanto League rematch

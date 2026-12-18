@@ -1,4 +1,5 @@
 #include "global.h"
+#include "constants/regions_campaign.h"
 #include "clock.h"
 #include "new_game.h"
 #include "random.h"
@@ -55,9 +56,10 @@
 
 extern const u8 EventScript_ResetAllMapFlags[];
 extern const u8 EventScript_ResetAllMapFlagsFrlg[];
+extern const u8 RegionsKanto_EventScript_InitCampaign[];
 
 static void ClearFrontierRecord(void);
-static void WarpToTruck(void);
+static void WarpToCampaignStart(void);
 static void ResetMiniGamesRecords(void);
 static void ResetItemFlags(void);
 static void ResetDexNav(void);
@@ -133,9 +135,9 @@ static void ClearFrontierRecord(void)
     gSaveBlock2Ptr->frontier.opponentNames[1][0] = EOS;
 }
 
-static void WarpToTruck(void)
+static void WarpToCampaignStart(void)
 {
-    if (FALSE /* Super Emerald: was IS_FRLG */)
+    if (REGIONS_START_IN_KANTO)
         SetWarpDestination(MAP_GROUP(MAP_PALLET_TOWN_PLAYERS_HOUSE_2F), MAP_NUM(MAP_PALLET_TOWN_PLAYERS_HOUSE_2F), WARP_ID_NONE, 6, 6);
     else
         SetWarpDestination(MAP_GROUP(MAP_INSIDE_OF_TRUCK), MAP_NUM(MAP_INSIDE_OF_TRUCK), WARP_ID_NONE, -1, -1);
@@ -208,10 +210,12 @@ void NewGameInitData(void)
     ResetFanClub();
     ResetLotteryCorner();
     UpdateDailySeed();
-    WarpToTruck();
+    WarpToCampaignStart();
     // Super Fire Red: both regions start with their map flags set
     RunScriptImmediately(EventScript_ResetAllMapFlagsFrlg);
     RunScriptImmediately(EventScript_ResetAllMapFlags);
+    if (REGIONS_START_IN_KANTO)
+        RunScriptImmediately(RegionsKanto_EventScript_InitCampaign);
     // Super Emerald: Kanto's rival, now Viridian Gym Leader, is always BLUE. (The old FRLG code
     // copied the rival name into a local buffer first; on a new save that name is not terminated
     // and overflowed the stack, resetting the game after Birch's intro.)

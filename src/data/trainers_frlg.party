@@ -12680,3 +12680,114 @@ Ability: Skill Link
 - Bullet Seed
 - Rock Blast
 - Brave Bird
+
+=== TRAINER_REGIONS_BLUE_FIELD_TRIAL ===
+Name: Blue
+Class: Rival Early Frlg
+Pic: Rival Early Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move
+
+Poliwag
+Level: 5
+
+=== TRAINER_REGIONS_BROCK_FIRST_BADGE ===
+Name: Brock
+Class: Leader Frlg
+Pic: Leader Brock Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move
+
+Geodude
+Level: 10
+
+Rhyhorn
+Level: 12
+
+=== TRAINER_REGIONS_PEWTER_CAMPER ===
+Name: Jerry
+Class: Camper Frlg
+Pic: Camper Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move
+
+Sandshrew
+Level: 8
+
+=== TRAINER_REGIONS_FOREST_RICK ===
+Name: Rick
+Class: Bug Catcher Frlg
+Pic: Bug Catcher Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move
+
+Weedle
+Level: 4
+
+Caterpie
+Level: 5
+
+=== TRAINER_REGIONS_FOREST_DOUG ===
+Name: Doug
+Class: Bug Catcher Frlg
+Pic: Bug Catcher Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move
+
+Kakuna
+Level: 5
+
+Spinarak
+Level: 6
+
+=== TRAINER_REGIONS_FOREST_SAMMY ===
+Name: Sammy
+Class: Bug Catcher Frlg
+Pic: Bug Catcher Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move
+
+Wurmple
+Level: 5
+
+Silcoon
+Level: 6
+
+=== TRAINER_REGIONS_FOREST_ANTHONY ===
+Name: Anthony
+Class: Bug Catcher Frlg
+Pic: Bug Catcher Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move
+
+Caterpie
+Level: 6
+
+Ledyba
+Level: 7
+
+=== TRAINER_REGIONS_FOREST_CHARLIE ===
+Name: Charlie
+Class: Bug Catcher Frlg
+Pic: Bug Catcher Frlg
+Gender: Male
+Music: Serious
+Double Battle: No
+AI: Check Bad Move
+
+Venonat
+Level: 7

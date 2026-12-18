@@ -1,4 +1,5 @@
 #include "global.h"
+#include "constants/regions_campaign.h"
 #include "region_map.h"
 #include "bug_contest.h"
 #include "script.h"
@@ -439,7 +440,7 @@ void RunOnLoadMapScript(void)
 // Super Emerald: bring Kanto into its post-story state (also for saves made with an older list)
 static void SE_UpdateKantoWorldState(void)
 {
-    if (!IsInKanto())
+    if (!IsInKanto() || VarGet(VAR_REGIONS_CAMPAIGN) == REGIONS_CAMPAIGN_KANTO)
         return;
     if (!FlagGet(FLAG_SE_KANTO_INITIALIZED))
         RunScriptImmediately(SE_EventScript_InitKantoPostgame);

@@ -3,6 +3,7 @@ PalletTown_PlayersHouse_1F_Frlg_MapScripts::
 
 @ Super Emerald: this is RED's house; his mother treats the player as a visiting TRAINER
 PalletTown_PlayersHouse_1F_EventScript_Mom::
+	goto_if_eq VAR_REGIONS_CAMPAIGN, REGIONS_CAMPAIGN_KANTO, RegionsKanto_EventScript_Mom
 	lock
 	faceplayer
 	msgbox PalletTown_PlayersHouse_1F_Text_YouShouldTakeQuickRest

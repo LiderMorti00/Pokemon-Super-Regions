@@ -3,6 +3,15 @@ TITLE        ?= SUPEREMERALD
 GAME_CODE    ?= BPEE
 BUILD_NAME   ?= emerald
 MAP_VERSION  ?= emerald
+REGIONS_EDITION ?= super-emerald
+
+ifeq ($(REGIONS_EDITION),super-fire-red)
+    BUILD_NAME := superfirered
+    TITLE := SUPERFIRERED
+    GAME_CODE := BPRE
+else ifneq ($(REGIONS_EDITION),super-emerald)
+    $(error Unsupported REGIONS_EDITION: $(REGIONS_EDITION))
+endif
 
 ifeq (firered, $(or $(BUILD), $(MAKECMDGOALS)))
     GAME_VERSION    := FIRERED
@@ -157,6 +166,9 @@ else
 O_LEVEL ?= 2
 endif
 CPPFLAGS := $(INCLUDE_CPP_ARGS) -Wno-trigraphs -DMODERN=1 -DTESTING=$(TEST) -D$(GAME_VERSION) -std=gnu17
+ifeq ($(REGIONS_EDITION),super-fire-red)
+    override CPPFLAGS += -DREGIONS_START_IN_KANTO=1
+endif
 ifeq ($(RELEASE),1)
 	override CPPFLAGS += -DRELEASE
 	ifeq ($(USE_LTO_ON_RELEASE),1)

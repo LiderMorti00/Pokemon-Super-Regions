@@ -167,12 +167,14 @@ PalletTown_Movement_PlayerWalkToLabFromHouse::
 	step_end
 
 PalletTown_EventScript_OakTriggerLeft::
+	goto_if_eq VAR_REGIONS_CAMPAIGN, REGIONS_CAMPAIGN_KANTO, RegionsKanto_EventScript_PalletBoundary
 	lockall
 	setvar VAR_TEMP_1, 0
 	goto PalletTown_EventScript_OakTrigger
 	end
 
 PalletTown_EventScript_OakTriggerRight::
+	goto_if_eq VAR_REGIONS_CAMPAIGN, REGIONS_CAMPAIGN_KANTO, RegionsKanto_EventScript_PalletBoundary
 	lockall
 	setvar VAR_TEMP_1, 1
 	goto PalletTown_EventScript_OakTrigger

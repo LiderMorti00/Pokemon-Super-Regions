@@ -1,4 +1,24 @@
-# Pokémon Super Emerald
+# Pokémon Super Regions
+
+This repository shares the Super Emerald engine and maps across the planned
+Super Fire Red, Super Heart & Soul, and Super Diamond & Pearl campaigns.
+
+## Super Fire Red prototype
+
+Build with the usual GBA toolchain:
+
+    make REGIONS_EDITION=super-fire-red
+
+Open `pokesuperfirered.gba` in mGBA and start a fresh save. The prototype
+covers Pallet Town through the first badge in Pewter City. Visit Oak at his
+lab to choose a partner and receive the Pokédex and PokéNav. On Route 2,
+just outside Viridian City, his assistant can install the DexNav. Talking
+to the assistant remains optional, including after visiting Pewter City.
+
+Running `make` without an edition still builds the Super Emerald baseline.
+The prototype and baseline use separate build directories and ROM names.
+
+## Super Emerald base
 
 A ROM hack built on [pokeemerald-expansion](https://github.com/rh-hideout/pokeemerald-expansion) 1.18.0. It plays the story of Pokémon Emerald in Hoenn with Omega Ruby / Alpha Sapphire data. The Hoenn League opens Johto. After the Johto League, you can pursue Team Rocket through Kanto and the Sevii Islands or take Professor Birch's invitation to Sinnoh.
 
