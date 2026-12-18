@@ -324,3 +324,22 @@ Route119_WeatherInstitute_2F_Text_NoAbnormalWeather:
 	.string "The occasional rainfall is a blessing,\n"
 	.string "really.$"
 
+
+Route119_WeatherInstitute_2F_EventScript_WeatherWorker::
+	msgbox Route119_WeatherInstitute_2F_Text_WeatherWorker, MSGBOX_NPC
+	end
+
+Route119_WeatherInstitute_2F_Text_WeatherWorker::
+	.string "We keep records of how the weather\n"
+	.string "changes all over Hoenn.\p"
+	.string "Even small changes can tell us\n"
+	.string "when a storm is on its way.$"
+
+Route119_WeatherInstitute_2F_EventScript_Forecaster::
+	msgbox Route119_WeatherInstitute_2F_Text_Forecaster, MSGBOX_NPC
+	end
+
+Route119_WeatherInstitute_2F_Text_Forecaster::
+	.string "The instruments are working again.\p"
+	.string "Now we can get back to tracking\n"
+	.string "rainfall along Route 119.$"

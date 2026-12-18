@@ -169,3 +169,13 @@ Route39_EventScript_Sign2::
 Route39_Text_MoomooFarmSign::
 	.string "Moomoo FARM\p"
 	.string "Enjoy Our Fresh and Tasty Milk$"
+
+Route39_EventScript_Baoba::
+	msgbox Route39_Text_Baoba, MSGBOX_NPC
+	end
+
+Route39_Text_Baoba::
+	.string "Hello! I'm Baoba. I run the\n"
+	.string "Safari Zone here in Johto.\p"
+	.string "If you'd like to visit, follow\n"
+	.string "the road west from Cianwood City.$"
