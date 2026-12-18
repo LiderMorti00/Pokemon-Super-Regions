@@ -262,7 +262,7 @@
       "elevation": 0,
       "item": "ITEM_POTION",
       "flag": "FLAG_HIDDEN_ITEM_NEWBARKTOWN_POTION",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     }
   ]

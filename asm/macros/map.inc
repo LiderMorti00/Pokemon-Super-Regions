@@ -88,12 +88,12 @@
 
 	@ Defines a generic background event for map data. Mirrors the struct layout of BgEvent in include/global.fieldmap.h
 	@ 'kind' is any BG_EVENT_* constant (see include/constants/event_bg.h).
-	@ 'arg6' and 'arg7' are used differently depending on the bg event type. See macros below
-	.macro bg_event x:req, y:req, elevation:req, kind:req, arg6:req
+	@ The argument depends on the event type. Only hidden items use the flag field.
+	.macro bg_event x:req, y:req, elevation:req, kind:req, arg6:req, hiddenFlag=0
 	.2byte \x, \y
 	.byte \elevation
 	.byte \kind
-	.space 2  @ Padding
+	.2byte \hiddenFlag  @ Previously padding
 	.4byte \arg6
 	inc _num_signs
 	.endm
@@ -105,16 +105,16 @@
 
 	@ Defines a background hidden item event for map data
 	.macro bg_hidden_item_event x:req, y:req, elevation:req, item:req, flag:req, quantity=1, underfoot=FALSE
-	.if \flag < FLAG_HIDDEN_ITEMS_START
-	.error "Hidden Item flag \flag is too small. Must be >= FLAG_HIDDEN_ITEMS_START."
+	.if \flag < FLAG_HIDDEN_ITEMS_START || \flag > 0xFFFF
+	.error "Invalid hidden item flag: \flag"
 	.endif
-	.if \item >= (1 << 12)
-	.error "quantity \quantity too large"
+	.if \item < 0 || \item > 0xFFFF
+	.error "Invalid hidden item: \item"
 	.endif
-	.if \quantity >= (1 << 7)
-	.error "quantity \quantity too large"
+	.if \quantity < 1 || \quantity > 255
+	.error "Hidden item quantity must be between 1 and 255."
 	.endif
-	bg_event \x, \y, \elevation, BG_EVENT_HIDDEN_ITEM, \item | (((\flag) - FLAG_HIDDEN_ITEMS_START) << 11)| (\quantity << 24) | (\underfoot << 31)
+	bg_event \x, \y, \elevation, BG_EVENT_HIDDEN_ITEM, \item | (\quantity << 16) | (\underfoot << 24), \flag
 	.endm
 
 	@ Defines a background secret base event for map data

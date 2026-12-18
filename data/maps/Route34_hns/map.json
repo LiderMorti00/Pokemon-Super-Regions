@@ -540,7 +540,7 @@
       "elevation": 0,
       "item": "ITEM_SUPER_POTION",
       "flag": "FLAG_ITEM_ROUTE34_SUPERPOTION",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     },
     {
@@ -550,7 +550,7 @@
       "elevation": 0,
       "item": "ITEM_RARE_CANDY",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE34_RARE_CANDY",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     }
   ]

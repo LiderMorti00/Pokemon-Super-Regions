@@ -601,7 +601,7 @@
       "elevation": 0,
       "item": "ITEM_PROTEIN",
       "flag": "FLAG_HIDDEN_ITEM_OLIVINE_PROTEIN",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     }
   ]

@@ -356,7 +356,7 @@
       "elevation": 0,
       "item": "ITEM_REVIVE",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE27_REVIVE",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     }
   ]

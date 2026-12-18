@@ -201,7 +201,7 @@
       "elevation": 3,
       "item": "ITEM_RARE_CANDY",
       "flag": "FLAG_SN_HIDDEN_ITEM_FALLARBOR_TOWN_NUGGET",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     }
   ],

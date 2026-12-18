@@ -185,13 +185,13 @@ struct BgEvent
     u16 x, y;
     u8 elevation;
     u8 kind; // The "kind" field determines how to access bgUnion union below.
+    u16 hiddenItemFlag;
     union {
         const u8 *script;
         struct {
-            u32 item:11;
-            u32 hiddenItemId:13;
-            u32 quantity:7;
-            u32 underfoot:1;
+            u16 item;
+            u8 quantity;
+            bool8 underfoot;
         } hiddenItem;
         u32 secretBaseId;
     } bgUnion;

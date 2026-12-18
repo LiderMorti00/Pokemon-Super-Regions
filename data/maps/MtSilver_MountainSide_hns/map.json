@@ -370,7 +370,7 @@
       "elevation": 0,
       "item": "ITEM_PROTEIN",
       "flag": "FLAG_HIDDEN_ITEM_MT_SILVER_MOUNTAINSIDE_PROTEIN",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     }
   ]

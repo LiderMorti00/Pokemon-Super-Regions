@@ -510,7 +510,7 @@
       "elevation": 0,
       "item": "ITEM_LUCKY_EGG",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE47_LUCKY_EGG",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     },
     {
@@ -520,7 +520,7 @@
       "elevation": 0,
       "item": "ITEM_WAVE_INCENSE",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE47_WAVE_INCENSE",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     },
     {
@@ -530,7 +530,7 @@
       "elevation": 0,
       "item": "ITEM_LAGGING_TAIL",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE47_LAGGING_TAIL",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     },
     {
@@ -540,7 +540,7 @@
       "elevation": 0,
       "item": "ITEM_PEARL",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE47_PEARL",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     }
   ],

@@ -370,7 +370,7 @@
       "elevation": 0,
       "item": "ITEM_POTION",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE30_POTION_1",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     },
     {
@@ -380,7 +380,7 @@
       "elevation": 0,
       "item": "ITEM_POTION",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE30_POTION_2",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     }
   ]

@@ -329,7 +329,7 @@
       "elevation": 0,
       "item": "ITEM_NUGGET",
       "flag": "FLAG_HIDDEN_ITEM_MTMORTAR_1F_NORTH_NUGGET",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     },
     {
@@ -339,7 +339,7 @@
       "elevation": 0,
       "item": "ITEM_IRON_BALL",
       "flag": "FLAG_HIDDEN_ITEM_MTMORTAR_1F_NORTH_IRON_BALL",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     }
   ]

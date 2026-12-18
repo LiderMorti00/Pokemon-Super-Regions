@@ -209,7 +209,7 @@
       "elevation": 0,
       "item": "ITEM_FULL_INCENSE",
       "flag": "FLAG_HIDDEN_ITEM_MTMORTAR_2F_FULL_INCENSE",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     },
     {
@@ -219,7 +219,7 @@
       "elevation": 0,
       "item": "ITEM_HP_UP",
       "flag": "FLAG_HIDDEN_ITEM_MTMORTAR_2F_HP_UP",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     }
   ]

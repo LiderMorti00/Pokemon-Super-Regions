@@ -594,7 +594,7 @@
       "elevation": 0,
       "item": "ITEM_POTION",
       "flag": "FLAG_ITEM_ROUTE_32_POTION",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     },
     {
@@ -604,7 +604,7 @@
       "elevation": 0,
       "item": "ITEM_HEART_SCALE",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE32_HEART_SCALE",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     },
     {
@@ -614,7 +614,7 @@
       "elevation": 0,
       "item": "ITEM_GREAT_BALL",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE32_GREAT_BALL",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     },
     {
@@ -624,7 +624,7 @@
       "elevation": 0,
       "item": "ITEM_SHELL_BELL",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE32_SHELL_BELL",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     }
   ]

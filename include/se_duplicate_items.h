@@ -3,5 +3,6 @@
 
 void SyncDuplicateItemFlags(void);
 void RefreshSavedItemBalls(void);
+void RestoreEmptyHiddenItemPickups(void);
 
 #endif // GUARD_SE_DUPLICATE_ITEMS_H

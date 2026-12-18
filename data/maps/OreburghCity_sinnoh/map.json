@@ -435,7 +435,7 @@
       "elevation": 3,
       "item": "ITEM_PEARL",
       "flag": "FLAG_SN_HIDDEN_ITEM_ROUTE_111_STARDUST",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     }
   ],

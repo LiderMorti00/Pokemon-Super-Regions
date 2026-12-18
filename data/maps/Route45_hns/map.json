@@ -389,7 +389,7 @@
       "elevation": 0,
       "item": "ITEM_PP_UP",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE45_PP_UP",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     },
     {
@@ -399,7 +399,7 @@
       "elevation": 0,
       "item": "ITEM_FULL_HEAL",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE45_FULL_HEAL",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     }
   ]

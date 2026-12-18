@@ -367,7 +367,7 @@
       "elevation": 0,
       "item": "ITEM_HEART_SCALE",
       "flag": "FLAG_HIDDEN_ITEM_CIANWOOD_HEART_SCALE",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     }
   ]

@@ -846,7 +846,7 @@
       "elevation": 0,
       "item": "ITEM_PEARL",
       "flag": "FLAG_HIDDEN_ITEM_WHIRLISLANDS_PEARL",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     },
     {
@@ -856,7 +856,7 @@
       "elevation": 0,
       "item": "ITEM_FULL_RESTORE",
       "flag": "FLAG_HIDDEN_ITEM_WHIRLISLANDS_FULL_RESTORE",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     }
   ]

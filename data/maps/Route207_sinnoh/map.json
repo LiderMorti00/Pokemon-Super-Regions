@@ -296,7 +296,7 @@
       "elevation": 4,
       "item": "ITEM_RARE_CANDY",
       "flag": "FLAG_SN_HIDDEN_ITEM_ABANDONED_SHIP_RM_4_KEY",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     },
     {
@@ -306,7 +306,7 @@
       "elevation": 3,
       "item": "ITEM_RED_SHARD",
       "flag": "FLAG_SN_HIDDEN_ITEM_ABANDONED_SHIP_RM_6_KEY",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     },
     {
@@ -316,7 +316,7 @@
       "elevation": 3,
       "item": "ITEM_POKE_BALL",
       "flag": "FLAG_SN_HIDDEN_ITEM_SS_TIDAL_LOWER_DECK_LEFTOVERS",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     },
     {
@@ -326,7 +326,7 @@
       "elevation": 3,
       "item": "ITEM_GREAT_BALL",
       "flag": "FLAG_SN_HIDDEN_ITEM_UNDERWATER_124_CALCIUM",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     },
     {
@@ -336,7 +336,7 @@
       "elevation": 3,
       "item": "ITEM_NUGGET",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE207_NUGGET",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     }
   ],

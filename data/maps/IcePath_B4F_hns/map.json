@@ -195,7 +195,7 @@
       "elevation": 0,
       "item": "ITEM_PROTEIN",
       "flag": "FLAG_HIDDEN_ITEM_ICEPATH_B4F_PROTEIN",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     },
     {
@@ -205,7 +205,7 @@
       "elevation": 0,
       "item": "ITEM_CARBOS",
       "flag": "FLAG_HIDDEN_ITEM_ICEPATH_B4F_CARBOS",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     }
   ]

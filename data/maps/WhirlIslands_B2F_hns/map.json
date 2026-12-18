@@ -139,7 +139,7 @@
       "elevation": 0,
       "item": "ITEM_REVIVE",
       "flag": "FLAG_HIDDEN_ITEM_WHIRLISLANDS_B2F_REVIVE",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     }
   ]

@@ -84,6 +84,7 @@
 
 // Regions the player has set foot in (set on every map load; the trainer card only lets you
 // browse the badges of these regions, Hoenn always)
+#define FLAG_SE_ZERO_HIDDEN_ITEMS_RECOVERED  0x27E0
 #define FLAG_SE_VISITED_KANTO                0x27F0
 #define FLAG_SE_VISITED_JOHTO                0x27F1
 #define FLAG_SE_VISITED_SINNOH               0x27F2

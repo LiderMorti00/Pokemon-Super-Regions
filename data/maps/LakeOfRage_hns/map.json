@@ -290,7 +290,7 @@
       "elevation": 0,
       "item": "ITEM_MAX_REVIVE",
       "flag": "FLAG_ITEM_LAKEOFRAGE_MAX_REVIVE",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     },
     {
@@ -300,7 +300,7 @@
       "elevation": 0,
       "item": "ITEM_RARE_CANDY",
       "flag": "FLAG_HIDDEN_ITEM_LAKEOFRAGE_RARE_CANDY",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     },
     {
@@ -310,7 +310,7 @@
       "elevation": 0,
       "item": "ITEM_MAX_POTION",
       "flag": "FLAG_HIDDEN_ITEM_LAKEOFRAGE_MAX_POTION",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     },
     {
@@ -320,7 +320,7 @@
       "elevation": 0,
       "item": "ITEM_CHOICE_SPECS",
       "flag": "FLAG_HIDDEN_ITEM_LAKEOFRAGE_CHOICE_SPECS",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     },
     {
@@ -330,7 +330,7 @@
       "elevation": 0,
       "item": "ITEM_FULL_HEAL",
       "flag": "FLAG_HIDDEN_ITEM_LAKEOFRAGE_FULL_HEAL",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     }
   ]

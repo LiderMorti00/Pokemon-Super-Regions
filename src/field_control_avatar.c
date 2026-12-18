@@ -499,7 +499,7 @@ static const u8 *GetInteractedBackgroundEventScript(struct MapPosition *position
 
 static const u8 *GetHiddenItemScript(const struct BgEvent *bgEvent)
 {
-    u16 flag = bgEvent->bgUnion.hiddenItem.hiddenItemId + FLAG_HIDDEN_ITEMS_START;
+    u16 flag = bgEvent->hiddenItemFlag;
     if (FlagGet(flag))
         return NULL;
 

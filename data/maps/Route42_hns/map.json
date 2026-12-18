@@ -343,7 +343,7 @@
       "elevation": 0,
       "item": "ITEM_MODEST_MINT",
       "flag": "FLAG_ITEM_ROUTE42_MODEST_MINT",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     },
     {
@@ -353,7 +353,7 @@
       "elevation": 0,
       "item": "ITEM_DUBIOUS_DISC",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE42_DUBIOUS_DISC",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     },
     {
@@ -363,7 +363,7 @@
       "elevation": 0,
       "item": "ITEM_MAX_POTION",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE42_MAX_POTION",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     }
   ]

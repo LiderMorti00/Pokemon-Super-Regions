@@ -196,7 +196,7 @@
       "elevation": 0,
       "item": "ITEM_BIG_MUSHROOM",
       "flag": "FLAG_HIDDEN_ITEM_DARKCAVE_NORTHSIDE_BIG_MUSHROOM",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     },
     {
@@ -206,7 +206,7 @@
       "elevation": 0,
       "item": "ITEM_REVIVE",
       "flag": "FLAG_HIDDEN_ITEM_DARKCAVE_NORTHSIDE_REVIVE",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     }
   ]

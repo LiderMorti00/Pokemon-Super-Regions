@@ -90,7 +90,7 @@
       "elevation": 3,
       "item": "ITEM_STARDUST",
       "flag": "FLAG_HIDDEN_ITEM_ONE_ISLAND_TREASURE_BEACH_STARDUST",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     },
     {
@@ -100,7 +100,7 @@
       "elevation": 3,
       "item": "ITEM_STARDUST",
       "flag": "FLAG_HIDDEN_ITEM_ONE_ISLAND_TREASURE_BEACH_STARDUST_2",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     },
     {
@@ -110,7 +110,7 @@
       "elevation": 3,
       "item": "ITEM_PEARL",
       "flag": "FLAG_HIDDEN_ITEM_ONE_ISLAND_TREASURE_BEACH_PEARL",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     },
     {
@@ -120,7 +120,7 @@
       "elevation": 3,
       "item": "ITEM_PEARL",
       "flag": "FLAG_HIDDEN_ITEM_ONE_ISLAND_TREASURE_BEACH_PEARL_2",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     },
     {
@@ -130,7 +130,7 @@
       "elevation": 3,
       "item": "ITEM_ULTRA_BALL",
       "flag": "FLAG_HIDDEN_ITEM_ONE_ISLAND_TREASURE_BEACH_ULTRA_BALL",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     },
     {
@@ -140,7 +140,7 @@
       "elevation": 3,
       "item": "ITEM_ULTRA_BALL",
       "flag": "FLAG_HIDDEN_ITEM_ONE_ISLAND_TREASURE_BEACH_ULTRA_BALL_2",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     },
     {
@@ -150,7 +150,7 @@
       "elevation": 3,
       "item": "ITEM_STAR_PIECE",
       "flag": "FLAG_HIDDEN_ITEM_ONE_ISLAND_TREASURE_BEACH_STAR_PIECE",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     },
     {
@@ -160,7 +160,7 @@
       "elevation": 3,
       "item": "ITEM_BIG_PEARL",
       "flag": "FLAG_HIDDEN_ITEM_ONE_ISLAND_TREASURE_BEACH_BIG_PEARL",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     }
   ],

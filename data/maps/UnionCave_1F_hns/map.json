@@ -405,7 +405,7 @@
       "elevation": 0,
       "item": "ITEM_PARALYZE_HEAL",
       "flag": "FLAG_HIDDEN_ITEM_UNIONCAVE1F_PARALYZE_HEAL",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     }
   ]

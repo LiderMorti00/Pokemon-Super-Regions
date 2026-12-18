@@ -326,7 +326,7 @@
       "elevation": 0,
       "item": "ITEM_FULL_HEAL",
       "flag": "FLAG_HIDDEN_ITEM_AZALEA_FULL_HEAL",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     }
   ]

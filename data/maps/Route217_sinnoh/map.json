@@ -307,7 +307,7 @@
       "elevation": 3,
       "item": "ITEM_IRON",
       "flag": "FLAG_SN_HIDDEN_ITEM_MT_PYRE_EXTERIOR_MAX_ETHER",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     },
     {
@@ -317,7 +317,7 @@
       "elevation": 3,
       "item": "ITEM_MAX_REVIVE",
       "flag": "FLAG_SN_HIDDEN_ITEM_MT_PYRE_SUMMIT_ZINC",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     },
     {
@@ -327,7 +327,7 @@
       "elevation": 3,
       "item": "ITEM_ULTRA_BALL",
       "flag": "FLAG_SN_HIDDEN_ITEM_MT_PYRE_SUMMIT_RARE_CANDY",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     },
     {
@@ -337,7 +337,7 @@
       "elevation": 3,
       "item": "ITEM_REVIVAL_HERB",
       "flag": "FLAG_SN_HIDDEN_ITEM_VICTORY_ROAD_1F_ULTRA_BALL",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     },
     {
@@ -347,7 +347,7 @@
       "elevation": 3,
       "item": "ITEM_MAX_REPEL",
       "flag": "FLAG_SN_HIDDEN_ITEM_VICTORY_ROAD_B2F_ELIXIR",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     },
     {
@@ -357,7 +357,7 @@
       "elevation": 3,
       "item": "ITEM_ULTRA_BALL",
       "flag": "FLAG_SN_HIDDEN_ITEM_VICTORY_ROAD_B2F_MAX_REPEL",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     },
     {
@@ -367,7 +367,7 @@
       "elevation": 3,
       "item": "ITEM_PROTEIN",
       "flag": "FLAG_SN_HIDDEN_ITEM_ROUTE_120_REVIVE",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     },
     {
@@ -377,7 +377,7 @@
       "elevation": 3,
       "item": "ITEM_MAX_POTION",
       "flag": "FLAG_SN_HIDDEN_ITEM_ROUTE_104_ANTIDOTE",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     },
     {
@@ -387,7 +387,7 @@
       "elevation": 3,
       "item": "ITEM_FULL_HEAL",
       "flag": "FLAG_SN_HIDDEN_ITEM_ROUTE_108_RARE_CANDY",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     },
     {
@@ -397,7 +397,7 @@
       "elevation": 3,
       "item": "ITEM_NUGGET",
       "flag": "FLAG_SN_HIDDEN_ITEM_ROUTE_119_MAX_ETHER",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     }
   ],

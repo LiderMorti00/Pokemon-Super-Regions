@@ -203,7 +203,7 @@
       "elevation": 0,
       "item": "ITEM_CALCIUM",
       "flag": "FLAG_HIDDEN_ITEM_UNIONCAVEB2F_CALCIUM",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     }
   ]

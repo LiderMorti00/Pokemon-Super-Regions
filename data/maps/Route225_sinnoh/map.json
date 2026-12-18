@@ -439,7 +439,7 @@
       "elevation": 4,
       "item": "ITEM_RARE_CANDY",
       "flag": "FLAG_SN_HIDDEN_ITEM_SAFARI_ZONE_NORTH_EAST_RARE_CANDY",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     },
     {
@@ -449,7 +449,7 @@
       "elevation": 4,
       "item": "ITEM_BIG_MUSHROOM",
       "flag": "FLAG_SN_HIDDEN_ITEM_SAFARI_ZONE_NORTH_EAST_ZINC",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     },
     {
@@ -459,7 +459,7 @@
       "elevation": 3,
       "item": "ITEM_LEAF_STONE",
       "flag": "FLAG_SN_HIDDEN_ITEM_SAFARI_ZONE_SOUTH_EAST_PP_UP",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     },
     {
@@ -469,7 +469,7 @@
       "elevation": 3,
       "item": "ITEM_ULTRA_BALL",
       "flag": "FLAG_SN_HIDDEN_ITEM_NAVEL_ROCK_TOP_SACRED_ASH",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     }
   ],

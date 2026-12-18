@@ -257,7 +257,7 @@
       "elevation": 0,
       "item": "ITEM_PURE_INCENSE",
       "flag": "FLAG_HIDDEN_ITEM_MT_SILVER_SNOW_PURE_INCENSE",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     },
     {
@@ -267,7 +267,7 @@
       "elevation": 0,
       "item": "ITEM_DAWN_STONE",
       "flag": "FLAG_HIDDEN_ITEM_MT_SILVER_SNOW_DAWN_STONE",
-      "quantity": 0,
+      "quantity": 1,
       "underfoot": false
     }
   ],
