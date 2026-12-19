@@ -46,6 +46,7 @@ RegionsHS_StarterReceived:
     copyvar VAR_SE_JOHTO_STARTER, VAR_0x8005
     setflag FLAG_SYS_POKEMON_GET
     setflag FLAG_SYS_POKEDEX_GET
+    special EnableNationalPokedex
     setflag FLAG_SYS_B_DASH
     setflag FLAG_J_ADVENTURE_STARTED
     setvar VAR_REGIONS_HS_INTRO, REGIONS_HS_INTRO_COMPLETE
@@ -105,6 +106,7 @@ RegionsHS_Text_TownResident:
     .string "here to rest after their trips.$"
 
 RegionsHS_VioletGymGuide::
+    goto_if_set FLAG_JOHTO_BADGE1_GET, RegionsHS_VioletFieldReport
     msgbox RegionsHS_Text_VioletGymGuide, MSGBOX_DEFAULT
     release
     end
@@ -114,3 +116,42 @@ RegionsHS_Text_VioletGymGuide:
     .string "challenging this gym.\p"
     .string "Rock and Electric moves are useful\n"
     .string "against flying opponents.$"
+
+@ An optional original field-report checkpoint. Reward only once, and only
+@ after a successful bag insertion; never required for leaving Violet City.
+RegionsHS_VioletFieldReport:
+    goto_if_eq VAR_REGIONS_HS_FIELD_REPORT, 1, RegionsHS_VioletFieldReportDone
+    msgbox RegionsHS_Text_FieldReport, MSGBOX_DEFAULT
+    setvar VAR_0x8004, 1
+    specialvar VAR_RESULT, ScriptGetPokedexInfo
+    goto_if_lt VAR_0x8006, 3, RegionsHS_VioletFieldReportPending
+    giveitem ITEM_GREAT_BALL, 3
+    goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+    setvar VAR_REGIONS_HS_FIELD_REPORT, 1
+RegionsHS_VioletFieldReportDone:
+    msgbox RegionsHS_Text_FieldReportDone, MSGBOX_DEFAULT
+    release
+    end
+
+RegionsHS_VioletFieldReportPending:
+    msgbox RegionsHS_Text_FieldReportPending, MSGBOX_DEFAULT
+    release
+    end
+
+RegionsHS_Text_FieldReport:
+    .string "The lab asked us to collect data\n"
+    .string "from the trainers passing through.\p"
+    .string "Record three different Pokémon\n"
+    .string "in your Pokédex and I'll give you\l"
+    .string "supplies for your next survey.$"
+
+RegionsHS_Text_FieldReportPending:
+    .string "There are still entries to fill.\p"
+    .string "You can travel onward, or finish\n"
+    .string "your report here whenever you like.$"
+
+RegionsHS_Text_FieldReportDone:
+    .string "Thanks for your observations!\p"
+    .string "Try the southern trails next.\n"
+    .string "There's a different habitat beyond\l"
+    .string "the caverns.$"

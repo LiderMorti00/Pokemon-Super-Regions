@@ -63,3 +63,40 @@ Compilación local correcta: ROM 33.466.132 B de 33.554.432 B (88.300 B libres),
 Próximo bloque: probar la primera sesión completa en mGBA, completar estados originales de Johto y progresión de rutas, adaptar el evento del primer gimnasio, comprobar la entrega de movimientos de campo y continuar hacia el segundo gimnasio.
 
 **Publicación:** este commit contiene únicamente los módulos originales de evento y balance y las pruebas independientes de balance. Las modificaciones de integración del prototipo local no están incluidas en la rama remota; no se puede compilar la edición desde este commit hasta completar una integración revisada de los módulos originales. Las pruebas estáticas de arranque descritas arriba corresponden al árbol de trabajo local.
+
+## Segundo bloque (20/12/2026)
+
+Se ha ampliado el prototipo local con una presentación original centrada en
+Johto y un encargo opcional tras la primera medalla: registrar tres especies
+en la Pokédex y presentar el informe al guía del gimnasio. El premio de tres
+Great Balls se entrega una sola vez; una mochila llena no consume el premio
+y no hay obligación de completarlo para seguir avanzando.
+
+El balance específico ahora cubre 15 mapas terrestres (8 adicionales) y 36
+entrenadores (23 adicionales), incluidos los del camino hacia Azalea y su
+líder. Los mapas, sprites, layouts y gráficos existentes permanecen intactos.
+El modo nacional de la Pokédex se activa para que los iniciales y capturas de
+Johto se contabilicen; la recarga migra únicamente las partidas de este
+prototipo que ya completaron su arranque.
+
+Pruebas reales locales en mGBA (core libretro, mediante entradas de mando):
+
+- Nueva partida llega al laboratorio; confirmación de los tres iniciales al nivel 5.
+- Cancelar la primera selección vuelve al menú sin entregar Pokémon.
+- Salida normal del laboratorio y transición a Pueblo Primavera.
+- Ruta 29: encuentro con Hoothoot de nivel 3, combate y captura confirmados.
+- Guardado de batería desde el menú, recarga en la ROM nueva con el inicial
+  conservado y mostrado como 1/1 en el catálogo nacional, sin repetir el evento.
+
+Compilación final correcta: 33.466.932 B utilizados, 87.500 B libres.
+31 pruebas regionales locales, 6 de IDs y auditoría estática sin problemas.
+El encargo, los combates de los gimnasios y el capítulo completo hasta Azalea
+todavía requieren una partida de prueba. La pantalla de título conserva
+provisionalmente la de la base; no se han generado gráficos nuevos.
+
+**Ámbito publicado**: actualización de módulos originales de evento y balance,
+texto original de presentación y prueba estática independiente del encargo.
+La integración de motor, flags y mapas permanece local y no forma parte del
+commit remoto. En el prototipo local se reserva `VAR_REGIONS_HS_FIELD_REPORT`
+(0x5072; 0 pendiente, 1 premio entregado). No se declara compilable la rama
+remota ni se publica la ROM, guardados o capturas de los recursos del juego.

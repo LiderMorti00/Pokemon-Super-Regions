@@ -85,3 +85,20 @@ A dedicated `REGIONS_EDITION=super-heart-soul` binary now builds successfully in
 - Full Fire Red development suite result subsequently observed: 5,797 passed, 9 expected failures, 18 known failures, 393 TODO and 1 unexpected failure (SaveBlock3 size expects 1600, got 1544). Do not alter the save-layout assertion until its intended layout and compatibility are investigated. This is separate from the targeted suite already reported above.
 
 Published scope: standalone original event module, balance generator and its independent tests, plus these design/status notes. The remote branch does not yet expose the new build target or run the event module.
+
+## Heart & Soul: second local implementation block
+
+- Local mGBA/libretro gameplay: new-game arrival at the lab, all three level-5
+  starter choices, cancellation, exit to New Bark, level-3 encounter and
+  successful capture, battery save and reload preserving the party. An older
+  prototype save was verified after the national-dex migration (Totodile,
+  national seen/owned 1/1). The old title graphics remain provisional.
+- Original intro text and optional post-first-badge field report; balance
+  overlay now covers 15 land encounter maps and 36 trainer teams including
+  the route toward the second gym. Full first/second-badge playthrough and
+  the actual field-report reward are not yet runtime-validated.
+- Final local build: 33,466,932 B ROM used / 87,500 B available; 31 regional
+  tests, 6 ID tests, check-se zero issues. The low ROM headroom warning remains.
+- Published scope remains original standalone modules and independent tests;
+  full integration is local only. Do not equate this commit with a complete
+  playable remote edition.

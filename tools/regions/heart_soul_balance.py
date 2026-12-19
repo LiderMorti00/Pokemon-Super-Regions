@@ -1,4 +1,4 @@
-"""Edition-specific balance overlay for the first Johto chapter.
+"""Edition-specific balance overlay for the first two Johto chapters.
 Keep shared trainer IDs, metadata, encounter slots, species and rates intact
 unless an explicit early-campaign override is declared here.
 """
@@ -15,6 +15,14 @@ LAND_LEVELS = {
     "MAP_VIOLET_CITY_HNS": (6, 8),
     "MAP_SPROUT_TOWER_2F_HNS": (6, 8),
     "MAP_SPROUT_TOWER_3F_HNS": (7, 9),
+    "MAP_DARK_CAVE_SOUTH_SIDE_HNS": (6, 9),
+    "MAP_RUINS_OF_ALPH_OUTSIDE_HNS": (8, 10),
+    "MAP_RUINS_OF_ALPH_B1F_HNS": (8, 10),
+    "MAP_ROUTE32_HNS": (9, 13),
+    "MAP_UNION_CAVE_1F_HNS": (11, 14),
+    "MAP_UNION_CAVE_B1F_HNS": (12, 16),
+    "MAP_ROUTE33_HNS": (12, 15),
+    "MAP_SLOWPOKE_WELL_B1F_HNS": (13, 16),
 }
 # Original balancing choices, not a reconstruction of another game's teams.
 TEAMS = {
@@ -31,6 +39,29 @@ TEAMS = {
     "TRAINER_ABE_HNS": [("SPEAROW", 10)],
     "TRAINER_ROD_HNS": [("PIDGEY", 9), ("HOOTHOOT", 11)],
     "TRAINER_SE_LEADER_FALKNER": [("HOOTHOOT", 12), ("SPEAROW", 12), ("PIDGEOTTO", 14)],
+    "TRAINER_ALBERT_HNS": [("RATTATA", 10), ("ZUBAT", 11)],
+    "TRAINER_LIZ_HNS": [("WOOPER", 12)],
+    "TRAINER_ROLAND_HNS": [("NIDORAN_M", 12)],
+    "TRAINER_RALPH_HNS": [("GOLDEEN", 13)],
+    "TRAINER_HENRY_HNS": [("POLIWAG", 11), ("GOLDEEN", 12)],
+    "TRAINER_JUSTIN_HNS": [("MAGIKARP", 10), ("WOOPER", 12)],
+    "TRAINER_GORDON_HNS": [("MAREEP", 13)],
+    "TRAINER_PETER_HNS": [("PIDGEY", 12), ("SPEAROW", 13)],
+    "TRAINER_DANIEL_HNS": [("ONIX", 13)],
+    "TRAINER_RUSSELL_HNS": [("GEODUDE", 12), ("DUNSPARCE", 14)],
+    "TRAINER_BILL_HNS": [("SLUGMA", 14)],
+    "TRAINER_LARRY_HNS": [("SLOWPOKE", 14)],
+    "TRAINER_RAY_HNS": [("VULPIX", 14)],
+    "TRAINER_PHILLIP_HNS": [("GEODUDE", 13), ("MACHOP", 14)],
+    "TRAINER_LEONARD_HNS": [("ONIX", 14), ("SANDSHREW", 14)],
+    "TRAINER_CALVIN_HNS": [("SLOWPOKE", 15)],
+    "TRAINER_ANDREW_HNS": [("MARILL", 15)],
+    "TRAINER_ANTHONY_HNS": [("MACHOP", 14), ("GEODUDE", 14)],
+    "TRAINER_AMY_AND_MAY_HNS": [("LEDYBA", 15), ("SPINARAK", 15)],
+    "TRAINER_BENNY_HNS": [("METAPOD", 14), ("BEEDRILL", 16)],
+    "TRAINER_JOSH_HNS": [("KAKUNA", 14), ("BUTTERFREE", 16)],
+    "TRAINER_AL_HNS": [("PARAS", 16)],
+    "TRAINER_SE_LEADER_BUGSY": [("ARIADOS", 16), ("YANMA", 17), ("SCYTHER", 19)],
 }
 
 
