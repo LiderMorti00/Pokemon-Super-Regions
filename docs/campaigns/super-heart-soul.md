@@ -1,51 +1,42 @@
-# Super Heart & Soul — diseño original inicial
+# Super Heart & Soul — dirección de campaña actualizada
 
-**Estado:** propuesta de diseño y grafo de progresión comprobado; todavía no hay una aventura jugable implementada. No sustituir los eventos actuales de otras campañas.
+**Estado:** requisitos de diseño confirmados por el propietario; aventura original aún sin implementación jugable. La propuesta anterior de Puerto Bruma queda descartada y se conserva únicamente en el historial Git.
 
-## Identidad y premisa
+## Dirección confirmada
 
-Una expedición por una comarca original de costa, humedales, praderas y montañas investiga la interrupción de una red de estaciones que registran los desplazamientos de criaturas. Las estaciones no controlan a las criaturas: recopilan observaciones. El conflicto enfrenta dos prioridades legítimas, la rapidez de la reapertura del territorio y la conservación de sus hábitats. El jugador reúne evidencia y resuelve el problema mediante exploración, combates y cooperación, sin repetir una trama existente.
+- La campaña principal transcurre en Johto y Kanto.
+- Mantener la base gráfica y los mapas propios/autorizados ya disponibles en Super Emerald. No rediseñar su estilo visual ni sustituir mapas completos por otros de referencias externas. No reproducir niveles, recursos o historias de juegos comerciales.
+- Conservar el motor compartido, las mejoras técnicas y las preferencias de juego existentes: GBA, Surf clásico, especies canónicas autorizadas, sin aleatorización.
+- Heart & Soul es una referencia técnica de sistemas y convenciones; los eventos narrativos específicos de esta campaña se diseñarán de forma original.
+- Después de la aventura principal habrá opciones para viajar a Islas Sevii, Hoenn y Sinnoh. Los tres destinos serán contenido opcional, con progreso independiente. La historia de esos destinos y sus requisitos concretos aún deben definirse; no se copiará una campaña completa de otro juego.
 
-Protagonista configurable, responsable de sus propias decisiones. Personajes originales propuestos: **Iria**, coordinadora de la expedición; **Darío**, técnico de comunicaciones; **Lúa**, naturalista y rival amistosa; **Mara**, portavoz de las comunidades. Los nombres, ubicaciones y textos son provisionales y propios de esta campaña.
+## Progresión de alto nivel
 
-## Estructura jugable
+1. Inicio en Johto y presentación de los objetivos propios de la campaña.
+2. Desarrollo y resolución del capítulo principal de Johto.
+3. Acceso a Kanto y desarrollo de su capítulo propio.
+4. Resolución de la aventura principal.
+5. Posjuego: habilitar las tres opciones de viaje por separado, con ida y vuelta seguras.
 
-- **Puerto Bruma:** registro, tutorial de campo y elección de compañero entre los disponibles autorizados del motor.
-- **Primer bloque:** diagnosticar la red e investigar cuatro estaciones en orden parcialmente libre: humedal, orientación en altura, archivo de observaciones y pradera.
-- **Segundo bloque:** contrastar los cuatro datos y abrir la zona exterior. Cuatro nuevos desafíos en orden flexible: observatorio nocturno, paso de las aguas, cooperación y resistencia.
-- **Resolución:** presentar evidencia, restaurar la red y superar la evaluación de expedición. La victoria no depende de una misión secundaria ni de una transacción de pago.
-- **Posjuego:** expediciones de seguimiento y desafíos repetibles con recompensas limitadas y estado independiente.
+El orden anterior es un diseño preliminar. Se propone que al terminar la campaña principal las tres opciones estén disponibles sin obligar a completar una de ellas antes que las otras. Los requisitos narrativos detallados, puntos de salida y destino, y actividades de cada región se decidirán cuando se implemente cada episodio. Los viajes deberán respetar la progresión, el guardado y la compatibilidad con el motor, sin depender de flags de la aventura original de Super Emerald.
 
-Los retos combinan exploración, decisiones y combates. Las pruebas deben tener alternativas para el inventario lleno, derrota y abandono. Cada una reserva la recompensa antes de marcar su finalización, y las entradas se pueden volver a visitar. Se mantendrán las preferencias de juego del propietario: especies canónicas disponibles en el motor, Surf clásico, sin aleatorización y sin nuevas criaturas inventadas.
+## Reutilización y organización
 
-## Implementación por hitos
-
-1. **Arquitectura:** definir modo de campaña y ficha de configuración sin reutilizar IDs de otros modos. Diseñar política de asignación de guardado y pruebas de compatibilidad. Separar el inicio y las transiciones de la información específica de otras campañas.
-2. **Tramo vertical:** crear un área inicial de diseño original con recursos propios/autorizados; inicializar partida nueva, entrada/salida, registro, selección de compañero y guardado. Validar en GBA.
-3. **Primer bloque:** implementar las cuatro pruebas de forma independiente, con estado persistente, reinicio y verificación de cada requisito.
-4. **Segundo bloque:** añadir nuevas zonas de diseño original, pruebas y mecanismos de acceso; verificar que el jugador puede volver y completar lo pendiente sin bloqueos.
-5. **Final y posjuego:** integrar la revisión de evidencias, resolución final, evaluación y actividades opcionales; probar la ruta íntegra con distintas secuencias válidas.
-6. **Publicación:** auditoría global, compatibilidad de guardados, memoria, ajustes de dificultad, pruebas de regresión y recursos autorizados.
+Super Emerald será el inventario de referencia de mapas y gráficos propios/autorizados, y de correcciones comunes. Priorizar reutilización de las implementaciones técnicas ya existentes (viajes, PokéNav, menús y guardados) si son compatibles. No fusionar historias ni copiar recursos comerciales. Los estados de campaña y de cada región opcional deben estar separados de los de otras ediciones, con identificadores libres y pruebas de regresión.
 
 ## Contrato de progresión
 
-El manifiesto `tools/regions/design/heart_soul.json` contiene estados lógicos, no números de flags ni scripts del motor. El validador comprueba requisitos existentes, escritores únicos, ciclos, alcance, obligatoriedad y que los eventos opcionales no bloqueen la historia. Ejecución:
+El manifiesto `tools/regions/design/heart_soul.json` describe únicamente hitos abstractos; no son scripts del juego ni recrean eventos externos. Las opciones de Sevii, Hoenn y Sinnoh se modelan como ramas opcionales independientes posteriores a la resolución principal. Los identificadores lógicos no son aún flags de guardado.
 
 ```sh
 python3 tools/regions/validate_campaign.py tools/regions/design/heart_soul.json
 python3 -m unittest discover -s tools/regions/tests -v
 ```
 
-Antes de convertir los estados en lógica del motor, enlazar cada evento con su implementación y prueba de regresión. El éxito del grafo no prueba jugabilidad, disponibilidad de recursos, seguridad de memoria ni compatibilidad de guardados. Las decisiones de historia y dirección visual se presentarán al propietario antes de consolidarlas.
+Antes de convertir los estados en lógica del motor, enlazar cada evento con su implementación y prueba de regresión. El éxito del grafo no prueba jugabilidad, disponibilidad de recursos, seguridad de memoria ni compatibilidad de guardados.
 
-## Presupuesto de memoria antes del tramo vertical
+## Presupuesto y próximos hitos
 
-La compilación de Super Fire Red del 19/12/2026 ocupa 33.482.764 B de los 33.554.432 B de ROM: solo quedan 71.668 B. No intentar añadir una campaña a la imagen monolítica. Crear primero un plan de inclusión por edición:
+La compilación de Super Fire Red del 19/12/2026 ocupa 33.482.764 B de los 33.554.432 B de ROM: solo quedan 71.668 B. La base sincronizada deja 89.292 B. Debido a la intención de mantener las cinco regiones accesibles, no eliminar mapas arbitrariamente: inventariar las dependencias y optimizar datos compartidos, duplicados y recursos no usados por esta edición, preservando los destinos opcionales y todas las referencias dinámicas. Conservar los datos de las demás ramas. Medir el ahorro y verificar enlaces, guardados y viajes en emulador. Usar `tools/regions/memory_budget.py` para comprobar los logs del linker; mantener inicialmente 256 KiB libres como umbral de advertencia.
 
-- Inventariar referencias directas y dinámicas a mapas, layouts, gráficos, audio, scripts y tablas del propio proyecto.
-- Marcar los recursos del tramo original y cerrar sus dependencias; los destinos dinámicos desconocidos deben conservarse o resolverse explícitamente.
-- Generar tablas y listas de inclusión específicas de edición durante el build, sin eliminar los datos de las demás ramas.
-- Medir el ahorro y ejecutar las auditorías de referencias y guardado antes de ampliar el tramo.
-- Usar `tools/regions/memory_budget.py` para comprobar los logs del linker; mantener inicialmente un mínimo de 256 KiB libres como umbral de advertencia. La ampliación sustancial se decidirá cuando la campaña tenga un presupuesto reproducible.
-
-No reducir la memoria de ejecución ni cambiar estructuras de guardado para ganar espacio de ROM sin medición y pruebas separadas.
+Primero estabilizar el modo de campaña compartido, después definir e implementar el inicio original de Johto; desarrollar el capítulo de Kanto y, tras validar la aventura principal, las tres extensiones opcionales. No declarar ninguna fase terminada sin compilación y prueba de juego.

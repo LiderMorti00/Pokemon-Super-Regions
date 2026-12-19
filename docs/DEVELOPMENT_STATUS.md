@@ -23,7 +23,7 @@ SuperEmerald source revision: `99458a7c911fd6b7bbdd5220fff3826874999751`. PR #1 
 
 | Campaign | Evidence | Next gate |
 | --- | --- | --- |
-| Super Heart & Soul | original campaign design, 16 reachable logical events and 8 passing manifest tests in desarrollo/super-heart-soul; no playable ROM yet | original design + campaign data partition + initial playable vertical slice |
+| Super Heart & Soul | revised original campaign direction: Johto and Kanto main chapters with optional Sevii, Hoenn and Sinnoh; 10 logical milestones; no playable ROM yet | memory and dependency planning + original campaign vertical slice |
 | Super Fire Red | documented prototype, latest production build passed; playthrough beyond its documented scope unverified | resolve inherited event candidates, complete runtime and save regression |
 | Super Diamond & Pearl | no dedicated development branch found | wait for the first two campaigns' release gates; original design and budget |
 
@@ -69,4 +69,8 @@ The Python checks only address their stated models; neither successful static re
 
 - Synchronization PR #1 was merged after local production build, static audits, documentation and targeted shared tests. Merge commit: `0f2ea71f3ade04e53ebbd3c2a1ccac993601ecd8`.
 - The same targeted 149-test suite also ran in the Super Fire Red edition: 140 passed, 9 expected failures, 0 unexpected failures. Its full unfiltered suite and playthrough remain unverified.
-- The original Heart & Soul campaign has a dedicated branch `desarrollo/super-heart-soul`; its original design and 16-event dependency manifest passed eight design tests. It has no new playable ROM yet. The next implementation gate is per-edition memory partitioning and a playable vertical slice.
+- The original Heart & Soul campaign has a dedicated branch `desarrollo/super-heart-soul`; the previous 16-event draft is superseded by a 10-milestone regional design with nine manifest tests. It has no new playable ROM yet. The next implementation gate is memory/dependency optimization preserving all five accessible regions and a playable vertical slice.
+
+## Updated Heart & Soul design direction
+
+The owner confirmed retaining the existing Super Emerald visual base and authorized project maps, with Johto/Kanto as the main original campaign and Sevii, Hoenn and Sinnoh as optional subsequent destinations. The Puerto Bruma draft has been superseded. Three optional travel branches in the new design graph do not require one another. Narrative details and runtime travel gates remain pending.
