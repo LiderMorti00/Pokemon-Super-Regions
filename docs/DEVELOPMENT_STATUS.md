@@ -6,7 +6,7 @@ Audit of 19 December 2026, performed on real repository snapshots. No campaign i
 
 | Branch | Revision audited | Status |
 | --- | --- | --- |
-| master | `f1b9ccf695468cf189cd13ab1e837fe0328c777a` | shared base; synchronization PR #1 outstanding |
+| master | `f1b9ccf695468cf189cd13ab1e837fe0328c777a` | shared base; synchronization PR #1 outstanding at initial audit |
 | desarrollo/super-fire-red | `41c10bad7fa3a59ff42e3a7e5b81cb10eb3426a2` | existing prototype; full production build passed |
 | sync/shared-fixes-2026-12-19 | `b31049420c7739ac5d5d88924158b49914717894` | synchronization candidate; full production build passed |
 
@@ -35,7 +35,7 @@ The 1,579 maps in the shared project are not a measure of campaign completion. T
 - Original control-flow audit: 5,120 unique entry scripts checked on master and synchronization candidate; 5,121 on Fire Red. Each had the same 97 candidates: 82 lock-end, 14 flag-never-set, one reward-lost. A normalized comparison by file, kind and message found no new candidates introduced by these revisions. This is not proof of actual playability; confirm each candidate through code or emulator. YES/NO exhaustive branches and prior space checks can trigger false positives.
 - Inventory: 1,579 listed map JSON files; 8,990 object events, 616 coordinate events, 2,697 background events and 4,477 warps. Static map graph only: 3,264 unique directed links, 65 unresolved/dynamic references, 133 weak components, largest 1,384 maps. Do not remove maps based only on this graph: C/native scripts and dynamic warps require independent closure checks.
 - Added six synthetic save-ID collision tests, four memory-budget tests and five static map-dependency tests. All fifteen passed locally.
-- Fixed the Dowsing regression test fixture: the runtime now expects the full `BgEvent.hiddenItemFlag`, rather than the removed relative `hiddenItemId`. The first engine-suite attempt could not compile because of this obsolete member. The corrected engine suite must be rerun before claiming it passes.
+- Fixed the Dowsing regression test fixture: the runtime now expects the full `BgEvent.hiddenItemFlag`, rather than the removed relative `hiddenItemId`. The first engine-suite attempt could not compile because of this obsolete member. A corrected targeted engine suite on the synchronization candidate (using test/test*.c, test/se_*.c and test/battle/se_*.c) passed in the bundled mGBA runner: 149 total, 140 passed, 9 expected failures, 0 unexpected failures; Dowsing regression passed. The full Fire Red test run is not yet certified.
 - Added standalone `make check-se` that does not invoke ARM or asset-generation tools. It reports 0 problems in both development worktrees.
 - Restored omitted documentation links to satisfy the documentation checker. CI now has static checks and a supported edition build step; hosted CI execution is unverified.
 - A complete emulator playthrough and save compatibility test remain pending.
