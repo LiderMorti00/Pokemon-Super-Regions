@@ -1,3 +1,7 @@
+# The integration audit is Python-only. Do not initialize the build system
+# when it is the sole requested goal. Mixed goals still use the full build.
+ifneq ($(strip $(MAKECMDGOALS)),check-se)
+
 GAME_VERSION ?= EMERALD
 TITLE        ?= SUPEREMERALD
 GAME_CODE    ?= BPEE
@@ -629,6 +633,8 @@ leafgreen: all
 # Symbol file (`make syms`)
 $(SYM): $(ELF)
 	$(OBJDUMP) -t $< | sort -u | grep -E "^0[2389]" | $(PERL) -p -e 's/^(\w{8}) (\w).{6} \S+\t(\w{8}) (\S+)$$/\1 \2 \3 \4/g' > $@
+
+endif # standalone check-se
 
 # Super Emerald: integration checks (Porymap settings, warps, connections, flags...)
 check-se:

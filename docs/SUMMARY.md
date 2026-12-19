@@ -158,3 +158,11 @@
     - [Release Schedule and Process](team_procedures/schedule.md)
     - [Merge Checklist](team_procedures/merge_checklist.md)
     - [Scope Guidelines](team_procedures/scope.md)
+
+- [Development status](DEVELOPMENT_STATUS.md)
+
+- [Synchronization record — 2026-12-19](sync/2026-12-19.md)
+
+- [PKForge](se/pkforge.md)
+
+- [Shared fix synchronization](SHARED_FIX_SYNC.md)
