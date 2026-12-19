@@ -23,7 +23,7 @@ SuperEmerald source revision: `99458a7c911fd6b7bbdd5220fff3826874999751`. PR #1 
 
 | Campaign | Evidence | Next gate |
 | --- | --- | --- |
-| Super Heart & Soul | owner confirmed original campaign to be planned; no existing development branch found at start of audit | original design + campaign data partition + initial playable vertical slice |
+| Super Heart & Soul | original campaign design, 16 reachable logical events and 8 passing manifest tests in desarrollo/super-heart-soul; no playable ROM yet | original design + campaign data partition + initial playable vertical slice |
 | Super Fire Red | documented prototype, latest production build passed; playthrough beyond its documented scope unverified | resolve inherited event candidates, complete runtime and save regression |
 | Super Diamond & Pearl | no dedicated development branch found | wait for the first two campaigns' release gates; original design and budget |
 

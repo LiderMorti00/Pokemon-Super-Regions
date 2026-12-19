@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "campaign": "super-heart-soul",
+  "initial": ["campaign_started"],
+  "completion_event": "final_review",
+  "events": [
+    {"id":"arrival","name":"Llegada a Puerto Bruma","requires":["campaign_started"],"grants":["registered"],"optional":false},
+    {"id":"field_training","name":"Aprendizaje de campo","requires":["registered"],"grants":["field_ready"],"optional":false},
+    {"id":"signal_fault","name":"Diagnóstico de estaciones","requires":["field_ready"],"grants":["network_discovered"],"optional":false},
+    {"id":"wetland_survey","name":"Censo del humedal","requires":["network_discovered"],"grants":["cert_wetland"],"optional":false},
+    {"id":"height_trial","name":"Prueba de orientación en altura","requires":["network_discovered"],"grants":["cert_height"],"optional":false},
+    {"id":"archive_trial","name":"Archivo de observaciones","requires":["network_discovered"],"grants":["cert_archive"],"optional":false},
+    {"id":"meadow_trial","name":"Circuito pradera","requires":["network_discovered"],"grants":["cert_meadow"],"optional":false},
+    {"id":"network_review","name":"Revisión de la red","requires":["cert_wetland","cert_height","cert_archive","cert_meadow"],"grants":["outer_path_open"],"optional":false},
+    {"id":"night_survey","name":"Observatorio nocturno","requires":["outer_path_open"],"grants":["cert_night"],"optional":false},
+    {"id":"water_trial","name":"Paso de las aguas","requires":["outer_path_open"],"grants":["cert_water"],"optional":false},
+    {"id":"cooperation_trial","name":"Prueba de cooperación","requires":["outer_path_open"],"grants":["cert_cooperation"],"optional":false},
+    {"id":"endurance_trial","name":"Recorrido de resistencia","requires":["outer_path_open"],"grants":["cert_endurance"],"optional":false},
+    {"id":"evidence_review","name":"Contraste de hipótesis","requires":["cert_night","cert_water","cert_cooperation","cert_endurance"],"grants":["evidence_verified"],"optional":false},
+    {"id":"restoration","name":"Restauración final de las estaciones","requires":["evidence_verified"],"grants":["network_restored"],"optional":false},
+    {"id":"final_review","name":"Evaluación de fin de expedición","requires":["network_restored"],"grants":["campaign_clear"],"optional":false},
+    {"id":"postgame_expeditions","name":"Expediciones de seguimiento","requires":["campaign_clear"],"grants":["postgame_available"],"optional":true}
+  ]
+}

@@ -166,3 +166,5 @@
 - [Synchronization record — 2026-12-19](sync/2026-12-19.md)
 
 - [PKForge](se/pkforge.md)
+
+- [Super Heart & Soul — original campaign design](campaigns/super-heart-soul.md)
