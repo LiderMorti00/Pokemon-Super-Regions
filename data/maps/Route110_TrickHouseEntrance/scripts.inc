@@ -21,6 +21,7 @@ Route110_TrickHouseEntrance_OnTransition:
 	call_if_eq VAR_TRICK_HOUSE_ENTRANCE_STATE, 5, Route110_TrickHouseEntrance_EventScript_CheckReadyForNextPuzzle
 	call_if_eq VAR_TRICK_HOUSE_ENTRANCE_STATE, 3, Route110_TrickHouseEntrance_EventScript_CheckReadyForNextPuzzle
 	call_if_eq VAR_TRICK_HOUSE_ENTRANCE_STATE, 0, Route110_TrickHouseEntrance_EventScript_CheckReadyForNextPuzzle
+	call_if_eq VAR_TRICK_HOUSE_ENTRANCE_STATE, 4, Route110_TrickHouseEntrance_EventScript_FinishedPuzzles
 	switch VAR_TRICK_HOUSE_ENTRANCE_STATE
 	case 0, Route110_TrickHouseEntrance_EventScript_ReadyBeingWatchedTrigger
 	case 1, Route110_TrickHouseEntrance_EventScript_SetNotBeingWatched1
@@ -85,7 +86,18 @@ Route110_TrickHouseEntrance_EventScript_CheckReadyForPuzzle8::
 	return
 
 Route110_TrickHouseEntrance_EventScript_FinishedPuzzles::
+	checkdecor DECOR_RED_TENT
+	call_if_eq VAR_RESULT, TRUE, Route110_TrickHouse_EventScript_MarkRedTentReceived
+	checkdecor DECOR_BLUE_TENT
+	call_if_eq VAR_RESULT, TRUE, Route110_TrickHouse_EventScript_MarkBlueTentReceived
+	goto_if_unset FLAG_SE_TRICK_HOUSE_RED_TENT_RECEIVED, Route110_TrickHouseEntrance_EventScript_TentAvailable
+	goto_if_unset FLAG_SE_TRICK_HOUSE_BLUE_TENT_RECEIVED, Route110_TrickHouseEntrance_EventScript_TentAvailable
 	setvar VAR_TRICK_HOUSE_ENTRANCE_STATE, 4
+	return
+
+Route110_TrickHouseEntrance_EventScript_TentAvailable::
+	setvar VAR_TRICK_HOUSE_PRIZE_PICKUP, 1
+	setvar VAR_TRICK_HOUSE_ENTRANCE_STATE, 6
 	return
 
 Route110_TrickHouseEntrance_EventScript_NotReadyForPuzzle::
@@ -402,27 +414,13 @@ Route110_TrickHouseEntrance_EventScript_GotReward::
 Route110_TrickHouseEntrance_EventScript_MechadollReward::
 	applymovement LOCALID_TRICK_MASTER, Common_Movement_FacePlayer
 	waitmovement 0
-	msgbox Route110_TrickHouseEntrance_Text_MechadollWhichTent, MSGBOX_DEFAULT
-	call Route110_TrickHouseEntrance_EventScript_ChooseTent
+	msgbox Route110_TrickHouseEntrance_Text_MechadollTent, MSGBOX_DEFAULT
+	call Route110_TrickHouse_EventScript_GiveRemainingTents
 	goto_if_eq VAR_RESULT, TRUE, Route110_TrickHouseEntrance_EventScript_ReceivedTent
 	call_if_eq VAR_RESULT, FALSE, Common_EventScript_NoRoomForDecor
 	msgbox Route110_TrickHouseEntrance_Text_PCFullAgain, MSGBOX_DEFAULT
 	releaseall
 	end
-
-Route110_TrickHouseEntrance_EventScript_ChooseTent::
-	multichoice 0, 0, MULTI_TENT, TRUE
-	switch VAR_RESULT
-	case 0, Route110_TrickHouseEntrance_EventScript_GiveRedTent
-	goto Route110_TrickHouseEntrance_EventScript_GiveBlueTent
-
-Route110_TrickHouseEntrance_EventScript_GiveRedTent::
-	givedecoration DECOR_RED_TENT
-	return
-
-Route110_TrickHouseEntrance_EventScript_GiveBlueTent::
-	givedecoration DECOR_BLUE_TENT
-	return
 
 Route110_TrickHouseEntrance_EventScript_ReceivedTent::
 	msgbox Route110_TrickHouseEntrance_Text_ThenFarewell, MSGBOX_DEFAULT
@@ -794,12 +792,10 @@ Route110_TrickHouseEntrance_Text_DidYouNotComeToClaimReward:
 	.string "Hah?\n"
 	.string "Did you not come to claim your reward?$"
 
-Route110_TrickHouseEntrance_Text_MechadollWhichTent:
+Route110_TrickHouseEntrance_Text_MechadollTent:
 	.string "Mechadoll 5 I AM!\n"
-	.string "IF REWARD IS NOT TAKEN BY YOU,\l"
-	.string "THEN Trick Master YOU CANNOT FOLLOW.\p"
-	.string "RED TENT OR BLUE TENT,\n"
-	.string "WHICH DO YOU PREFER?$"
+	.string "THE Trick Master LEFT A REWARD.\p"
+	.string "PLEASE ACCEPT IT.$"
 
 Route110_TrickHouseEntrance_Text_ThenFarewell:
 	.string "THEN FAREWELL.$"

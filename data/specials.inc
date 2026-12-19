@@ -153,6 +153,7 @@ gSpecials::
 	def_special SE_RydelGiveCombinedBike
 	def_special SE_GetPlayerBikeKind
 	def_special SE_WonderTradeState
+	def_special SE_LetLastTalkedLegendReturn
 	def_special SE_WonderTradeUsesBattles
 	def_special SE_WonderTradeToggleClockMode
 	def_special SE_WonderTradeCheckMon

@@ -423,6 +423,8 @@
 #define VAR_SE_PWT_CUP                0x5035 // Pokemon World Tournament: chosen cup (SE_PWT_CUP_*)
 #define VAR_SE_MAPVIEW_VERSION        0x5036 // Super Emerald: version of the map data the saved screen (mapView) was taken from
 #define SE_MAPVIEW_VERSION            7      // redraw Cape Brink and the Route 228/229 connection on older saves
+#define VAR_BUG_CONTEST_SPORT_BALLS   0x5037 // Sport Balls owned before the loan, plus one (0 = unknown)
+#define VAR_BUG_CONTEST_GATE          0x5038 // 0 legacy/none, 1 south entrance, 2 side entrance
 
 #define VAR_SE_SINNOH_STATE_VERSION   0x5040 // Super Emerald: bump SE_SINNOH_STATE_VERSION when the Sinnoh state changes
 #define SE_SINNOH_STATE_VERSION       5

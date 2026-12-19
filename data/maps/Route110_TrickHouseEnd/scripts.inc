@@ -97,6 +97,8 @@ Route110_TrickHouseEnd_EventScript_CompletedPuzzle4::
 	setvar VAR_TRICK_HOUSE_PRIZE_PICKUP, 0
 	giveitem ITEM_SMOKE_BALL
 	call_if_eq VAR_RESULT, FALSE, Route110_TrickHouseEnd_EventScript_BagFull
+	call Route110_TrickHouse_EventScript_GiveRedTent
+	call_if_eq VAR_RESULT, FALSE, Route110_TrickHouse_EventScript_TentHeldForLater
 	msgbox Route110_TrickHouseEnd_Text_MakeNewTricksToStumpYou, MSGBOX_DEFAULT
 	closemessage
 	call Route110_TrickHouseEnd_EventScript_TrickMasterExit
@@ -152,9 +154,9 @@ Route110_TrickHouseEnd_EventScript_CompletedPuzzle8::
 	applymovement LOCALID_TRICK_MASTER_END, Common_Movement_FacePlayer
 	waitmovement 0
 	delay 30
-	msgbox Route110_TrickHouseEnd_Text_DefeatedMePreferWhichTent, MSGBOX_DEFAULT
+	msgbox Route110_TrickHouseEnd_Text_DefeatedMe, MSGBOX_DEFAULT
 	setvar VAR_TRICK_HOUSE_PRIZE_PICKUP, 0
-	call Route110_TrickHouseEnd_EventScript_ChooseTent
+	call Route110_TrickHouse_EventScript_GiveRemainingTents
 	call_if_eq VAR_RESULT, FALSE, Route110_TrickHouseEnd_EventScript_NoRoomForTent
 	msgbox Route110_TrickHouseEnd_Text_LeavingOnJourney, MSGBOX_DEFAULT
 	call Route110_TrickHouseEnd_EventScript_TrickMasterExit
@@ -162,18 +164,39 @@ Route110_TrickHouseEnd_EventScript_CompletedPuzzle8::
 	release
 	end
 
-Route110_TrickHouseEnd_EventScript_ChooseTent::
-	multichoice 0, 0, MULTI_TENT, TRUE
-	switch VAR_RESULT
-	case 0, Route110_TrickHouseEnd_EventScript_GiveRedTent
-	goto Route110_TrickHouseEnd_EventScript_GiveBlueTent
-
-Route110_TrickHouseEnd_EventScript_GiveRedTent::
-	givedecoration DECOR_RED_TENT
+Route110_TrickHouse_EventScript_GiveRemainingTents::
+	call Route110_TrickHouse_EventScript_GiveRedTent
+	goto_if_eq VAR_RESULT, FALSE, Route110_TrickHouse_EventScript_Return
+	checkdecor DECOR_BLUE_TENT
+	call_if_eq VAR_RESULT, TRUE, Route110_TrickHouse_EventScript_MarkBlueTentReceived
+	goto_if_set FLAG_SE_TRICK_HOUSE_BLUE_TENT_RECEIVED, Route110_TrickHouse_EventScript_RewardsClaimed
+	givedecoration DECOR_BLUE_TENT
+	call_if_eq VAR_RESULT, TRUE, Route110_TrickHouse_EventScript_MarkBlueTentReceived
 	return
 
-Route110_TrickHouseEnd_EventScript_GiveBlueTent::
-	givedecoration DECOR_BLUE_TENT
+Route110_TrickHouse_EventScript_GiveRedTent::
+	checkdecor DECOR_RED_TENT
+	call_if_eq VAR_RESULT, TRUE, Route110_TrickHouse_EventScript_MarkRedTentReceived
+	goto_if_set FLAG_SE_TRICK_HOUSE_RED_TENT_RECEIVED, Route110_TrickHouse_EventScript_RewardsClaimed
+	givedecoration DECOR_RED_TENT
+	call_if_eq VAR_RESULT, TRUE, Route110_TrickHouse_EventScript_MarkRedTentReceived
+	return
+
+Route110_TrickHouse_EventScript_MarkRedTentReceived::
+	setflag FLAG_SE_TRICK_HOUSE_RED_TENT_RECEIVED
+	return
+
+Route110_TrickHouse_EventScript_MarkBlueTentReceived::
+	setflag FLAG_SE_TRICK_HOUSE_BLUE_TENT_RECEIVED
+	return
+
+Route110_TrickHouse_EventScript_RewardsClaimed::
+	setvar VAR_RESULT, TRUE
+Route110_TrickHouse_EventScript_Return::
+	return
+
+Route110_TrickHouse_EventScript_TentHeldForLater::
+	msgbox Route110_TrickHouseEnd_Text_TentHeldForLater, MSGBOX_DEFAULT
 	return
 
 Route110_TrickHouseEnd_EventScript_TrickMasterExit::
@@ -302,7 +325,7 @@ Route110_TrickHouseEnd_Text_FountainOfIdeasRunDry:
 	.string "Perhaps it is time I toured the country\n"
 	.string "on a quest to devise new tricks…$"
 
-Route110_TrickHouseEnd_Text_DefeatedMePreferWhichTent:
+Route110_TrickHouseEnd_Text_DefeatedMe:
 	.string "I hate to admit defeat, but you have\n"
 	.string "bested me!\p"
 	.string "Still, you must have been reeled in by\n"
@@ -313,10 +336,11 @@ Route110_TrickHouseEnd_Text_DefeatedMePreferWhichTent:
 	.string "In recognition of the friendship\n"
 	.string "between you, the driven, and the genius\l"
 	.string "that is myself, I demand that you take\l"
-	.string "this keepsake!\p"
-	.string "Actually there are two--\n"
-	.string "a RED TENT and a BLUE TENT.\l"
-	.string "Which do you prefer?$"
+	.string "these keepsakes!$"
+
+Route110_TrickHouseEnd_Text_TentHeldForLater:
+	.string "Your PC is full! I'll keep the RED TENT\n"
+	.string "for you until the final challenge.$"
 
 Route110_TrickHouseEnd_Text_NoRoomInPC:
 	.string "What? No room in your PC?\n"

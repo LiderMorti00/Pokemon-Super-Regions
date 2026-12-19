@@ -84,5 +84,4 @@ GoldenrodDeptStore_Text_4FDirectory::
     .string "4F MEDICINE BOX$"
 
 SE_J_GoldenrodCity_DepartmentStore_4F_hns_GoldenrodDeptStore_EventScript_VendingMachine::
-	msgbox GoldenrodDeptStore_Text_WhichDrinkWouldYouLike, MSGBOX_SIGN
-	end
+	goto LilycoveCity_DepartmentStoreRooftop_EventScript_VendingMachine

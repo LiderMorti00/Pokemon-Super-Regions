@@ -16,7 +16,7 @@ BugContest_EventScript_TimesUp::
 	closemessage
 	waitse
 	getpartysize
-	goto_if_eq VAR_RESULT, 1, BugContest_EventScript_Didntcatch
+	goto_if_lt VAR_RESULT, 2, BugContest_EventScript_Didntcatch
 	fadescreen FADE_TO_BLACK
 	setvar VAR_BUG_CONTEST_STATE, 3
 
@@ -24,14 +24,26 @@ BugContest_EventScript_TimesUp::
 	closemessage
 	BugContest_EventScript_TimesUp2::
 	special ChoosePartyMon
+	goto_if_ge VAR_0x8004, PARTY_SIZE, BugContest_EventScript_ConfirmNoSubmission
 	copyvar VAR_0x800A, VAR_0x8004
-	goto_if_ge VAR_0x8004, PARTY_SIZE, BugContest_EventScript_WrongChoiceMon
 	goto_if_eq VAR_0x8004, 0, BugContest_EventScript_WrongChoiceMon
 	fadescreen FADE_TO_BLACK
 	warp MAP_NATIONAL_PARK_BUG_CONTEST_HNS, 5
 	waitstate
 	delay 90
 	end
+
+BugContest_EventScript_ConfirmNoSubmission::
+	msgbox BugContest_Text_ConfirmNoSubmission, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, BugContest_EventScript_TimesUp2
+	closemessage
+	fadescreen FADE_TO_BLACK
+	goto BugContest_EventScript_End
+	end
+
+BugContest_Text_ConfirmNoSubmission:
+	.string "Leave without keeping a Pokémon\n"
+	.string "from this contest?$"
 
 BugContest_EventScript_WrongChoiceMon::
 	msgbox BugContest_Text_WrongChoiceMon, MSGBOX_DEFAULT
@@ -125,13 +137,18 @@ BugContest_EventScript_End::
 	special ExitBugContestMode
 	setvar VAR_BUG_CONTEST_STATE, 0
 	special RemoveSportBalls
+	goto_if_eq VAR_BUG_CONTEST_GATE, 2, BugContest_EventScript_SideEnd
+	goto_if_eq VAR_BUG_CONTEST_GATE, 1, BugContest_EventScript_SouthEnd
 	goto_if_eq VAR_TEMP_1, 1, BugContest_EventScript_SideEnd
+BugContest_EventScript_SouthEnd::
+	setvar VAR_BUG_CONTEST_GATE, 0
 	warp MAP_GATE_NATIONAL_PARK_HNS, 7, 2
 	waitstate
 	releaseall
 	end
 
 BugContest_EventScript_SideEnd::
+	setvar VAR_BUG_CONTEST_GATE, 0
 	warp MAP_GATE_NATIONAL_PARK_HNS, 35, 7
 	waitstate
 	releaseall

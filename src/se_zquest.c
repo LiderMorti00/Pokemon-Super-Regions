@@ -299,3 +299,16 @@ bool32 SE_ShouldHideLegend(u16 flagId, mapsec_u16_t mapSection)
     }
     return !FlagGet(FLAG_SE_SINNOH_LEAGUE_CLEARED);
 }
+
+// A static legend that fled or was knocked out vanishes for now, but
+// removeobject also set its flag, which would hide it for good. Clear the flag
+// so it is back the next time the map loads.
+void SE_LetLastTalkedLegendReturn(void)
+{
+    u16 flagId = GetObjectEventFlagIdByLocalIdAndMap(gSpecialVar_LastTalked,
+                                                     gSaveBlock1Ptr->location.mapNum,
+                                                     gSaveBlock1Ptr->location.mapGroup);
+    if ((flagId >= FLAG_SE_LEGENDS_START && flagId <= FLAG_SE_LEGENDS_END)
+     || (flagId >= FLAG_SE_LEG_ARTICUNO_GALAR && flagId <= FLAG_SE_LEG_MOLTRES_GALAR))
+        FlagClear(flagId);
+}

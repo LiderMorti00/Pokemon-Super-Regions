@@ -56,6 +56,7 @@ VeilstoneCity_DepartmentStore_1F_EventScript_PtNpc5::
 VeilstoneCity_DepartmentStore_1F_EventScript_PtNpc6::
 	lock
 	faceplayer
+	call SE_EventScript_DeptStoreChooseCounter
 	goto Sinnoh_EventScript_GenericMart
 	release
 	end

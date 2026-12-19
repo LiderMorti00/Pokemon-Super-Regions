@@ -197,6 +197,7 @@ CinnabarIsland_EventScript_SailToOneIsland::
 	closemessage
 	call_if_unset FLAG_TEMP_2, CinnabarIsland_EventScript_BoardBoat
 	call_if_set FLAG_TEMP_2, CinnabarIsland_EventScript_BoardBoatExitedPokeCenter
+	callnative ScriptRecallFollowingPokemon
 	setvar VAR_MAP_SCENE_CINNABAR_ISLAND, 2
 	removeobject LOCALID_CINNABAR_BILL
 	delay 40

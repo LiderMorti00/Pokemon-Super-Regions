@@ -20,4 +20,6 @@ enum Pocket
 
 #define ITEM_SELL_FACTOR ((I_SELL_VALUE_FRACTION >= GEN_9) ? 4 : 2)
 
+#define BUG_CONTEST_SPORT_BALLS 30
+
 #endif // GUARD_ITEM_CONSTANTS_H
