@@ -180,6 +180,7 @@ static u32 GetAvailableObjectEventId(u16, u8, u8);
 static void SetObjectEventDynamicGraphicsId(struct ObjectEvent *);
 static void RemoveObjectEventInternal(struct ObjectEvent *);
 static u16 GetObjectEventFlagIdByObjectEventId(u8);
+static struct ObjectEventTemplate *GetBaseTemplateForObjectEvent(const struct ObjectEvent *);
 static void UpdateObjectEventVisibility(struct ObjectEvent *, struct Sprite *);
 static void MakeSpriteTemplateFromObjectEventTemplate(const struct ObjectEventTemplate *, struct SpriteTemplate *, const struct SubspriteTable **);
 static void GetObjectEventMovingCameraOffset(s16 *, s16 *);
@@ -1919,13 +1920,25 @@ void RemoveObjectEvent(struct ObjectEvent *objectEvent)
     objectEvent->graphicsId = objectEvent->shiny = 0;
 }
 
+// A flagless Rock Smash object stays gone for this visit. A new map load
+// restores the original template, including its flag.
+#define REMOVED_ROCK_TEMPLATE_FLAG 0xFFFF
+extern const u8 EventScript_RockSmash[];
+
 void RemoveObjectEventByLocalIdAndMap(u8 localId, u8 mapNum, u8 mapGroup)
 {
     u8 objectEventId;
     if (!TryGetObjectEventIdByLocalIdAndMap(localId, mapNum, mapGroup, &objectEventId))
     {
-        FlagSet(GetObjectEventFlagIdByObjectEventId(objectEventId));
-        RemoveObjectEvent(&gObjectEvents[objectEventId]);
+        struct ObjectEvent *objectEvent = &gObjectEvents[objectEventId];
+        struct ObjectEventTemplate *template = GetBaseTemplateForObjectEvent(objectEvent);
+
+        if (template != NULL && template->flagId == 0 && template->script == EventScript_RockSmash)
+            template->flagId = REMOVED_ROCK_TEMPLATE_FLAG;
+        else
+            FlagSet(GetObjectEventFlagIdByObjectEventId(objectEventId));
+
+        RemoveObjectEvent(objectEvent);
     }
 }
 
@@ -2188,7 +2201,7 @@ u8 TrySpawnObjectEvent(u8 localId, u8 mapNum, u8 mapGroup)
     s16 cameraX, cameraY;
 
     objectEventTemplate = GetObjectEventTemplateByLocalIdAndMap(localId, mapNum, mapGroup);
-    if (!objectEventTemplate)
+    if (!objectEventTemplate || objectEventTemplate->flagId == REMOVED_ROCK_TEMPLATE_FLAG)
         return OBJECT_EVENTS_COUNT;
 
     GetObjectEventMovingCameraOffset(&cameraX, &cameraY);
@@ -2664,6 +2677,7 @@ void RemoveFollowingPokemon(void)
 bool32 IsFollowerVisible(void)
 {
     return !(TestPlayerAvatarFlags(FOLLOWER_INVISIBLE_FLAGS)
+            || FlagGet(FLAG_TEMP_HIDE_FOLLOWER)
             || MetatileBehavior_IsSurfableWaterOrUnderwater(gObjectEvents[gPlayerAvatar.objectEventId].previousMetatileBehavior)
             || MetatileBehavior_IsForcedMovementTile(gObjectEvents[gPlayerAvatar.objectEventId].currentMetatileBehavior));
 }
@@ -3124,8 +3138,8 @@ void TrySpawnLightSprites(s16 camX, s16 camY)
         s16 npcY = template->y + MAP_OFFSET;
         if (top <= npcY && bottom >= npcY
          && left <= npcX && right >= npcX
-         && !FlagGet(template->flagId)
-         && template->graphicsId == OBJ_EVENT_GFX_LIGHT_SPRITE)  // event is light sprite instead
+         && template->graphicsId == OBJ_EVENT_GFX_LIGHT_SPRITE
+         && !FlagGet(template->flagId))
             SpawnLightSprite(npcX, npcY, camX, camY, template->trainerRange_berryTreeId);
     }
 }
@@ -3187,6 +3201,9 @@ void SE_RemoveHiddenSavedLegends(void)
 
 static bool32 IsObjectTemplateHidden(u16 flagId)
 {
+    if (flagId == REMOVED_ROCK_TEMPLATE_FLAG)
+        return TRUE;
+
     if ((flagId >= FLAG_SE_QUEST_OBJ_START && flagId <= FLAG_SE_QUEST_OBJ_END)
      || (flagId >= FLAG_SE_QUEST2_OBJ_START && flagId <= FLAG_SE_QUEST2_OBJ_END))
     {
@@ -4052,7 +4069,7 @@ u16 GetObjectEventFlagIdByLocalIdAndMap(u8 localId, u8 mapNum, u8 mapGroup)
     if (obj == NULL)
         return 0;
 #endif // UBFIX
-    return obj->flagId;
+    return obj->flagId == REMOVED_ROCK_TEMPLATE_FLAG ? 0 : obj->flagId;
 }
 
 static u16 GetObjectEventFlagIdByObjectEventId(u8 objectEventId)
@@ -4112,7 +4129,7 @@ const struct ObjectEventTemplate *FindObjectEventTemplateByLocalId(u8 localId, c
     return NULL;
 }
 
-struct ObjectEventTemplate *GetBaseTemplateForObjectEvent(const struct ObjectEvent *objectEvent)
+static struct ObjectEventTemplate *GetBaseTemplateForObjectEvent(const struct ObjectEvent *objectEvent)
 {
     int i;
 

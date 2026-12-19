@@ -37,6 +37,7 @@ Route109_EventScript_EnterBoatWest::
 
 Route109_EventScript_DoSailToDewford::
 	hideobjectat LOCALID_PLAYER, MAP_ROUTE109
+	callnative ScriptRecallFollowingPokemon
 	call Common_EventScript_PlayBrineysBoatMusic
 	applymovement LOCALID_ROUTE109_BOAT, Route109_Movement_SailToDewford
 	applymovement LOCALID_PLAYER, Route109_Movement_SailToDewford

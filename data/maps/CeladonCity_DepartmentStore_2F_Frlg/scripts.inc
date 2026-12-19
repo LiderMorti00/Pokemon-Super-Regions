@@ -16,6 +16,7 @@ CeladonCity_DepartmentStore_2F_EventScript_FloorSign::
 CeladonCity_DepartmentStore_2F_EventScript_ClerkItems::
 	lock
 	faceplayer
+	call SE_EventScript_DeptStoreChooseCounter
 	message gText_HowMayIServeYou
 	waitmessage
 	pokemart CeladonCity_DepartmentStore_2F_Items

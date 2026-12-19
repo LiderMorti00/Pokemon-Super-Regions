@@ -15,7 +15,7 @@ Gate_NationalPark_EventScript_AttendantStart::
 	playbgm MUS_HG_BUG_CONTEST_PREP, FALSE
 	msgbox Route35NationalParkGate_Text_OfficerAskToUseFirstMon, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, FALSE, Gate_NationalPark_EventScript_AttendantCancel
-	checkitemspace ITEM_SPORT_BALL, 30
+	checkitemspace ITEM_SPORT_BALL, BUG_CONTEST_SPORT_BALLS
 	goto_if_eq VAR_RESULT, FALSE, Gate_NationalPark_EventScript_NoBallSpace
 	getpartysize
 	call_if_eq VAR_RESULT, PARTY_SIZE, Gate_NationalPark_EventScript_CheckStorage
@@ -32,7 +32,7 @@ Gate_NationalPark_EventScript_AttendantStart::
 	closemessage
 	msgbox Route35NationalParkGate_Text_OfficerGiveSportBalls, MSGBOX_DEFAULT
 	closemessage
-	giveitem ITEM_SPORT_BALL, 30
+	giveitem ITEM_SPORT_BALL, BUG_CONTEST_SPORT_BALLS
 	closemessage
 	msgbox Route35NationalParkGate_Text_OfficerExplainRules, MSGBOX_DEFAULT
 	closemessage
@@ -41,6 +41,7 @@ Gate_NationalPark_EventScript_AttendantStart::
 	playse SE_EXIT
 	clearflag FLAG_HIDE_BUG_CONTEST_ATTENDANT_SIDE
 	special EnterBugContestMode
+	setvar VAR_BUG_CONTEST_GATE, 1
 	setvar VAR_BUG_CONTEST_STATE, 1
 	warp MAP_NATIONAL_PARK_BUG_CONTEST_HNS, 1
 	waitstate
@@ -52,7 +53,7 @@ Gate_NationalPark_EventScript_OnlyOneMon::
 	goto_if_eq VAR_RESULT, MON_CANT_GIVE, Gate_NationalPark_EventScript_AttendantFaint
 	msgbox Route35NationalParkGate_Text_OfficerGiveSportBalls, MSGBOX_DEFAULT
 	closemessage
-	giveitem ITEM_SPORT_BALL, 30
+	giveitem ITEM_SPORT_BALL, BUG_CONTEST_SPORT_BALLS
 	closemessage
 	msgbox Route35NationalParkGate_Text_OfficerExplainRules, MSGBOX_DEFAULT
 	closemessage
@@ -61,6 +62,7 @@ Gate_NationalPark_EventScript_OnlyOneMon::
 	playse SE_EXIT
 	clearflag FLAG_HIDE_BUG_CONTEST_ATTENDANT_SIDE
 	special EnterBugContestMode
+	setvar VAR_BUG_CONTEST_GATE, 1
 	setvar VAR_BUG_CONTEST_STATE, 1
 	warp MAP_NATIONAL_PARK_BUG_CONTEST_HNS, 1
 	waitstate
@@ -147,7 +149,7 @@ Gate_NationalPark_EventScript_BAttendantStart::
 	playbgm MUS_HG_BUG_CONTEST_PREP, FALSE
 	msgbox Route35NationalParkGate_Text_OfficerAskToUseFirstMon, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, FALSE, Gate_NationalPark_EventScript_AttendantCancel
-	checkitemspace ITEM_SPORT_BALL, 30
+	checkitemspace ITEM_SPORT_BALL, BUG_CONTEST_SPORT_BALLS
 	goto_if_eq VAR_RESULT, FALSE, Gate_NationalPark_EventScript_NoBallSpace
 	getpartysize
 	call_if_eq VAR_RESULT, PARTY_SIZE, Gate_NationalPark_EventScript_CheckStorage
@@ -164,7 +166,7 @@ Gate_NationalPark_EventScript_BAttendantStart::
 	closemessage
 	msgbox Route35NationalParkGate_Text_OfficerGiveSportBalls, MSGBOX_DEFAULT
 	closemessage
-	giveitem ITEM_SPORT_BALL, 30
+	giveitem ITEM_SPORT_BALL, BUG_CONTEST_SPORT_BALLS
 	closemessage
 	msgbox Route35NationalParkGate_Text_OfficerExplainRules, MSGBOX_DEFAULT
 	closemessage
@@ -173,6 +175,7 @@ Gate_NationalPark_EventScript_BAttendantStart::
 	playse SE_EXIT
 	special EnterBugContestMode
 	setflag FLAG_HIDE_BUG_CONTEST_ATTENDANT_SIDE
+	setvar VAR_BUG_CONTEST_GATE, 2
 	setvar VAR_BUG_CONTEST_STATE, 5
 	warp MAP_NATIONAL_PARK_BUG_CONTEST_HNS, 40, 19
 	waitstate
@@ -184,7 +187,7 @@ Gate_NationalPark_EventScript_OnlyOneMonB::
 	goto_if_eq VAR_RESULT, MON_CANT_GIVE, Gate_NationalPark_EventScript_AttendantFaint
 	msgbox Route35NationalParkGate_Text_OfficerGiveSportBalls, MSGBOX_DEFAULT
 	closemessage
-	giveitem ITEM_SPORT_BALL, 30
+	giveitem ITEM_SPORT_BALL, BUG_CONTEST_SPORT_BALLS
 	closemessage
 	msgbox Route35NationalParkGate_Text_OfficerExplainRules, MSGBOX_DEFAULT
 	closemessage
@@ -193,6 +196,7 @@ Gate_NationalPark_EventScript_OnlyOneMonB::
 	playse SE_EXIT
 	special EnterBugContestMode
 	setflag FLAG_HIDE_BUG_CONTEST_ATTENDANT_SIDE
+	setvar VAR_BUG_CONTEST_GATE, 2
 	setvar VAR_BUG_CONTEST_STATE, 5
 	warp MAP_NATIONAL_PARK_BUG_CONTEST_HNS, 40, 19
 	waitstate

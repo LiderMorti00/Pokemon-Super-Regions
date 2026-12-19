@@ -98,6 +98,7 @@ SE_Text_StartersAfter:
 SE_EventScript_LegendFled::
 	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject VAR_LAST_TALKED
+	special SE_LetLastTalkedLegendReturn
 	fadescreenswapbuffers FADE_FROM_BLACK
 	bufferspeciesname STR_VAR_1, VAR_0x8004
 	msgbox SE_Text_LegendFled, MSGBOX_DEFAULT

@@ -94,8 +94,8 @@
 #define FLAG_SFR_MET_SCOTT                       0x48 // Super Fire Red: Scott met the player in Mossdeep
 #define FLAG_REGIONS_HIDE_ROUTE2_AIDE 0x49
 #define FLAG_REGIONS_HIDE_MANSION_HOTEL_STAFF 0x4A
-#define FLAG_UNUSED_0x04B    0x4B // Unused Flag
-#define FLAG_UNUSED_0x04C    0x4C // Unused Flag
+#define FLAG_SE_TRICK_HOUSE_RED_TENT_RECEIVED    0x4B
+#define FLAG_SE_TRICK_HOUSE_BLUE_TENT_RECEIVED   0x4C
 #define FLAG_UNUSED_0x04D    0x4D // Unused Flag
 #define FLAG_UNUSED_0x04E    0x4E // Unused Flag
 #define FLAG_UNUSED_0x04F    0x4F // Unused Flag

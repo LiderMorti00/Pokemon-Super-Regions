@@ -3,4 +3,5 @@ MtSilver_MountainSide_hns_MapScripts::
 
 
 SE_J_MtSilver_MountainSide_hns_MtSilver_MountainSide_EventScript_Item_Stealth_Rock::
+	finditem ITEM_TM_STEALTH_ROCK
 	end

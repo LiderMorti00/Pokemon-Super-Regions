@@ -1089,6 +1089,7 @@ SE_EventScript_Lugia::
 	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, SE_EventScript_LugiaRan
 	goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, SE_EventScript_LugiaEnd
 	setflag FLAG_SE_LUGIA_DONE
+	goto Common_EventScript_RemoveStaticPokemon
 SE_EventScript_LugiaEnd:
 	release
 	end
@@ -1121,6 +1122,7 @@ SE_EventScript_HoOh::
 	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, SE_EventScript_HoOhRan
 	goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, SE_EventScript_HoOhEnd
 	setflag FLAG_SE_HO_OH_DONE
+	goto Common_EventScript_RemoveStaticPokemon
 SE_EventScript_HoOhEnd:
 	release
 	end
@@ -1153,6 +1155,7 @@ SE_EventScript_Suicune::
 	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, SE_EventScript_SuicuneRan
 	goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, SE_EventScript_SuicuneEnd
 	setflag FLAG_SE_SUICUNE_DONE
+	goto Common_EventScript_RemoveStaticPokemon
 SE_EventScript_SuicuneEnd:
 	release
 	end

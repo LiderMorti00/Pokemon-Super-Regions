@@ -42,8 +42,7 @@ SE_J_GoldenrodCity_DepartmentStore_6F_hns_GoldenrodCity_DepartmentStore_6F_Event
 	end
 
 SE_J_GoldenrodCity_DepartmentStore_6F_hns_GoldenrodDeptStore_EventScript_VendingMachine::
-	msgbox GoldenrodDeptStore_Text_WhichDrinkWouldYouLike, MSGBOX_SIGN
-	end
+	goto LilycoveCity_DepartmentStoreRooftop_EventScript_VendingMachine
 
 GoldenrodDeptStore6_EventScript_Sign::
 	lock
