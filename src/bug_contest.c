@@ -16,6 +16,7 @@
 #include "script.h"
 #include "string_util.h"
 #include "constants/battle.h"
+#include "constants/item.h"
 #include "constants/items.h"
 #include "constants/maps.h"
 #include "constants/species.h"
@@ -35,6 +36,11 @@ void BugContestRetirePrompt(void)
 
 void EnterBugContestMode(void)
 {
+    // The attendant has just added the loan to the bag.
+    u16 count = CountTotalItemQuantityInBag(ITEM_SPORT_BALL);
+
+    VarSet(VAR_BUG_CONTEST_SPORT_BALLS, count >= BUG_CONTEST_SPORT_BALLS
+        ? count - BUG_CONTEST_SPORT_BALLS + 1 : 0);
     FlagSet(FLAG_SYS_BUG_CONTEST_MODE);
     sBugContestStartTime = gMain.vblankCounter1;
     sBugContestTimerActive = TRUE;
@@ -93,6 +99,7 @@ void SE_BugContestCleanupOnLeave(void)
     ExitBugContestMode();
     RemoveSportBalls();
     VarSet(VAR_BUG_CONTEST_STATE, 0);
+    VarSet(VAR_BUG_CONTEST_GATE, 0);
 }
 
 bool8 TransferBugContestMon(void)
@@ -185,9 +192,14 @@ void CB2_EndBugContestBattle(void)
 
 bool8 RemoveSportBalls(void)
 {
+    u16 storedCount = VarGet(VAR_BUG_CONTEST_SPORT_BALLS);
     u16 count = CountTotalItemQuantityInBag(ITEM_SPORT_BALL);
-    if (count > 0)
-        RemoveBagItem(ITEM_SPORT_BALL, count);
+
+    // Older saves cannot distinguish borrowed balls from the player's own.
+    if (storedCount != 0 && count >= storedCount)
+        RemoveBagItem(ITEM_SPORT_BALL, min(BUG_CONTEST_SPORT_BALLS, count - storedCount + 1));
+
+    VarSet(VAR_BUG_CONTEST_SPORT_BALLS, 0);
     return FALSE;
 }
 

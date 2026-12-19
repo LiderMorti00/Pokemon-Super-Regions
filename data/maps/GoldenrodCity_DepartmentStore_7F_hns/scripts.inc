@@ -51,5 +51,4 @@ GoldenrodDeptStore_Text_RoofBugCatcher::
     .string "I wonder if there's any left?$"
 
 SE_J_GoldenrodCity_DepartmentStore_7F_hns_GoldenrodDeptStore_EventScript_VendingMachine::
-	msgbox GoldenrodDeptStore_Text_WhichDrinkWouldYouLike, MSGBOX_SIGN
-	end
+	goto LilycoveCity_DepartmentStoreRooftop_EventScript_VendingMachine

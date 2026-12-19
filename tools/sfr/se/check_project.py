@@ -23,6 +23,7 @@ Run from the repo root:  python3 tools/sfr/se/check_project.py
  - cycling-bridge rails whose end can't be reached (elevation step at the end of the rail)
  - step-on warps (cave entrances, arrow warps) on tiles the player can't step on
  - walkable cells, reachable from a warp, that draw nothing (the player walks into the void)
+ - static wild encounters that stay on the map after they are caught (audit_statics.py)
 """
 import json, re, glob, os, sys
 from collections import defaultdict
@@ -197,6 +198,11 @@ for files, pre in ((glob.glob('include/constants/flags_se*.h'), 'FLAG_'), (['inc
     for v, ns in seen.items():
         ns = [n for n in ns if not n.endswith(('_START', '_END'))]
         if len(ns) > 1: err('constants', '%s share 0x%X' % (', '.join(sorted(ns)), v))
+
+# Campaign IDs share the primary save tables with the inherited engine.
+from audit_campaign_ids import main as audit_campaign_ids
+for problem in audit_campaign_ids():
+    err('constants', problem)
 
 # Hoenn-only things outside Hoenn
 HOENN_ONLY = r'secretbase|SecretBase|SECRET_BASE'
@@ -433,7 +439,9 @@ for j in maps.values():
         graphics = o.get('graphics_id', '')
         if o.get('flag') == 'FLAG_SE_DUPLICATE_ITEM_REMOVED':
             continue
-        if graphics in ('OBJ_EVENT_GFX_ITEM_BALL', 'OBJ_EVENT_GFX_POKE_BALL') and str(o.get('flag', '')).startswith('FLAG_ITEM_') and o.get('script') in _empty_pickup_scripts:
+        if (graphics in ('OBJ_EVENT_GFX_ITEM_BALL', 'OBJ_EVENT_GFX_ITEM_BALL_HNS', 'OBJ_EVENT_GFX_POKE_BALL')
+                and str(o.get('flag', '')).startswith('FLAG_ITEM_')
+                and o.get('script') in _empty_pickup_scripts):
             err('item', '%s (%d,%d): visible item has an empty pickup script' % (j['name'], o['x'], o['y']))
         if 'ITEM_BALL' not in graphics:
             continue
@@ -754,6 +762,12 @@ with contextlib.redirect_stdout(_buf):
     _av.main(False)
 for line in _buf.getvalue().splitlines():
     err('void', line)
+
+_spec = importlib.util.spec_from_file_location('audit_statics', 'tools/sfr/se/audit_statics.py')
+_as = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_as)
+for line in _as.main(False):
+    err('static', line)
 
 for k, m in sorted(bad): print('[%s] %s' % (k, m))
 print('%d problems' % len(bad))

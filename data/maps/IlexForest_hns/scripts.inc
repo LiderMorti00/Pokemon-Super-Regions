@@ -45,6 +45,7 @@ IlexForest_EventScript_SuperPotion::
 	end
 
 SE_J_IlexForest_hns_IlexForest_EventScript_Item_FalseSwipe::
+	finditem ITEM_TM_FALSE_SWIPE
 	end
 
 IlexForest_Text_Shrine::

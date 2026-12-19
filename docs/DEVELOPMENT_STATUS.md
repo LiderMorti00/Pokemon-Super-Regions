@@ -1,0 +1,66 @@
+# Super Regions — development status
+
+Audit of 19 December 2026, performed on real repository snapshots. No campaign is certified complete or ready for release.
+
+## Verified baseline
+
+| Branch | Revision audited | Status |
+| --- | --- | --- |
+| master | `f1b9ccf695468cf189cd13ab1e837fe0328c777a` | shared base; synchronization PR #1 outstanding at initial audit |
+| desarrollo/super-fire-red | `41c10bad7fa3a59ff42e3a7e5b81cb10eb3426a2` | existing prototype; full production build passed |
+| sync/shared-fixes-2026-12-19 | `b31049420c7739ac5d5d88924158b49914717894` | synchronization candidate; full production build passed |
+
+The four external technical reference revisions checked through GitHub (read-only metadata; public availability does not establish asset rights):
+
+- PokemonHnS-Development/pokehns-expansion: `167aa6d537b109bb229c231ddce4616974c4da71`
+- pret/pokefirered: `ce6406d8c2eaf46d543c8a2606de0c3cb1951982`
+- LiderMorti00/Sinnoh-pokeemerald-expansion: `762efac5eda195c59af3962cb39043c899720dc3`
+- pret/pokediamond: `b623abef1b4dfe204ca50aab42447ac00c134290`
+
+SuperEmerald source revision: `99458a7c911fd6b7bbdd5220fff3826874999751`. PR #1 is not equivalent to a complete merge of every source commit: five map/layout/tileset files were intentionally excluded. The branch build does not verify those excluded changes.
+
+## Campaign gates
+
+| Campaign | Evidence | Next gate |
+| --- | --- | --- |
+| Super Heart & Soul | owner confirmed original campaign to be planned; no existing development branch found at start of audit | original design + campaign data partition + initial playable vertical slice |
+| Super Fire Red | documented prototype, latest production build passed; playthrough beyond its documented scope unverified | resolve inherited event candidates, complete runtime and save regression |
+| Super Diamond & Pearl | no dedicated development branch found | wait for the first two campaigns' release gates; original design and budget |
+
+The 1,579 maps in the shared project are not a measure of campaign completion. They include data across all existing areas. No new ROM or campaign can be called finished merely because the build succeeds.
+
+## Audits and tests
+
+- Original `check_project.py`: 0 reported problems on master, synchronization candidate and Fire Red.
+- Original control-flow audit: 5,120 unique entry scripts checked on master and synchronization candidate; 5,121 on Fire Red. Each had the same 97 candidates: 82 lock-end, 14 flag-never-set, one reward-lost. A normalized comparison by file, kind and message found no new candidates introduced by these revisions. This is not proof of actual playability; confirm each candidate through code or emulator. YES/NO exhaustive branches and prior space checks can trigger false positives.
+- Inventory: 1,579 listed map JSON files; 8,990 object events, 616 coordinate events, 2,697 background events and 4,477 warps. Static map graph only: 3,264 unique directed links, 65 unresolved/dynamic references, 133 weak components, largest 1,384 maps. Do not remove maps based only on this graph: C/native scripts and dynamic warps require independent closure checks.
+- Added six synthetic save-ID collision tests, four memory-budget tests and five static map-dependency tests. All fifteen passed locally.
+- Fixed the Dowsing regression test fixture: the runtime now expects the full `BgEvent.hiddenItemFlag`, rather than the removed relative `hiddenItemId`. The first engine-suite attempt could not compile because of this obsolete member. A corrected targeted engine suite on the synchronization candidate (using test/test*.c, test/se_*.c and test/battle/se_*.c) passed in the bundled mGBA runner: 149 total, 140 passed, 9 expected failures, 0 unexpected failures; Dowsing regression passed. The full Fire Red test run is not yet certified.
+- Added standalone `make check-se` that does not invoke ARM or asset-generation tools. It reports 0 problems in both development worktrees.
+- Restored omitted documentation links to satisfy the documentation checker. CI now has static checks and a supported edition build step; hosted CI execution is unverified.
+- A complete emulator playthrough and save compatibility test remain pending.
+
+## Production build and memory budget
+
+ARM GCC 14.2.1, separate worktrees, existing source; no release ROM distributed.
+
+| Build | ROM used | ROM free | EWRAM free | IWRAM free |
+| --- | ---: | ---: | ---: | ---: |
+| `make REGIONS_EDITION=super-fire-red -j7 -O all` | 33,482,764 B | 71,668 B | 22,512 B | 4,496 B |
+| `make -j3 -O all` (sync candidate) | 33,465,140 B | 89,292 B | 22,516 B | 4,496 B |
+
+Both builds are **below** the proposed 256 KiB free-ROM warning threshold; this is a planning threshold, not a GBA hardware requirement. Do not append a substantial campaign to the monolithic image. Partition per-edition assets/maps/scripts using measured static and dynamic dependency closure; never delete all apparently unreachable content. Measure each change in both production and test builds.
+
+## Reproduce the portable checks
+
+```sh
+python3 -m unittest discover -s tools/sfr/se/tests -v
+python3 -m unittest discover -s tools/regions/tests -v
+make check-se
+python3 tools/sfr/se/audit_scripts.py --json /tmp/regions-event-audit.json
+python3 tools/regions/audit_map_dependencies.py
+python3 tools/regions/memory_budget.py path/to/build.log
+python3 .github/docs_validate/inclusive_summary.py
+```
+
+The Python checks only address their stated models; neither successful static results nor the graph validate a real game path. Keep this document current when new source, build, emulator or integration evidence is available.

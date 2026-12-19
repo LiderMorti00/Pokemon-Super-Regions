@@ -1781,6 +1781,23 @@ void HideFollowerForFieldEffect(void)
     ObjectEventSetHeldMovement(followerObj, MOVEMENT_ACTION_ENTER_POKEBALL);
 }
 
+static bool8 IsFollowerRecallFinished(void)
+{
+    struct ObjectEvent *followerObj = GetFollowerObject();
+    return followerObj == NULL || followerObj->invisible;
+}
+
+void ScriptRecallFollowingPokemon(struct ScriptContext *ctx)
+{
+    FlagSet(FLAG_TEMP_HIDE_FOLLOWER);
+    if (IsFollowerRecallFinished())
+        return;
+
+    HideFollowerForFieldEffect();
+    SetupNativeScript(ctx, IsFollowerRecallFinished);
+    ctx->waitAfterCallNative = TRUE;
+}
+
 void StartEscalatorWarp(u8 metatileBehavior, u8 priority)
 {
     u8 taskId;
