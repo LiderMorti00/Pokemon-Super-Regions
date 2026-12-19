@@ -74,3 +74,14 @@ The Python checks only address their stated models; neither successful static re
 ## Updated Heart & Soul design direction
 
 The owner confirmed retaining the existing Super Emerald visual base and authorized project maps, with Johto/Kanto as the main original campaign and Sevii, Hoenn and Sinnoh as optional subsequent destinations. The Puerto Bruma draft has been superseded. Three optional travel branches in the new design graph do not require one another. Narrative details and runtime travel gates remain pending.
+
+## Heart & Soul: primer bloque de implementación (20 December 2026)
+
+A dedicated `REGIONS_EDITION=super-heart-soul` binary now builds successfully in a local worktree based on the campaign branch (BHSE, separate object directory); full wiring is not published. New game starts at the existing New Bark lab with a saved one-time starter selection and an original field-survey premise; three starters, basic gear and Pokédex are available. An isolated generator rebalances the first land routes and 13 trainer teams, retaining shared IDs and source data. No map/layout/graphics files changed.
+
+- Final local build: 33,466,132 B ROM used / 88,300 B free; 22,516 B EWRAM and 4,496 B IWRAM free.
+- 27 regional static/design tests, 6 campaign-ID tests, `make check-se` all pass.
+- Not emulator-playtested. The initial lab sequence and first badge are not certified; shared post-story states and higher-level later encounters still need adaptation. No optional region travel gates, Mega event or main campaign completion yet.
+- Full Fire Red development suite result subsequently observed: 5,797 passed, 9 expected failures, 18 known failures, 393 TODO and 1 unexpected failure (SaveBlock3 size expects 1600, got 1544). Do not alter the save-layout assertion until its intended layout and compatibility are investigated. This is separate from the targeted suite already reported above.
+
+Published scope: standalone original event module, balance generator and its independent tests, plus these design/status notes. The remote branch does not yet expose the new build target or run the event module.

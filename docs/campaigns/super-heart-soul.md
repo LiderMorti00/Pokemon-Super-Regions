@@ -1,6 +1,6 @@
 # Super Heart & Soul — dirección de campaña actualizada
 
-**Estado:** requisitos de diseño confirmados por el propietario; aventura original aún sin implementación jugable. La propuesta anterior de Puerto Bruma queda descartada y se conserva únicamente en el historial Git.
+**Estado:** primer prototipo de arranque compilado localmente; integración completa aún no publicada ni certificada como campaña jugable completa. La propuesta anterior de Puerto Bruma queda descartada y se conserva únicamente en el historial Git.
 
 ## Dirección confirmada
 
@@ -8,7 +8,7 @@
 - Mantener la base gráfica y los mapas propios/autorizados ya disponibles en Super Emerald. No rediseñar su estilo visual ni sustituir mapas completos por otros de referencias externas. No reproducir niveles, recursos o historias de juegos comerciales.
 - Conservar el motor compartido, las mejoras técnicas y las preferencias de juego existentes: GBA, Surf clásico, especies canónicas autorizadas, sin aleatorización.
 - Heart & Soul es una referencia técnica de sistemas y convenciones; los eventos narrativos específicos de esta campaña se diseñarán de forma original.
-- Después de la aventura principal habrá opciones para viajar a Islas Sevii, Hoenn y Sinnoh. Los tres destinos serán contenido opcional, con progreso independiente. La historia de esos destinos y sus requisitos concretos aún deben definirse; no se copiará una campaña completa de otro juego.
+- Después de la aventura principal habrá opciones para viajar a Islas Sevii, Hoenn y Sinnoh. Los tres destinos serán contenido opcional, con progreso independiente. Sinnoh e Islas Sete mantienen el estado de visita de Super Emerald; Hoenn se adaptará a esta cronología (May hija de Norman, Brendan hijo de Abedul, referencia de Norman a su etapa en Johto).
 
 ## Progresión de alto nivel
 
@@ -40,3 +40,26 @@ Antes de convertir los estados en lógica del motor, enlazar cada evento con su 
 La compilación de Super Fire Red del 19/12/2026 ocupa 33.482.764 B de los 33.554.432 B de ROM: solo quedan 71.668 B. La base sincronizada deja 89.292 B. Debido a la intención de mantener las cinco regiones accesibles, no eliminar mapas arbitrariamente: inventariar las dependencias y optimizar datos compartidos, duplicados y recursos no usados por esta edición, preservando los destinos opcionales y todas las referencias dinámicas. Conservar los datos de las demás ramas. Medir el ahorro y verificar enlaces, guardados y viajes en emulador. Usar `tools/regions/memory_budget.py` para comprobar los logs del linker; mantener inicialmente 256 KiB libres como umbral de advertencia.
 
 Primero estabilizar el modo de campaña compartido, después definir e implementar el inicio original de Johto; desarrollar el capítulo de Kanto y, tras validar la aventura principal, las tres extensiones opcionales. No declarar ninguna fase terminada sin compilación y prueba de juego.
+
+## Decisiones confirmadas para esta edición
+
+- Johto y luego Kanto; Isla Canela reconstruida. Lance presenta la Megaevolución en Pueblo Caoba antes de la Liga.
+- Teracristalización en la Zona Safari de Johto, movimientos Z en Islas Sete, Dinamax en el Área de Lucha: compartir reglas, pruebas y recompensas con Super Emerald.
+- Sinnoh de visita mantiene a León como protagonista de los hechos anteriores y Maya como ayudante de Serbal.
+- Sin modificaciones a los mapas, layouts, gráficos o música de la base existente.
+
+## Implementación inicial (20/12/2026)
+
+En la integración local se compila con `make REGIONS_EDITION=super-heart-soul -j7 -O all`. La ROM local de desarrollo usa un nombre y cabecera propios (BHSE) y objetos independientes; no se distribuye. El modo por defecto sigue siendo Super Emerald.
+
+- La nueva partida comienza en el laboratorio de Pueblo Primavera; se evita el callback de la mudanza en camión.
+- Un evento obligatorio introduce una investigación original, permite elegir y confirmar Cyndaquil, Totodile o Chikorita al nivel 5, activa Pokédex, Pokémon y carrera, y entrega cinco Poké Balls y tres pociones. El estado guardado `VAR_REGIONS_HS_INTRO` distingue inicio pendiente y completo. El resultado de la entrega se verifica antes de marcar completado. No se toca el layout.
+- Se adapta el diálogo inicial de tres NPCs y se oculta el rival de posjuego de Pueblo Primavera en esta campaña.
+- Generación separada de balance de encuentros terrestres en rutas 29–31, Ciudad Cerezo, Ciudad Malva y Torre Bellsprout, y equipos de doce entrenadores iniciales y el primer líder. Mismos IDs de entrenador, especies y tasas de encuentro salvaje del mapa, sin editar fuentes de datos compartidas.
+- Se reutiliza temporalmente la inicialización de estado de visita de Johto para mantener los NPCs existentes; **no** es todavía el estado de campaña definitivo. La lógica de posjuego del resto de Johto, los diálogos de la introducción general, niveles en zonas posteriores, acceso a las distintas regiones y el evento de Lance siguen pendientes. No se garantiza aún la progresión hasta la primera medalla ni la compatibilidad con partidas de otras ediciones.
+
+Compilación local correcta: ROM 33.466.132 B de 33.554.432 B (88.300 B libres), EWRAM 22.516 B libres, IWRAM 4.496 B libres. 27 pruebas estáticas de región y diseño, 6 de IDs y auditoría `make check-se` (0 problemas). El arranque, las tres elecciones, guardado/recarga, combates y primera medalla requieren pruebas reales de emulador; no declararlos certificados por la compilación.
+
+Próximo bloque: probar la primera sesión completa en mGBA, completar estados originales de Johto y progresión de rutas, adaptar el evento del primer gimnasio, comprobar la entrega de movimientos de campo y continuar hacia el segundo gimnasio.
+
+**Publicación:** este commit contiene únicamente los módulos originales de evento y balance y las pruebas independientes de balance. Las modificaciones de integración del prototipo local no están incluidas en la rama remota; no se puede compilar la edición desde este commit hasta completar una integración revisada de los módulos originales. Las pruebas estáticas de arranque descritas arriba corresponden al árbol de trabajo local.
