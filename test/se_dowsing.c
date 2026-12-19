@@ -13,7 +13,7 @@ TEST("SE Dowsing Machine ignores unrelated sprite data and only detects uncollec
         .x = 10,
         .y = 10,
         .kind = BG_EVENT_HIDDEN_ITEM,
-        .bgUnion.hiddenItem.hiddenItemId = FLAG_HIDDEN_ITEM_LAVARIDGE_TOWN_ICE_HEAL - FLAG_HIDDEN_ITEMS_START,
+        .hiddenItemFlag = FLAG_HIDDEN_ITEM_LAVARIDGE_TOWN_ICE_HEAL,
     };
     static const struct MapEvents events = { .bgEventCount = 1, .bgEvents = &hiddenItem };
     static const struct MapLayout layout = { .width = 32, .height = 32 };

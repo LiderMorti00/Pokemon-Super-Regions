@@ -199,6 +199,11 @@ for files, pre in ((glob.glob('include/constants/flags_se*.h'), 'FLAG_'), (['inc
         ns = [n for n in ns if not n.endswith(('_START', '_END'))]
         if len(ns) > 1: err('constants', '%s share 0x%X' % (', '.join(sorted(ns)), v))
 
+# Campaign IDs share the primary save tables with the inherited engine.
+from audit_campaign_ids import main as audit_campaign_ids
+for problem in audit_campaign_ids():
+    err('constants', problem)
+
 # Hoenn-only things outside Hoenn
 HOENN_ONLY = r'secretbase|SecretBase|SECRET_BASE'
 for mid, j in maps.items():
