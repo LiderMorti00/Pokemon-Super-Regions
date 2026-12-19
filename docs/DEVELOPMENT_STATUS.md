@@ -64,3 +64,9 @@ python3 .github/docs_validate/inclusive_summary.py
 ```
 
 The Python checks only address their stated models; neither successful static results nor the graph validate a real game path. Keep this document current when new source, build, emulator or integration evidence is available.
+
+## Follow-up validation and integration
+
+- Synchronization PR #1 was merged after local production build, static audits, documentation and targeted shared tests. Merge commit: `0f2ea71f3ade04e53ebbd3c2a1ccac993601ecd8`.
+- The same targeted 149-test suite also ran in the Super Fire Red edition: 140 passed, 9 expected failures, 0 unexpected failures. Its full unfiltered suite and playthrough remain unverified.
+- The original Heart & Soul campaign has a dedicated branch `desarrollo/super-heart-soul`; its original design and 16-event dependency manifest passed eight design tests. It has no new playable ROM yet. The next implementation gate is per-edition memory partitioning and a playable vertical slice.
