@@ -1,4 +1,4 @@
-"""Edition-specific balance overlay for the first two Johto chapters.
+"""Edition-specific balance overlay for the first three Johto chapters.
 Keep shared trainer IDs, metadata, encounter slots, species and rates intact
 unless an explicit early-campaign override is declared here.
 """
@@ -23,6 +23,8 @@ LAND_LEVELS = {
     "MAP_UNION_CAVE_B1F_HNS": (12, 16),
     "MAP_ROUTE33_HNS": (12, 15),
     "MAP_SLOWPOKE_WELL_B1F_HNS": (13, 16),
+    "MAP_ILEX_FOREST_HNS": (15, 19),
+    "MAP_ROUTE34_HNS": (16, 20),
 }
 # Original balancing choices, not a reconstruction of another game's teams.
 TEAMS = {
@@ -62,6 +64,21 @@ TEAMS = {
     "TRAINER_JOSH_HNS": [("KAKUNA", 14), ("BUTTERFREE", 16)],
     "TRAINER_AL_HNS": [("PARAS", 16)],
     "TRAINER_SE_LEADER_BUGSY": [("ARIADOS", 16), ("YANMA", 17), ("SCYTHER", 19)],
+    "TRAINER_WAYNE_HNS": [("HOOTHOOT", 17), ("SPINARAK", 16)],
+    "TRAINER_SAMUEL_HNS": [("SANDSHREW", 17), ("RATTATA", 17)],
+    "TRAINER_BRANDON_HNS": [("SNUBBULL", 18)],
+    "TRAINER_TODD_HNS": [("PSYDUCK", 18)],
+    "TRAINER_IAN_HNS": [("MANKEY", 17), ("DIGLETT", 18)],
+    "TRAINER_JENN_HNS": [("ODDISH", 17), ("HOPPIP", 18)],
+    "TRAINER_IRENE_HNS": [("GOLDEEN", 18), ("MARILL", 18)],
+    "TRAINER_KATE_HNS": [("POLIWAG", 18), ("WOOPER", 18)],
+    "TRAINER_KEITH_HNS": [("GROWLITHE", 19)],
+    "TRAINER_GINA_HNS": [("HOPPIP", 17), ("BULBASAUR", 18)],
+    "TRAINER_CARRIE_HNS": [("SNUBBULL", 19)],
+    "TRAINER_VICTORIA_HNS": [("JIGGLYPUFF", 18), ("CLEFFA", 19)],
+    "TRAINER_SAMANTHA_HNS": [("FLOETTE", 20)],
+    "TRAINER_BRIDGET_HNS": [("MARILL", 19), ("TOGETIC", 20)],
+    "TRAINER_SE_LEADER_WHITNEY": [("JIGGLYPUFF", 19), ("SNUBBULL", 20), ("FLOETTE", 21), ("CLEFABLE", 22)],
 }
 
 

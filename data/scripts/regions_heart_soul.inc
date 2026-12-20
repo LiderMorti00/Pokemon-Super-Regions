@@ -155,3 +155,87 @@ RegionsHS_Text_FieldReportDone:
     .string "Try the southern trails next.\n"
     .string "There's a different habitat beyond\l"
     .string "the caverns.$"
+
+@ Optional field survey: a confirmed visit, not a mandatory obstacle.
+RegionsHS_AzaleaSurvey::
+    goto_if_eq VAR_REGIONS_HS_AZALEA_SURVEY, 3, RegionsHS_AzaleaSurveyDone
+    goto_if_eq VAR_REGIONS_HS_AZALEA_SURVEY, 2, RegionsHS_AzaleaSurveyReward
+    goto_if_eq VAR_REGIONS_HS_AZALEA_SURVEY, 1, RegionsHS_AzaleaSurveyPending
+    setvar VAR_REGIONS_HS_AZALEA_SURVEY, 1
+RegionsHS_AzaleaSurveyPending:
+    msgbox RegionsHS_Text_AzaleaSurvey, MSGBOX_DEFAULT
+    release
+    end
+
+RegionsHS_WellTransition::
+    goto_if_ne VAR_REGIONS_HS_AZALEA_SURVEY, 1, RegionsHS_WellTransitionEnd
+    setvar VAR_REGIONS_HS_AZALEA_SURVEY, 2
+RegionsHS_WellTransitionEnd:
+    end
+
+RegionsHS_AzaleaSurveyReward:
+    msgbox RegionsHS_Text_AzaleaSurveyReward, MSGBOX_DEFAULT
+    giveitem ITEM_SUPER_POTION, 2
+    goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+    setvar VAR_REGIONS_HS_AZALEA_SURVEY, 3
+RegionsHS_AzaleaSurveyDone:
+    msgbox RegionsHS_Text_AzaleaSurveyDone, MSGBOX_DEFAULT
+    release
+    end
+
+RegionsHS_Text_AzaleaSurvey:
+    .string "The well is a good place to study\n"
+    .string "how Pokémon live underground.\p"
+    .string "Visit the first cavern and tell\n"
+    .string "me what you find when you return.$"
+
+RegionsHS_Text_AzaleaSurveyReward:
+    .string "You've been down to the cavern!\p"
+    .string "Here are some supplies for your\n"
+    .string "next field visit.$"
+
+RegionsHS_Text_AzaleaSurveyDone:
+    .string "The forest is our next habitat\n"
+    .string "to explore. Enjoy the shade!$"
+
+@ Both the gym and the forest entrance offer the same key progression item.
+RegionsHS_AzaleaGymGuide::
+    goto_if_set FLAG_JOHTO_BADGE2_GET, RegionsHS_CutGift
+    msgbox RegionsHS_Text_AzaleaGymGuide, MSGBOX_DEFAULT
+    release
+    end
+
+RegionsHS_ForestOfficer::
+    goto_if_set FLAG_JOHTO_BADGE2_GET, RegionsHS_CutGift
+    msgbox RegionsHS_Text_ForestPending, MSGBOX_DEFAULT
+    release
+    end
+
+RegionsHS_CutGift:
+    checkitem ITEM_HM_CUT, 1
+    goto_if_eq VAR_RESULT, TRUE, RegionsHS_CutGiftDone
+    msgbox RegionsHS_Text_CutGift, MSGBOX_DEFAULT
+    giveitem ITEM_HM_CUT, 1
+    goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+RegionsHS_CutGiftDone:
+    msgbox RegionsHS_Text_CutGiftDone, MSGBOX_DEFAULT
+    release
+    end
+
+RegionsHS_Text_AzaleaGymGuide:
+    .string "Bug Pokémon need varied habitats.\p"
+    .string "Flying and Fire moves will help\n"
+    .string "you here, so prepare your team.$"
+
+RegionsHS_Text_ForestPending:
+    .string "The forest trails are overgrown.\p"
+    .string "Earn Azalea's badge first, then\n"
+    .string "I can equip you for the trail.$"
+
+RegionsHS_Text_CutGift:
+    .string "You're ready for the woodland\n"
+    .string "survey now. Take this HM.$"
+
+RegionsHS_Text_CutGiftDone:
+    .string "Teach Cut to a compatible\n"
+    .string "Pokémon to clear small trees.$"

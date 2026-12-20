@@ -100,3 +100,29 @@ La integración de motor, flags y mapas permanece local y no forma parte del
 commit remoto. En el prototipo local se reserva `VAR_REGIONS_HS_FIELD_REPORT`
 (0x5072; 0 pendiente, 1 premio entregado). No se declara compilable la rama
 remota ni se publica la ROM, guardados o capturas de los recursos del juego.
+
+### Capítulo 3 — Azalea, bosque y Trigal
+
+El prototipo local amplía el balance original a 17 mapas con encuentros
+terrestres y 51 equipos de entrenadores, incluyendo los tres líderes.
+El tipo Hada de Whitney es coherente con la base del proyecto; su nivel
+máximo es 22. Se preservan especies y tasas de encuentros salvajes.
+
+- Encargo de campo opcional en Azalea: hablar con el vecino, visitar la
+  primera caverna del pozo y volver para recibir dos superpociones. El
+  estado persistente 0x5073 registra la visita y la entrega sin repetirla.
+- La MO Corte se ofrece tanto en el gimnasio como en la entrada del
+  bosque tras la segunda medalla. Una comprobación compartida evita
+  duplicarla. En esta edición, Corte requiere la segunda medalla de
+  Johto, no una medalla de Hoenn.
+- Aplicadas localmente las siete correcciones de Super Emerald del
+  commit 2e45cc5; no se modificaron mapas gráficos ni paletas.
+
+Compilación local correcta: 33.467.844 B de ROM utilizados, 86.588 B libres.
+34 pruebas regionales, auditoría de IDs sin colisiones y check-se sin
+problemas. El guardado anterior carga en el mapa inicial con mGBA.
+Las nuevas escenas, entrega de MO y paso por el bosque todavía necesitan
+pruebas interactivas. La escasa memoria exige estudiar la optimización
+antes de incorporar todos los capítulos restantes. Solo se publican los
+módulos originales y sus pruebas independientes; el cableado local del
+motor y los mapas no se incluye en el commit remoto.
